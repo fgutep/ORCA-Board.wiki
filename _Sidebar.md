@@ -1,0 +1,35 @@
+### ORCA-Board
+
+[[Home]]
+
+**Parte 1: Arquitectura y esquematico**
+
+- [[Parte 1 Arquitectura y esquematico]]
+- [[BOM y seleccion de componentes]]
+- [[Diagrama de bloques y arquitectura]]
+- [[Esquematico borrador]]
+- [[Modularidad y definición de board]]
+
+**Parte 2: Layout, DRC y firmware**
+
+- [[Parte 2 Layout DRC y firmware base]]
+- [[Layout PCB 4 capas]]
+- [[DRC y cumplimiento de fabricante]]
+- [[Firmware base micro-ROS]]
+- [[Fanout y definicion de pines]]
+- [[Cotizacion y orden de compra]]
+
+**Tecnico**
+
+- [[Placa de potencia LM5175]]
+- [[Placa logica ESP32-S3]]
+- [[Arquitectura ROS 2]]
+- [[Estado del arte]]
+- [[Datasheets y referencias]]
+
+**Proyecto**
+
+- [[Presentaciones]]
+- [[Cronograma y entregas]]
+- [[Rubricas de evaluacion]]
+- [[Riesgos y contingencias]]
