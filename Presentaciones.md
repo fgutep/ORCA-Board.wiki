@@ -74,7 +74,8 @@ Cada entrega del problema especial va acompanada de un espacio de sustentacion d
 - **Referencias U asignadas**: U2 (ESP32-S3), U3 (AMS1117-3.3), U4 (TCA9548A),
   U5 y U6 (DRV8874), U7 (SN65HVD230), U8 (TPS54331D), U9 (PCA9685), U10 (TPD4E001).
 - **Solo 2 DRV8874** en lugar de los 4 de la propuesta.
-- **IMU como modulo**: `BNO055_Adafruit1`, BNO055 de 9 ejes, sobre header.
+- **IMU como modulo**: listada aqui como `BNO055_Adafruit1`, BNO055 de 9 ejes, sobre header.
+  La Revision A terminó montando el footprint de la breakout Adafruit **BNO08x** (BNO085).
 - **TCA9548A** (mux I2C) y la decision de segmentar el bus.
 
 ---

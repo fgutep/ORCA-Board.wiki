@@ -95,7 +95,7 @@ requiere rediseñar la tarjeta base.
 
 ## 6. Trabajo futuro habilitado por la arquitectura
 
-- **Computo auxiliar de vision**: el header de expansion expone UART, SPI, I2C secundario y
+- **Computo auxiliar de vision**: el header de expansion expone UART, SPI, I2C externo y
   GPIO libres, reservados para una tarjeta companion, sin modificar la base.
 - **Migracion o coexistencia de firmware educativo**: la separacion HAL frente a logica de
   aplicacion permite introducir una capa de firmware simplificada orientada a la ensenanza,

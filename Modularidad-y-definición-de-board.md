@@ -57,7 +57,7 @@ cambiar entre robots, va en conector o en modulo, no soldado al cobre.
 
 | Elemento | Forma de montaje | Por que |
 |---|---|---|
-| Sensor de orientacion (IMU) | modulo sobre header | Permite cambiar BNO055 por BNO085 u otro sin tocar la PCB, y reorientar el eje de montaje |
+| Sensor de orientacion (IMU) | breakout Adafruit BNO08x sobre socket | Permite cambiar el BNO085 por otro modulo sin tocar la PCB, y reorientar el eje de montaje |
 | Motores | bornera de tornillo WJ127 de 5.0 mm, 15 A | Cableado grueso, reconectable en campo |
 | Encoders | 4 conectores B4B-EH-A 1x4P | Un conector por canal, sin soldadura |
 | Servos | headers de 3 pines (senal, 5 V, GND) | Estandar de la industria del servo |
@@ -113,7 +113,7 @@ El header de expansion es el mecanismo de modularidad hacia el futuro. Expone, c
 espaciado fijos:
 
 - GPIO libres
-- bus I2C secundario (via una rama del TCA9548A)
+- bus I2C externo, independiente por hardware del bus interno, con pull-ups propios
 - SPI
 - UART
 - CAN

@@ -35,7 +35,7 @@ El esquematico se trazo en **KiCad** y esta repartido en dos proyectos, uno por 
 | Sensado | INA226 (monitor de bateria), ACS725 (corriente de riel, 10 A Hall), IMU en header |
 | Buses | TCA9548A (mux I2C de 8 canales), SN65HVD230 (CAN) con terminacion de 120 Ohm |
 | Encoders | 4 headers B4B-EH-A 1x4P hacia el periferico PCNT |
-| Expansion | GPIO libres, I2C secundario, SPI, UART, CAN, rieles de 5 V y 3.3 V |
+| Expansion | GPIO libres, I2C externo independiente, SPI, UART, CAN, rieles de 5 V y 3.3 V |
 
 ---
 

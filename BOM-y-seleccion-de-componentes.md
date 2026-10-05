@@ -105,21 +105,31 @@ entraron durante el trazado del esquematico:
 - **ACS725LLCTR-10AU-T** (`C459333`): sensor de corriente de efecto Hall, 10 A, 1.2 mOhm,
   120 kHz, 264 mV/A. Sensado de corriente en el riel principal.
 - **TCA9548APWR** (`C130026`): multiplexor I2C de 8 canales. Resuelve colisiones de
-  direccion I2C y aisla ramas del bus, que es lo que permite exponer un I2C secundario en
-  el header de expansion sin comprometer el bus interno.
+  direccion y aisla ramas del bus interno, necesario porque el PCA9685 y el INA226
+  comparten la direccion 0x40 por defecto. El bus de expansion no depende de el: es un
+  segundo bus I2C independiente por hardware (`EXT_I2C`). Ver
+  [[Fanout y definicion de pines]].
 
 ### Sensor de orientacion
 
+**Resuelto: la Revision A monta BNO085.** El footprint en la placa es el de la breakout
+**Adafruit BNO08x 9-DoF**, con serigrafia `BNO08x 9-DoF` y los pines `3Vo, GND, VIN, SDA,
+SCL, INT` en un lado y `RST, CS, DI, SD0, P0, P1` en el otro. Va sobre socket, no soldada.
+
+Historial de la confusion, por si aparece en material antiguo:
+
 | Fuente | Parte citada |
 |---|---|
-| Propuesta del problema especial | BNO085 (acelerometro, giroscopio y magnetometro con fusion integrada) |
+| Propuesta del problema especial | BNO085 |
 | Presentacion semana 4 | BNO085 |
-| BOM presentacion semana 6 | `BNO055_Adafruit1`, BNO055, IMU de 9 ejes |
-| Carrito JLCPCB de la Rev A | no aparece (va como modulo externo sobre header) |
+| BOM presentacion semana 6 | `BNO055_Adafruit1`, BNO055 |
+| Nota TODO del esquematico | "Conectar IMU (BMO055)" |
+| **Footprint de la Revision A** | **Adafruit BNO08x, es decir BNO085** |
 
-El datasheet disponible en la carpeta de referencia es `BNO080_085-Datasheet_v1.16.pdf`.
-**Punto abierto**: confirmar si la Rev A monta BNO055 en modulo Adafruit o BNO085, y
-registrar la decision aqui.
+Datasheet de referencia: `BNO080_085-Datasheet_v1.16.pdf`.
+
+> Pendiente menor: la nota TODO del esquematico sigue diciendo BNO055 y conviene corregirla
+> para que no induzca al error en una revision futura.
 
 ---
 

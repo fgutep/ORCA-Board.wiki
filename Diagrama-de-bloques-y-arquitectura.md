@@ -31,12 +31,12 @@ caminos: I2C, PWM/DIR/IPROPI, PCNT, CAN o UART.
    |            /IPROPI           |               |               |             |
  PCA9685       DRV8874 x2    4x encoder     SN65HVD230      header de      programacion
  (16 servos)   (motores DC)  en cuadratura  (bus CAN)       computo        y consola
- BNO0xx (IMU)       |                                       auxiliar
+ BNO085 (IMU)       |                                       auxiliar
  INA226 (bat)   borneras de                                 (futuro)
  TCA9548A       tornillo 15 A
  (mux I2C)
    |
- I2C secundario -> header de expansion
+ I2C externo (bus propio) -> header de expansion
 ```
 
 Diagrama de bloques original de la propuesta: figura 2 de
@@ -70,7 +70,7 @@ Diagrama de bloques original de la propuesta: figura 2 de
 
 | Bloque | Parte | Interfaz hacia el MCU | Requerimiento que cubre |
 |---|---|---|---|
-| Orientacion | BNO085 / BNO055 (ver nota) | I2C | Objetivo 1, sensado inercial |
+| Orientacion | BNO085 (modulo Adafruit BNO08x) | I2C on-board | Objetivo 1, sensado inercial |
 | Monitoreo de bateria | INA226 | I2C | Estimacion de voltaje, corriente y capacidad |
 | Corriente de riel | ACS725 (10 A, Hall) | analogica | Proteccion y telemetria de consumo |
 | Encoders | 4 headers de cuadratura | PCNT (hardware) | Control de velocidad y posicion en lazo cerrado |
@@ -83,16 +83,19 @@ Diagrama de bloques original de la propuesta: figura 2 de
 
 ## 3. Interfaces y buses
 
-| Bus | Participantes | Notas de diseno |
-|---|---|---|
-| **I2C primario** | PCA9685, IMU, INA226, TCA9548A | Pull-ups de 10 kOhm. Multiplexado con TCA9548A para evitar colision de direcciones |
-| **I2C secundario** | header de expansion | Sale por una rama del TCA9548A, de modo que una tarjeta hija no puede colgar el bus interno |
-| **SPI** | header de expansion | Reservado, sin periferico fijo en Rev A |
-| **UART** | header de computo auxiliar | Reservado para tarjeta companion de vision |
-| **CAN** | SN65HVD230, header dedicado | TWAI del ESP32-S3. Terminacion de 120 Ohm presente en la BOM |
-| **PCNT** | 4 headers de encoder (B4B-EH-A, 1x4P) | Decodificacion en cuadratura por hardware, sin carga de CPU |
-| **PWM/DIR/IPROPI** | DRV8874 | Senales de control y realimentacion analogica de corriente |
-| **USB 2.0** | USB-C con TPD4E001 | Programacion, consola y alimentacion de banco |
+| Bus | GPIO | Participantes | Notas de diseno |
+|---|---|---|---|
+| **I2C on-board** (`OB_I2C`) | IO17 (SCL), IO18 (SDA) | PCA9685, IMU, INA226, TCA9548A | Pull-ups R2 y R3 de 10 kOhm a +3V3. TCA9548A disponible para resolver colision de direcciones |
+| **I2C externo** (`EXT_I2C`) | IO38 (SCL), IO39 (SDA), IO40 (RST) | header de expansion | **Bus independiente por hardware**, con sus propios pull-ups R7 y R8 de 10 kOhm. Una tarjeta hija no puede colgar el bus interno |
+| **SPI** | por asignar | header de expansion | Reservado, sin periferico fijo en Rev A |
+| **UART 1** | IO47 (Tx), IO48 (Rx) | header J5, computo auxiliar | Reservado para tarjeta companion de vision |
+| **CAN** | IO6 (TX), IO7 (RX) | SN65HVD230, header dedicado | TWAI del ESP32-S3. Terminacion de 120 Ohm presente en la BOM |
+| **PCNT** | por asignar | 4 conectores B4B-EH-A 1x4P | Decodificacion en cuadratura por hardware, sin carga de CPU |
+| **Control de motor** | IO11 a IO16 | DRV8874 U5 y U6 | `IN1`, `IN2` y `PMode` por driver |
+| **Sensado analogico** | IO9 (ADC1) | `SensCurrent_IN` | ADC1, obligatorio porque el Wi-Fi inhabilita ADC2 |
+| **USB 2.0** | IO19 (D-), IO20 (D+) | USB-C con TPD4E001 | Programacion, consola y alimentacion de banco |
+
+Asignacion completa en [[Fanout y definicion de pines]].
 
 ---
 
@@ -119,7 +122,7 @@ El razonamiento de esta particion esta en [[Modularidad y definición de board]]
 Se define un header estandar, con pinout y espaciado fijos, que expone:
 
 - GPIO libres
-- bus I2C secundario
+- bus I2C externo, independiente del interno (EXT_I2C_SCL, EXT_I2C_SDA, EXT_I2C_RST)
 - SPI
 - UART
 - CAN

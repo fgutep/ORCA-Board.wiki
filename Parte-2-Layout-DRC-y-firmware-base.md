@@ -61,7 +61,7 @@ segundo tramo del proyecto durante la semana de receso.
 | BOM congelada | 44 referencias, 83 componentes, USD 24.79 en componentes |
 | Cotizacion de PCBA | En proceso (cargo Extended y setup pendientes) |
 | Firmware base | Por documentar en esta wiki |
-| Fanout de pines | Por documentar en esta wiki |
+| Fanout de pines | Buses, drivers y sensado analogico asignados. Pendientes encoders, IPROPI, OE del PCA9685 y SPI. Ver [[Fanout y definicion de pines]] |
 
 ## Proximos pasos definidos en la presentacion de semana 8
 

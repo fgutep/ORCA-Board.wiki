@@ -71,8 +71,9 @@ Lo que efectivamente se cerro en esta fase:
 
 ## Pendientes que se arrastraron a la Parte 2
 
-- Confirmacion del sensor de orientacion. La propuesta y la presentacion de semana 4 citan
-  **BNO085**; la BOM de la presentacion de semana 6 lista **BNO055** como modulo Adafruit
-  sobre header. Ver [[BOM y seleccion de componentes]].
-- Numero final de canales de motor. La propuesta describe **4x DRV8874**; la BOM de la
-  Revision A monta **2x DRV8874**.
+- **Sensor de orientacion: resuelto.** La Revision A monta el footprint de la breakout
+  **Adafruit BNO08x**, es decir **BNO085**. La mencion a BNO055 en la BOM de semana 6 y en
+  la nota TODO del esquematico quedo desactualizada. Ver
+  [[BOM y seleccion de componentes]].
+- **Numero final de canales de motor: abierto.** La propuesta describe **4x DRV8874**; la
+  Revision A monta **2x DRV8874** (U5 y U6).

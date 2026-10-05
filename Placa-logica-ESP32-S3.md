@@ -5,6 +5,8 @@ servos, concentra el sensado y expone los buses de expansion.
 
 Responsables: **J. F. Angulo y F. Gutierrez Apraez**.
 
+![Render 3D de la placa logica, Revision A](assets/render-placa-logica.png)
+
 ---
 
 ## 1. Especificaciones
@@ -42,7 +44,11 @@ Responsables: **J. F. Angulo y F. Gutierrez Apraez**.
 | U10 | TPD4E001DBVR | Proteccion ESD de 4 canales en el USB |
 | | ACS725LLCTR-10AU-T | Sensor de corriente de efecto Hall, 10 A |
 | | INA226AQDGSRQ1 | Monitor de bateria, 0 a 36 V, ADC de 16 bits |
-| | BNO055 / BNO085 | IMU de 9 ejes, sobre header (ver nota en la BOM) |
+| | **BNO08x** (modulo Adafruit) | IMU de 9 ejes con fusion en el chip, sobre socket |
+
+El footprint de la IMU en la Revision A es el de la **breakout Adafruit BNO08x 9-DoF**, con
+la serigrafia `BNO08x 9-DoF` y los pines `3Vo, GND, VIN, SDA, SCL, INT` en un lado y
+`RST, CS, DI, SD0, P0, P1` en el otro. Es decir, **BNO085**, no BNO055.
 
 ---
 
@@ -87,31 +93,41 @@ cada integrado.
 
 ## 5. Buses y perifericos
 
-| Bus | Participantes |
-|---|---|
-| I2C primario | PCA9685, INA226, IMU, TCA9548A |
-| I2C secundario | header de expansion, aislado por el TCA9548A |
-| CAN | SN65HVD230 mas TWAI interno, header dedicado, terminacion de 120 Ohm |
-| UART | header de computo auxiliar (reservado para tarjeta de vision) |
-| SPI | header de expansion |
-| PCNT | 4 headers de encoder B4B-EH-A 1x4P |
-| USB 2.0 | USB-C para flasheo, consola y transporte micro-ROS |
+| Bus | Red del esquematico | GPIO | Participantes |
+|---|---|---|---|
+| I2C on-board | `OB_I2C_SCL` / `OB_I2C_SDA` | IO17 / IO18 | PCA9685, INA226, IMU, TCA9548A |
+| I2C externo | `EXT_I2C_SCL` / `EXT_I2C_SDA` / `EXT_I2C_RST` | IO38 / IO39 / IO40 | header de expansion |
+| CAN | `CAN_TX` / `CAN_RX` | IO6 / IO7 | SN65HVD230 mas TWAI interno, terminacion de 120 Ohm |
+| UART 1 | `UART_1_Tx` / `UART_1_Rx` | IO47 / IO48 | Header J5, computo auxiliar |
+| USB 2.0 | `USB_P` / `USB_N` | IO20 / IO19 | USB-C, flasheo, consola y transporte micro-ROS |
+| Analogico | `SensCurrent_IN` | IO9 (ADC1) | Sensado de corriente |
+| SPI | por asignar | por asignar | header de expansion |
+| PCNT | por asignar | por asignar | 4 conectores B4B-EH-A 1x4P |
 
-Asignacion de pines en [[Fanout y definicion de pines]].
+Son **dos buses I2C independientes por hardware**, cada uno con su propio par de pull-ups de
+10k: `OB_I2C` para los perifericos de la tarjeta y `EXT_I2C` para la expansion, mas una linea
+de reset `EXT_I2C_RST`. Una tarjeta hija no puede colgar el bus interno.
+
+Asignacion completa de pines en [[Fanout y definicion de pines]].
 
 ---
 
 ## 6. Conectores
 
-| Conector | Cantidad | Uso |
-|---|---|---|
-| XT60-F | 2 | Entrada y salida de potencia |
-| Bornera WJ127 5.0 mm, 15 A | 2 | Salidas de motor |
-| B4B-EH-A 1x4P, 2.5 mm | 4 | Encoders en cuadratura |
-| Header 1x3P 2.54 mm | 5 | Servos y expansion |
-| B2B-EH 1x2P, 2.5 mm | 1 | Auxiliar |
-| B2B-ZR 1x2P, 1.5 mm | 1 | Auxiliar |
-| USB4105-GF-A-060 (USB-C) | 1 | Programacion y consola |
+| Designador | Conector | Cantidad | Uso |
+|---|---|---|---|
+| J19, J20 | XT60-F | 2 | Entrada y salida de potencia |
+| | Bornera WJ127 5.0 mm, 15 A | 2 | Salidas de motor |
+| J14 a J17 | B4B-EH-A 1x4P, 2.5 mm | 4 | Encoders en cuadratura, por confirmar |
+| J6 a J10 | Header 1x3P 2.54 mm | 5 | Servos y expansion, por confirmar |
+| J5 | `Conn_01x02_Socket` | 1 | UART 1 hacia computo auxiliar |
+| | B2B-EH 1x2P, 2.5 mm | 1 | Auxiliar |
+| | B2B-ZR 1x2P, 1.5 mm | 1 | Auxiliar |
+| | USB4105-GF-A-060 (USB-C) | 1 | Programacion y consola |
+| SW1, SW2 | B3S-1002 | 2 | RESET y BOOT |
+
+El PCA9685 tiene 16 canales pero en la placa solo hay 5 headers de 3 pines. Queda por
+documentar si el resto sale por el header de expansion o no se ruteo en la Revision A.
 
 ---
 

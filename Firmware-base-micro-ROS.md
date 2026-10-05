@@ -75,7 +75,7 @@ hal/            abstraccion de hardware
  |-- motor.c        PWM, DIR e IPROPI de los DRV8874
  |-- encoder.c      unidades PCNT en cuadratura
  |-- servo.c        PCA9685 por I2C
- |-- imu.c          BNO0xx por I2C
+ |-- imu.c          BNO085 por I2C
  |-- battery.c      INA226 y ACS725
  |-- can.c          TWAI mas SN65HVD230
  |
