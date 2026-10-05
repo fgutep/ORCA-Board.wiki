@@ -7,9 +7,9 @@ Cada entrega del problema especial va acompanada de un espacio de sustentacion d
 
 | Presentacion | Semana | Entrega asociada | Enlace |
 |---|---|---|---|
-| ORCA-Dossier: seleccion de componentes | 4 | [[Entrega 1|Parte 1 Arquitectura y esquematico]] | <https://canva.link/zuls99uxflp5b00> |
+| ORCA-Dossier: seleccion de componentes | 4 | <https://canva.link/zuls99uxflp5b00> |
 | ORCA Board V1 | 6 | avance intermedio | <https://canva.link/zmliug5votr85np> |
-| Layout final y fabricacion | 8 | [[Entrega 2|Parte 2 Layout DRC y firmware base]] | <https://canva.link/bvvc39yn42mhff2> |
+| Layout final y fabricacion | 8 | <https://canva.link/bvvc39yn42mhff2> |
 
 ---
 
