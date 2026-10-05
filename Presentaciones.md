@@ -6,7 +6,7 @@ cada decision.
 Cada entrega del problema especial va acompanada de un espacio de sustentacion de una hora.
 
 | Presentacion | Semana | Enlace |
-|---|---|---|---|
+|---|---|---|
 | ORCA-Dossier: seleccion de componentes | 4 | <https://canva.link/zuls99uxflp5b00> |
 | ORCA Board V1 | 6 |  <https://canva.link/zmliug5votr85np> |
 | Layout final y fabricacion | 8 | <https://canva.link/bvvc39yn42mhff2> |
