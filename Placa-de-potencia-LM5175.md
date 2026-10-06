@@ -70,7 +70,30 @@ proteccion ciclo a ciclo en ambos modos sin cambiar de red de sensado.
 
 ---
 
-## 4. Layout
+## 4. Esquematico
+
+![Esquematico de la placa de potencia](assets/esquematico-potencia.png)
+
+PDF: [esquematico-potencia.pdf](assets/esquematico-potencia.pdf).
+Desglose por grupo de componentes en [[Esquematico borrador]], seccion 4.
+
+Valores leidos del esquematico, por si difieren de lo citado en las presentaciones:
+
+| Designador | Valor | Funcion |
+|---|---|---|
+| U1 | `LM5175PWPR` | Controlador buck-boost sincrono |
+| R12 | `R_SENSE_5mohm` | Resistencia de sensado de corriente, hacia `CS` y `CSG` |
+| R8 | `R_SENSE` 0 Ohm | Jumper en la red de salida |
+| R15 | 0 Ohm | Union entre `GND` y `GNDA` |
+| R3, R2 | 200k, 66.5k | Divisor de `EN/UVLO` |
+| R4, R5 | 93.1k, 71.5k | Divisor de `FB` |
+| R13, R14, RV1 | 49.9k, 1.65k, trimmer | Ajuste de la tension de salida |
+| C19, C20 | 220 uF | Bulk de salida |
+| C2 | 100 uF | Bulk de entrada |
+
+---
+
+## 5. Layout
 
 | Vista | |
 |---|---|
@@ -100,7 +123,7 @@ El analisis del trazado esta en [[Layout PCB 4 capas]].
 
 ---
 
-## 5. Simulacion
+## 6. Simulacion
 
 El lazo se valido en **LTspice** antes de congelar el diseno. Casos **C1 a C5**, con enfasis
 en:
@@ -117,7 +140,7 @@ valores de datasheet rara vez coinciden con la pieza que efectivamente llega.
 
 ---
 
-## 6. Componentes y datasheets
+## 7. Componentes y datasheets
 
 | Componente | Archivo de datasheet |
 |---|---|
@@ -133,7 +156,7 @@ Ver [[Datasheets y referencias]].
 
 ---
 
-## 7. Interfaz con la placa logica
+## 8. Interfaz con la placa logica
 
 La salida de esta placa alimenta la etapa de los DRV8874 de la
 [[placa logica|Placa logica ESP32-S3]]. Ambas placas se alimentan en paralelo del mismo pack:

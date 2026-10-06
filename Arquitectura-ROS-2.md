@@ -10,6 +10,14 @@ y aparece en el grafo de ROS 2 como un nodo mas, sin puente externo.
 
 ## 1. Topologia
 
+![Arquitectura de nodos y topicos ROS 2](assets/arquitectura-ros2.png)
+
+El diagrama separa dos dominios: a la izquierda el **host** (PC, Jetson o Raspberry Pi
+corriendo ROS 2) y a la derecha el **ESP32-S3** como nodo micro-ROS. Entre ambos solo hay
+topicos y servicios estandar, sin puente.
+
+Version en texto del mismo grafo:
+
 ```
    Host (PC / Jetson / Raspberry Pi) - ROS 2        |   ESP32-S3 - nodo micro-ROS
                                                     |

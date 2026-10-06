@@ -7,6 +7,16 @@ Responsables: **J. F. Angulo y F. Gutierrez Apraez**.
 
 ![Render 3D de la placa logica, Revision A](assets/render-placa-logica.png)
 
+## Esquematico
+
+Hoja raiz del esquematico (`Rev V.1.0.0`, 27 de agosto de 2026, KiCad 10.0.5):
+
+![Esquematico de la placa logica, hoja raiz](assets/esquematico-logica-1.png)
+
+Las cuatro hojas (raiz, dos drivers y el buck de 5 V) estan explicadas una a una en
+[[Esquematico borrador]]. PDF completo:
+[esquematico-logica.pdf](assets/esquematico-logica.pdf)
+
 ---
 
 ## 1. Especificaciones
@@ -44,11 +54,11 @@ Responsables: **J. F. Angulo y F. Gutierrez Apraez**.
 | U10 | TPD4E001DBVR | Proteccion ESD de 4 canales en el USB |
 | | ACS725LLCTR-10AU-T | Sensor de corriente de efecto Hall, 10 A |
 | | INA226AQDGSRQ1 | Monitor de bateria, 0 a 36 V, ADC de 16 bits |
-| | **BNO08x** (modulo Adafruit) | IMU de 9 ejes con fusion en el chip, sobre socket |
+| | BNO055 o BNO08x (modulo Adafruit) | IMU de 9 ejes con fusion en el chip, sobre socket |
 
-El footprint de la IMU en la Revision A es el de la **breakout Adafruit BNO08x 9-DoF**, con
-la serigrafia `BNO08x 9-DoF` y los pines `3Vo, GND, VIN, SDA, SCL, INT` en un lado y
-`RST, CS, DI, SD0, P0, P1` en el otro. Es decir, **BNO085**, no BNO055.
+> La IMU tiene una **discrepancia sin resolver**: el simbolo del esquematico es
+> `BNO055_Adafruit` (10 pines) y la serigrafia de la huella en la placa dice `BNO08x 9-DoF`
+> (12 pines). Ver [[BOM y seleccion de componentes]].
 
 ---
 

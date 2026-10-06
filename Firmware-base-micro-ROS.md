@@ -106,13 +106,21 @@ iteracion. Queda como trabajo futuro habilitado por la arquitectura.
 
 ## 6. Deteccion de stall
 
-El DRV8874 entrega la corriente del motor por el pin **IPROPI**, sin shunt externo. El
-firmware usa esa lectura para:
+El DRV8874 entrega la corriente del motor por el pin **IPROPI**, sin shunt externo. El diseno
+previsto es que el firmware use esa lectura para:
 
 1. estimar la carga por motor,
 2. detectar estancamiento (stall) cuando la corriente supera un umbral durante un tiempo,
 3. publicar la corriente en `/corriente`,
 4. exponer el umbral como servicio `/set_stall_threshold` para ajuste en caliente.
+
+> **Bloqueante conocido.** En el esquematico publicado (borrador del 27 de agosto),
+> `IPROPI` termina en una resistencia de 3.92 kOhm a GND y **no llega a ninguna entrada
+> analogica del ESP32-S3**; `nFAULT` tampoco esta conectado. Con ese cableado, los puntos 1,
+> 2 y 4 no se pueden implementar y `/corriente` solo podria publicar la lectura del ACS725
+> del riel principal, no la corriente por motor. Hay que verificarlo contra el esquematico de
+> la Revision A antes de planear el firmware de stall. Ver
+> [[Fanout y definicion de pines]].
 
 ---
 

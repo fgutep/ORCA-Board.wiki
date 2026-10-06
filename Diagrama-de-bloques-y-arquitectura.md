@@ -9,8 +9,25 @@ la trazabilidad de cada bloque a un requerimiento del proyecto.
 
 ## 1. Vista general
 
+![Diagrama de bloques del sistema ORCA-Board](assets/diagrama-de-bloques.png)
+
 El ESP32-S3 es el centro de la arquitectura. Todo lo demas cuelga de el por uno de cinco
 caminos: I2C, PWM/DIR/IPROPI, PCNT, CAN o UART.
+
+Los cuatro dominios del diagrama:
+
+| Dominio | Color en el diagrama | Contenido |
+|---|---|---|
+| **Alimentacion** | amarillo | Bateria LiPo 2S-6S (7.4 a 25.2 V), VBAT, reguladores de 5 V y 3.3 V |
+| **Potencia y actuacion** | rojo | DRV8874 (puente H completo, sensado IPROPI), motores DC con encoders, PCA9685 y banco de servos, periferico PCNT x4 |
+| **Sensado** | verde | BNO085 (IMU con fusion integrada), INA226 (monitor de bateria 0 a 36 V, 16 bits), encoders hacia PCNT |
+| **Comunicacion industrial** | morado | TWAI interno mas transceptor SN65HVD230 hacia el bus CAN |
+
+Fuera de esos dominios quedan el host ROS 2 (PC o Jetson con el agente micro-ROS, por
+Wi-Fi o UART), el computo auxiliar de vision reservado para el futuro (UART y GPIO), y el
+header de expansion estandar.
+
+Version esquematica del mismo flujo:
 
 ```
                      Bateria LiPo 2S-6S (7.4 a 25.2 V)
@@ -38,6 +55,10 @@ caminos: I2C, PWM/DIR/IPROPI, PCNT, CAN o UART.
    |
  I2C externo (bus propio) -> header de expansion
 ```
+
+Leyenda de buses del diagrama: I2C hacia BNO085, INA226 y PCA9685. SPI hacia el header de
+expansion. UART hacia el computo de vision futuro. CAN (TWAI mas SN65HVD230) hacia
+perifericos. PWM, DIR e IPROPI hacia los DRV8874.
 
 Diagrama de bloques original de la propuesta: figura 2 de
 `Problema_Especial_ORCA_Board.pdf`.

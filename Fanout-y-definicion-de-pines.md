@@ -45,7 +45,8 @@ ESP32-S3-WROOM-1.
 | I2C on-board, datos | IO18 | 11 | `OB_I2C_SDA` | Pull-up R3 de 10k a +3V3 |
 | I2C externo, reloj | IO38 | 31 | `EXT_I2C_SCL` | Pull-up R7 de 10k a +3V3 |
 | I2C externo, datos | IO39 | 32 | `EXT_I2C_SDA` | Pull-up R8 de 10k a +3V3 |
-| I2C externo, reset | IO40 | 33 | `EXT_I2C_RST` | Linea de reset del bus de expansion |
+| I2C externo, reset | IO40 | 33 | `EXT_I2C_RST` | `RESET` del multiplexor TCA9548A |
+| Habilitacion del mux | IO41 | 34 | `mux_s_en` | Senal de habilitacion del banco de canales I2C |
 | CAN, transmision | IO6 | 6 | `CAN_TX` | Hacia SN65HVD230 |
 | CAN, recepcion | IO7 | 7 | `CAN_RX` | Hacia SN65HVD230 |
 | UART 1, transmision | IO47 | 24 | `UART_1_Tx` | Hacia J5, `Conn_01x02_Socket` |
@@ -60,17 +61,30 @@ ESP32-S3-WROOM-1.
 
 ### Actuacion (drivers de motor)
 
-| Senal | GPIO | Pin | Red del esquematico | Driver |
+| Senal | GPIO | Pin | Red del esquematico | Pin real del DRV8874 |
 |---|---|---|---|---|
-| Motor 1, entrada 1 | IO16 | 9 | `DRV1_IN1` | DRV8874 U5 |
-| Motor 1, entrada 2 | IO15 | 8 | `DRV1_IN2` | DRV8874 U5 |
-| Motor 1, modo | IO14 | 22 | `DRV1_PMode` | DRV8874 U5 |
-| Motor 2, entrada 1 | IO12 | 20 | `DRV2_IN1` | DRV8874 U6 |
-| Motor 2, entrada 2 | IO13 | 21 | `DRV2_IN2` | DRV8874 U6 |
-| Motor 2, modo | IO11 | 19 | `DRV2_PMode` | DRV8874 U6 |
+| Motor 1, entrada 1 | IO16 | 9 | `DRV1_IN1` | `EN/IN1` |
+| Motor 1, entrada 2 | IO15 | 8 | `DRV1_IN2` | `PH/IN2` |
+| Motor 1, sleep | IO14 | 22 | `DRV1_PMode` | **`NSLEEP`** |
+| Motor 2, entrada 1 | IO12 | 20 | `DRV2_IN1` | `EN/IN1` |
+| Motor 2, entrada 2 | IO13 | 21 | `DRV2_IN2` | `PH/IN2` |
+| Motor 2, sleep | IO11 | 19 | `DRV2_PMode` | **`NSLEEP`** |
 
-`PMode` selecciona el esquema de control del DRV8874 (PH/EN, PWM independiente o puente
-en H). `IN1` e `IN2` son las dos entradas de control del puente.
+> **Cuidado con el nombre.** La red se llama `DRVx_PMode`, pero dentro de la hoja
+> `Driver.kicad_sch` ese pin jerarquico es `nSleep` y va al pin `NSLEEP` del DRV8874. El pin
+> `PMODE` real esta atado a GND, igual que `IMODE`, y `VREF` a +3V3. Es decir, el MCU no
+> selecciona el modo de control: lo unico que controla por esa linea es dormir y despertar el
+> driver. Conviene renombrar la red antes de que el firmware la use.
+
+### Senales del driver que NO llegan al MCU
+
+| Senal | Donde termina | Consecuencia |
+|---|---|---|
+| `IPROPI` | R9 de 3.92 kOhm a GND, dentro de la hoja del driver | **No hay realimentacion de corriente por motor.** La deteccion de stall y el topico `/corriente` no se pueden implementar con el hardware de esta version |
+| `nFAULT` | Pin jerarquico `nFaultD` sin conectar en la hoja raiz | El MCU no se entera de sobrecorriente, sobretemperatura ni falla del driver |
+
+Ambas estan pendientes de confirmar contra el esquematico de la Revision A, porque el export
+publicado es el borrador del 27 de agosto. Ver [[Esquematico borrador]].
 
 ### Sensado
 
@@ -98,7 +112,6 @@ conexion en el esquematico):
 | IO35 | 28 | Marcado **PSRAM** en el simbolo. Evitar |
 | IO36 | 29 | Marcado **PSRAM** en el simbolo. Evitar |
 | IO37 | 30 | Marcado **PSRAM** en el simbolo. Evitar |
-| IO41 | 34 | Libre. Digital |
 | IO42 | 35 | Libre. Digital |
 | IO45 | 26 | Libre. **Strapping pin** (VDD_SPI) |
 | IO46 | 16 | Libre. **Strapping pin**. Solo entrada en algunos modos |
@@ -106,8 +119,14 @@ conexion en el esquematico):
 | RXD0 (IO44) | 36 | Libre. UART0 de consola |
 
 Hay **7 GPIO completamente libres y sin restriccion** (IO1, IO2, IO4, IO5, IO8, IO10, IO21),
-mas IO41 e IO42, mas los dos de UART0. Los marcados como strapping o PSRAM conviene no
-usarlos para funciones criticas.
+mas IO42, mas los dos de UART0. Los marcados como strapping o PSRAM conviene no usarlos para
+funciones criticas.
+
+> Esos 7 pines libres **no alcanzan** para lo que falta: 8 lineas de encoder en cuadratura,
+> 2 de `IPROPI`, 2 de `nFAULT`, el `OE` del PCA9685, el `ALERT` del INA226 y el SPI del header
+> de expansion suman mas de 15 senales. Si todas esas funciones deben existir, el presupuesto
+> de pines de la Revision A no da y hay que decidir cuales se sacrifican, cuales pasan por el
+> mux I2C y cuales esperan a una Revision B.
 
 ---
 
@@ -148,17 +167,19 @@ transporte de micro-ROS y eso inhabilitaria ADC2.
 Las siguientes senales **no aparecen en la hoja de MCU** del esquematico. Pueden estar en
 otras hojas, ir a un header de GPIO general, o no estar conectadas en la Revision A:
 
-| Senal | Estado |
+| Senal | Estado en el borrador del 27-ago |
 |---|---|
-| Encoders (4 canales, 8 lineas A y B hacia PCNT) | sin asignar en esta hoja |
-| `IPROPI` de los DRV8874 (corriente por motor) | sin asignar en esta hoja |
-| `nFAULT` de los DRV8874 | sin asignar en esta hoja |
-| `nSLEEP` de los DRV8874 | sin asignar en esta hoja |
-| `OE` del PCA9685 | sin asignar en esta hoja |
-| `ALERT` del INA226 | sin asignar en esta hoja |
-| `INT` y `RST` del modulo BNO08x | sin asignar en esta hoja |
-| LED de estado (KT-0603R) | sin asignar en esta hoja |
-| SPI del header de expansion | sin asignar en esta hoja |
+| Encoders (4 canales, 8 lineas A y B hacia PCNT) | **sin asignar**, no aparecen en ninguna hoja |
+| `IPROPI` de los DRV8874 | **no llega al MCU**, termina en R9 a GND |
+| `nFAULT` de los DRV8874 | **no llega al MCU**, pin jerarquico sin conectar |
+| `nSLEEP` de los DRV8874 | asignado, pero bajo el nombre de red `DRVx_PMode` |
+| PCA9685 completo (servos, incluido `OE`) | **no esta en el esquematico**. El TODO de la hoja raiz lo marca sin hacer |
+| INA226 y su `ALERT` | **no estan en el esquematico**, aunque si en la BOM |
+| ACS725 | **no esta en el esquematico**, aunque si en la BOM. `SensCurrent_IN` (IO9) es la red que lo esperaria |
+| `INT`, `RST`, `PS0`, `PS1` y `ADR` de la IMU | marcados como no conectados en la hoja raiz. La IMU queda solo por I2C, sin interrupcion |
+| LED de estado | D1, conectado al riel de 3.3 V a traves de R6 de 680 Ohm. **No es controlable por el MCU**, solo indica que hay 3.3 V |
+| SPI del header de expansion | sin asignar |
+| Salidas del mux I2C | `I2C_SDA_CH0` a `CH4` y `I2C_SCL_CH0` a `CH4` existen como redes; el TODO pide conectarlas a headers |
 
 Ver la seccion de preguntas abiertas al final de esta pagina.
 

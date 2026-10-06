@@ -112,24 +112,28 @@ entraron durante el trazado del esquematico:
 
 ### Sensor de orientacion
 
-**Resuelto: la Revision A monta BNO085.** El footprint en la placa es el de la breakout
-**Adafruit BNO08x 9-DoF**, con serigrafia `BNO08x 9-DoF` y los pines `3Vo, GND, VIN, SDA,
-SCL, INT` en un lado y `RST, CS, DI, SD0, P0, P1` en el otro. Va sobre socket, no soldada.
-
-Historial de la confusion, por si aparece en material antiguo:
+> **Punto abierto, y conviene revisarlo antes de ensamblar.** El esquematico y la placa no
+> citan la misma IMU, y los dos modulos candidatos **no tienen el mismo numero de pines**.
 
 | Fuente | Parte citada |
 |---|---|
 | Propuesta del problema especial | BNO085 |
 | Presentacion semana 4 | BNO085 |
 | BOM presentacion semana 6 | `BNO055_Adafruit1`, BNO055 |
+| Titulo del bloque en el esquematico | `IMU-BNO085` |
+| **Simbolo usado en el esquematico** | **`BNO055_Adafruit`**, con pines Vin, 3vo, GND, SDA, SCL, RST, PS0, PS1, INT y ADR (10 pines) |
+| **Serigrafia de la huella en la PCB** | **`BNO08x 9-DoF`**, con pines 3Vo, GND, VIN, SDA, SCL, INT, RST, CS, DI, SD0, P0 y P1 (12 pines) |
 | Nota TODO del esquematico | "Conectar IMU (BMO055)" |
-| **Footprint de la Revision A** | **Adafruit BNO08x, es decir BNO085** |
 
-Datasheet de referencia: `BNO080_085-Datasheet_v1.16.pdf`.
+La breakout Adafruit **BNO055** tiene 10 pines y la **BNO08x** tiene 12, con orden distinto.
+Si el simbolo del esquematico es el del BNO055 y la huella asignada es la del BNO08x, el
+modulo no asienta bien y las conexiones de I2C quedan corridas. Hay que abrir el proyecto de
+KiCad, mirar que huella tiene asignada el simbolo y dejar la decision registrada aqui.
 
-> Pendiente menor: la nota TODO del esquematico sigue diciendo BNO055 y conviene corregirla
-> para que no induzca al error en una revision futura.
+Datasheet de referencia disponible: `BNO080_085-Datasheet_v1.16.pdf`.
+
+En ambos casos la IMU va **sobre socket**, no soldada, asi que el modulo se puede cambiar sin
+tocar la PCB. Lo que no se puede cambiar sin refabricar es la huella.
 
 ---
 
