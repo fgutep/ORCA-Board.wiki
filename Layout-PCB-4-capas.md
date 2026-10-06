@@ -93,6 +93,8 @@ Leyendo el render superior, el flujo de potencia va de izquierda a derecha:
 
 ## 3. Placa logica
 
+![Layout de la placa de logica](assets/render-placa-logica.png)
+
 | Parametro | Valor |
 |---|---|
 | Dimensiones | 85 mm x 72 mm |
