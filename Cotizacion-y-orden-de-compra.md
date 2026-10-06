@@ -81,7 +81,60 @@ ahi se detectan diodos y electroliticos invertidos, que es el error de PCBA mas 
 
 ---
 
-## 4. Presupuesto del proyecto
+## 4. Costo de las dos placas
+
+| | Placa logica | Placa de potencia |
+|---|---|---|
+| Referencias unicas | 44 | 30 |
+| Componentes totales | 83 | 47 |
+| **Costo de componentes** | **USD 24.79** | **USD 16.24** |
+| Tipo de pedido | PCBA completa (JLCPCB) | PCB desnuda |
+| Cargo por partes Extended | cotizando | no aplica |
+| Ensamblaje y setup | cotizando | mano de obra propia |
+| Fuente del precio | carrito JLCPCB del 23/09/2026 | fichas LCSC, cantidad 1+, 5/10/2026 |
+| Detalle | [[BOM y seleccion de componentes]] | [[BOM de la placa de potencia]] |
+
+**Componentes de un juego completo: USD 41.03.**
+
+A eso hay que sumarle, y todavia no esta cotizado:
+
+| Concepto | Estado |
+|---|---|
+| Fabricacion de las dos PCB de 4 capas | cotizando |
+| Cargo por partes Extended de la placa logica | cotizando |
+| Ensamblaje SMD de la placa logica | cotizando |
+| Envio internacional | cotizando |
+
+### Los dos numeros no son estrictamente comparables
+
+- El de la **placa logica** sale de un carrito real de JLCPCB, con las cantidades del pedido y
+  sus descuentos por volumen.
+- El de la **placa de potencia** sale de consultar LCSC pieza por pieza a **cantidad 1**, que
+  es el peor caso. Ademas, varias resistencias y condensadores 0603 tienen cantidad minima de
+  50 o 100 unidades, asi que el carrito real costara mas que la suma, aunque el costo
+  atribuible a una tarjeta siga siendo ~USD 16.
+
+Para cerrar la cotizacion con cifras homogeneas hace falta **armar el carrito de JLCPCB de la
+placa de potencia** y reemplazar la tabla de [[BOM de la placa de potencia]].
+
+### Donde esta el dinero
+
+| Linea | Placa | USD | Peso en su placa |
+|---|---|---|---|
+| 4x PSMN3R2-40YLDX | potencia | 6.13 | 37.7 % |
+| LM5175PWPR | potencia | 3.77 | 23.2 % |
+| INA226AQDGSRQ1 | logica | 4.16 | 17 % |
+| ESP32-S3-WROOM-1-N4 | logica | 4.12 | 17 % |
+| PCA9685PW | logica | 2.87 | 12 % |
+| Inductor PA4344 | potencia | 1.95 | 12.0 % |
+
+Comparando: la placa de potencia es **un tercio mas barata en componentes** que la logica, con
+la mitad de piezas, pero su costo se concentra en tres referencias de potencia que son
+justamente las de mayor riesgo de abastecimiento. Ver [[Riesgos y contingencias]].
+
+---
+
+## 5. Presupuesto del proyecto
 
 Del presupuesto estimado en la propuesta (pesos colombianos):
 
@@ -98,7 +151,7 @@ PCB ya incluye margen para una **Revision B**.
 
 ---
 
-## 5. Cronologia de la orden
+## 6. Cronologia de la orden
 
 | Hito | Fecha comprometida | Estado |
 |---|---|---|
@@ -111,7 +164,7 @@ PCB ya incluye margen para una **Revision B**.
 
 ---
 
-## 6. Evidencia a guardar
+## 7. Evidencia a guardar
 
 Para sostener el nivel Excelente, la rubrica pide **fecha de entrega confirmada dentro del
 receso**. Hay que archivar:

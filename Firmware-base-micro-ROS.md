@@ -25,10 +25,13 @@ Esta decision es la que define el objetivo especifico 2 del proyecto.
 
 ## 2. Entorno de desarrollo
 
+> **Instalacion y uso paso a paso en [[Guia de uso de micro-ROS]]**: version instalada,
+> transportes, agente, estructura minima de un nodo y como comprobar que funciona.
+
 | | |
 |---|---|
 | Target | ESP32-S3 (modulo WROOM-1-N4) |
-| Framework | **ESP-IDF** |
+| Framework | **Arduino core** con la libreria `micro_ros_arduino` 2.0.8-kilted. La propuesta decia ESP-IDF, ver [[Guia de uso de micro-ROS]] seccion 9 |
 | Middleware | **micro-ROS** (componente para ESP-IDF) |
 | Transporte | Serie por USB-C, y Wi-Fi via UDP como alternativa |
 | Lado host | Agente micro-ROS corriendo sobre PC, Jetson o Raspberry Pi con ROS 2 |

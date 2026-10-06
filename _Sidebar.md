@@ -6,6 +6,7 @@
 
 - [[Parte 1 Arquitectura y esquematico]]
 - [[BOM y seleccion de componentes]]
+- [[BOM de la placa de potencia]]
 - [[Diagrama de bloques y arquitectura]]
 - [[Esquematico borrador]]
 - [[Modularidad y definición de board]]
@@ -16,6 +17,7 @@
 - [[Layout PCB 4 capas]]
 - [[DRC y cumplimiento de fabricante]]
 - [[Firmware base micro-ROS]]
+- [[Guia de uso de micro-ROS]]
 - [[Fanout y definicion de pines]]
 - [[Cotizacion y orden de compra]]
 
