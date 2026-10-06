@@ -19,8 +19,8 @@ Paginas de la wiki: [[Parte 1 Arquitectura y esquematico]]
 |---|---|---|---|---|---|
 | BOM y seleccion de componentes | 25 | Lista incompleta, sin justificacion de potencia | BOM completa pero sin criterios claros | BOM justificada con niveles de potencia | BOM con alternativas, disponibilidad y margenes verificados |
 | Diagrama de bloques y arquitectura | 25 | Ausente o inconsistente con la propuesta | Bloques principales presentes | Bloques mas interfaces (I2C, SPI, CAN) definidos | Arquitectura trazable a requerimientos, con riesgos identificados |
-| Esquematico borrador | 30 | Incompleto o con errores de conexion graves | Cubre subsistemas principales | Cubre subsistemas principales y aislamiento de potencia | Completo, con revision de alta frecuencia y aislamiento de potencia |
-| Modularidad y definicion de board | 20 | No considerada | Mencionada sin criterio | Elementos reemplazables identificados, tamano estimado | Estrategia de modularidad clara mas restricciones mecanicas |
+| Esquematico borrador | 25 | Incompleto o con errores de conexion graves | Cubre subsistemas principales | Cubre subsistemas principales y aislamiento de potencia | Completo, con revision de alta frecuencia y aislamiento de potencia |
+| Modularidad y definicion de board | 25 | No considerada | Mencionada sin criterio | Elementos reemplazables identificados, tamano estimado | Estrategia de modularidad clara mas restricciones mecanicas |
 
 ---
 
@@ -34,10 +34,10 @@ segundo tramo del proyecto durante la semana de receso.
 | Criterio | Peso | Insuficiente (0 a 59) | Aceptable (60 a 74) | Bueno (75 a 89) | Excelente (90 a 100) |
 |---|---|---|---|---|---|
 | Layout PCB (4 capas) | 25 | Routing incompleto o sin plano de referencia | Routing funcional basico | Routing con buenas practicas de potencia y retorno | Layout optimizado para cumplimiento IPC/NTC |
-| DRC y cumplimiento de fabricante | 20 | Sin DRC | DRC generico | DRC ajustado al fabricante seleccionado | DRC mas DFM sin violaciones, documentado |
+| DRC y cumplimiento de fabricante | 25 | Sin DRC | DRC generico | DRC ajustado al fabricante seleccionado | DRC mas DFM sin violaciones, documentado |
 | Firmware base (micro-ROS) | 25 | No compila | Compila micro-ROS en ESP-IDF | Compila mas estructura de nodo definida | Nodo publica y suscribe topicos de prueba |
-| Fanout y definicion de pines | 15 | Sin asignacion | Asignacion parcial | Fanout completo y coherente con esquematico | Fanout validado contra perifericos (UART, CAN, I2C) |
-| Cotizacion y orden de compra emitida antes del receso | 15 | Sin cotizacion | Cotizacion preliminar | Cotizacion final mas sustrato seleccionado | Orden emitida con fecha de entrega confirmada dentro del receso, ensamblaje SMD de poderse |
+| Fanout y definicion de pines | 12.5 | Sin asignacion | Asignacion parcial | Fanout completo y coherente con esquematico | Fanout validado contra perifericos (UART, CAN, I2C) |
+| Cotizacion y orden de compra emitida antes del receso | 12.5 | Sin cotizacion | Cotizacion preliminar | Cotizacion final mas sustrato seleccionado | Orden emitida con fecha de entrega confirmada dentro del receso, ensamblaje SMD de poderse |
 
 ---
 
@@ -76,10 +76,10 @@ consecuencia real en la nota.
 
 | Entrega | Peso sugerido | Justificacion |
 |---|---|---|
-| Entrega 1 | 20 % | Cierre de arquitectura: reduce el riesgo de rediseno posterior |
-| Entrega 2 | 20 % | Layout y orden de compra: habilita todo el tramo de fabricacion |
+| Entrega 1 | 25 % | Cierre de arquitectura: reduce el riesgo de rediseno posterior |
+| Entrega 2 | 25 % | Layout y orden de compra: habilita todo el tramo de fabricacion |
 | Entrega 3 | 25 % | Verificacion Rev. A: primera evidencia de hardware funcional |
-| Entrega Final | 35 % | Validacion integral, documentacion y socializacion |
+| Entrega Final | 25 % | Validacion integral, documentacion y socializacion |
 | **Total** | **100 %** | |
 
 ### Nota de riesgo
