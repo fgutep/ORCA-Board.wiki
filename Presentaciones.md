@@ -146,4 +146,4 @@ el repositorio: [`docs/img/poster.jpg`][poster] (agregado el 18-nov-2026, commit
 | Verificacion de la Revision A | 12 | Entrega 3 ([[Parte 3 Verificacion Revision A]]) | ⏳ Enlace por agregar en esta pagina |
 | Integracion, validacion y documentacion | 16 | Entrega Final ([[Parte 4 Integracion validacion y documentacion]]) | ⏳ Programada para el 30-nov-2026 |
 
-[poster]: https://github.com/fgutep/ORCA-Board/blob/dfe509c9ac104e451487e4ffe2b012f5739a9ba6/docs/img/poster.jpg
+[poster]: https://github.com/fgutep/ORCA-Board/blob/f16467104bf1d58d64501bef024676ff70e74231/docs/img/poster.jpg

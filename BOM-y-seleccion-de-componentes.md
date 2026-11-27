@@ -2,8 +2,9 @@
 
 **Criterio 1 de la rubrica de [[Parte 1 Arquitectura y esquematico]] (peso 25).**
 
-Fuente viva de la BOM de la placa logica:
-<https://docs.google.com/spreadsheets/d/1o2bpRf4tdiMUVkian9nO1NoXQ4LNSvZRDgK6svuyaUw/edit>
+Fuente principal de la BOM de la placa logica: el CSV del repositorio
+[`Hardware/BOM-ORCA-BOARD-control.csv`][bom-csv] (formato JLCPCB). Referencia secundaria con precios y
+estado de stock: el [Google Sheet](https://docs.google.com/spreadsheets/d/1o2bpRf4tdiMUVkian9nO1NoXQ4LNSvZRDgK6svuyaUw/edit).
 
 ---
 
@@ -214,7 +215,7 @@ Resistencias: 11 valores entre 120 Ohm y 200 kOhm, todas 0603 al 1 % (la de 10 k
 Condensadores: 10 valores entre 120 pF y 100 uF; 100 nF X7R 0603 es el desacople general
 con 10 unidades.
 
-La tabla completa, con subtotales y estado de stock, esta en el
+La lista completa de partes esta en el CSV del repositorio ([`BOM-ORCA-BOARD-control.csv`][bom-csv]); los subtotales y el estado de stock, en el
 [Google Sheet de la BOM](https://docs.google.com/spreadsheets/d/1o2bpRf4tdiMUVkian9nO1NoXQ4LNSvZRDgK6svuyaUw/edit).
 
 ---
@@ -236,9 +237,33 @@ contingencia no hizo falta. Proximo paso: agregar la columna de alternativas a l
 - [[Cotizacion y orden de compra]]: precios, cargos Extended y emision de la orden.
 - [[Estado del arte]]: comparacion con las tarjetas comerciales equivalentes.
 
-> **Donde vive la BOM de la placa logica.** Se publica en el
-> [Google Sheet](https://docs.google.com/spreadsheets/d/1o2bpRf4tdiMUVkian9nO1NoXQ4LNSvZRDgK6svuyaUw/edit).
-> El esquematico de control no lleva campos LCSC. La BOM de la placa de potencia esta en el
-> repositorio ([[BOM de la placa de potencia]]).
+> **Donde vive la BOM de la placa logica.** La fuente principal es el CSV del repositorio,
+> [`Hardware/BOM-ORCA-BOARD-control.csv`][bom-csv] (formato JLCPCB: Comment, Designator, Footprint,
+> LCSC, Quantity). Se genero del carrito JLCPCB del 23-sep-2026 casado con los designadores del
+> esquematico: 44 lineas con LCSC que suman 83 piezas, mas U1 (breakout Adafruit BNO085, montado
+> aparte y sin LCSC). Desde el commit 14a3aea los simbolos del esquematico de control llevan el
+> campo LCSC (75 simbolos en las 6 hojas). El Google Sheet queda como referencia secundaria. La BOM y
+> el CPL de la placa de potencia estan en [`Hardware-Potencia/jlcpcb/production_files/`][pot-prod]
+> ([[BOM de la placa de potencia]]).
 
-[fw]: https://github.com/fgutep/ORCA-Board/blob/dfe509c9ac104e451487e4ffe2b012f5739a9ba6/firmware/orca_micro_ros/README.md
+---
+
+## 6. Observaciones del cruce BOM / KiCad
+
+Al casar el carrito con el esquematico y con el bring-up quedaron estas diferencias a tener en cuenta
+al leer la BOM:
+
+| Elemento | En la BOM / carrito | En KiCad o en el bring-up |
+|---|---|---|
+| J3, J4 | Borne WJ127-5.0 (paso de 5.0 mm) | Huella Phoenix MPT de 2.54 mm |
+| D_2 (B340) | B340A-E3/61T, encapsulado SMA | Huella D_SMC |
+| Condensadores de VBUS | Cin1 y otros de 10 uF y los de 22 uF del buck son de 25 V; los bulk de 100 uF son de 63 V | Tension nominal de VBUS por revisar contra el margen de cada condensador |
+| R6 | 680 Ω | El bring-up registra que se monto 0 Ω |
+| D1 (LED) | Presente en la BOM | El bring-up registra D1 sin poblar ([`physical_debug`][hw-dbg]) |
+
+Estas observaciones se resuelven al sincronizar la BOM y las huellas en la siguiente revision.
+
+[bom-csv]: https://github.com/fgutep/ORCA-Board/blob/f16467104bf1d58d64501bef024676ff70e74231/Hardware/BOM-ORCA-BOARD-control.csv
+[pot-prod]: https://github.com/fgutep/ORCA-Board/blob/f16467104bf1d58d64501bef024676ff70e74231/Hardware-Potencia/jlcpcb/production_files
+[hw-dbg]: https://github.com/fgutep/ORCA-Board/blob/f16467104bf1d58d64501bef024676ff70e74231/Hardware/physical_debug/README.md
+[fw]: https://github.com/fgutep/ORCA-Board/blob/f16467104bf1d58d64501bef024676ff70e74231/firmware/orca_micro_ros/README.md

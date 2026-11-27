@@ -13,13 +13,14 @@ sin necesidad de un nodo puente externo.
 | Asesora | Alba Avila |
 | Semestre | 2026-II (clases 3 ago, receso 28 sep a 3 oct, fin de clases 28 nov) |
 | Estado | Revision A de ambas placas fabricada, verificada y validada en SWARM. Entrega Final el 30-nov-2026 |
-| Corte del repositorio | [`dfe509c`](https://github.com/fgutep/ORCA-Board/tree/dfe509c9ac104e451487e4ffe2b012f5739a9ba6) (26-nov-2026); las cifras de esta wiki enlazan a ese commit |
+| Corte del repositorio | [`f164671`](https://github.com/fgutep/ORCA-Board/tree/f16467104bf1d58d64501bef024676ff70e74231) (26-nov-2026); las cifras de esta wiki enlazan a ese commit |
 
 ## Estado por placa
 
 | Placa | Estado |
 |---|---|
-| Control Rev A (ESP32-S3) | ✅ Autoprueba 8 PASS, 0 FAIL; VBUS de 8 a 22 V; DRV8874 probados con N20 y Faulhaber; servos con el brazo por gestos; BNO085 montado; nodo micro-ROS `/orca_board` (ROS 2 Jazzy); validada en SWARM por Wi-Fi con una Raspberry Pi 5 |
+| Control Rev A (ESP32-S3) | ✅ Autoprueba 8 PASS, 0 FAIL; VBUS de 8 a 22 V; DRV8874 probados con N20 y Faulhaber; servos con el brazo por gestos; BNO085 montado; nodo micro-ROS `/orca_board` (ROS 2 Jazzy); validada en SWARM por Wi-Fi con una Raspberry Pi 5 ([video](https://youtu.be/ohQkxq8agtg)) |
+| Robot diferencial | ✅ ORCA integrada con micro-ROS, ROS 2 y reconocimiento visual tipo TurtleBot ([[Parte 4 Integracion validacion y documentacion]]) |
 | Potencia (LM5175) | ✅ Placa 2 caracterizada en las cuatro esquinas de diseno, hasta 198.7 W; continuo practico ≈ 120 W sin disipador. Placa 1 con LM5175 defectuoso de fabrica, reclamo a JLCPCB. Rev 2 simulada |
 
 Resumen frente a la propuesta en [[Estado del proyecto frente a la propuesta]].
@@ -133,10 +134,12 @@ ROS 2, reduciendo la duplicacion de esfuerzo de hardware y comunicacion.
 ## Enlaces rapidos
 
 - Propuesta del problema especial: `Problema_Especial_ORCA_Board.pdf`
-- BOM de la placa logica (Google Sheets):
+- BOM de la placa logica (CSV en el repositorio): [`BOM-ORCA-BOARD-control.csv`](https://github.com/fgutep/ORCA-Board/blob/f16467104bf1d58d64501bef024676ff70e74231/Hardware/BOM-ORCA-BOARD-control.csv)
+- BOM de la placa logica (Google Sheets, referencia):
   <https://docs.google.com/spreadsheets/d/1o2bpRf4tdiMUVkian9nO1NoXQ4LNSvZRDgK6svuyaUw/edit>
+- Video de la prueba en SWARM: <https://youtu.be/ohQkxq8agtg>
 - Presentacion semana 4: <https://canva.link/zuls99uxflp5b00>
 - Presentacion semana 6: <https://canva.link/zmliug5votr85np>
 - Presentacion semana 8: <https://canva.link/bvvc39yn42mhff2>
 - Repositorio: <https://github.com/fgutep/ORCA-Board>
-- Poster de la Semana de la Innovacion: [`docs/img/poster.jpg`](https://github.com/fgutep/ORCA-Board/blob/dfe509c9ac104e451487e4ffe2b012f5739a9ba6/docs/img/poster.jpg)
+- Poster de la Semana de la Innovacion: [`docs/img/poster.jpg`](https://github.com/fgutep/ORCA-Board/blob/f16467104bf1d58d64501bef024676ff70e74231/docs/img/poster.jpg)

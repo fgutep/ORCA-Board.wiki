@@ -4,7 +4,7 @@ Como compilar, flashear y operar el nodo micro-ROS de ORCA-Board. Esta pagina es
 que hacer. El porque y la estructura del nodo estan en [[Firmware base micro-ROS]], y la interfaz de
 topicos en [[Arquitectura ROS 2]].
 
-Referencia completa: [`firmware/orca_micro_ros/README.md`][fw] (corte `dfe509c`).
+Referencia completa: [`firmware/orca_micro_ros/README.md`][fw] (corte `f164671`).
 
 ---
 
@@ -83,8 +83,7 @@ env -i HOME=$HOME PATH=$HOME/.platformio/penv/bin:/usr/bin:/bin \
 ./agent.sh udp          # en el host con esa IP (puerto UDP 8888)
 ```
 
-El host y la placa deben estar en la misma red sin aislamiento de clientes. Este es el transporte
-de la validacion en SWARM con una Raspberry Pi 5 ([[Parte 4 Integracion validacion y documentacion]]).
+El host y la placa deben estar en la misma red sin aislamiento de clientes. El README del firmware (26-nov, previo a la integracion con SWARM) lo lista como "compila; sin probar contra un agente". El equipo lo probo despues en la integracion con SWARM: la placa respondio por Wi-Fi a senales de movimiento desde ROS 2 en una Raspberry Pi 5 ([video](https://youtu.be/ohQkxq8agtg), [[Parte 4 Integracion validacion y documentacion]]).
 
 > Consecuencia de hardware: con Wi-Fi activo no se puede usar ADC2. El sensado analogico de la
 > placa esta en ADC1 (IO9). Ver [[Fanout y definicion de pines]].
@@ -150,7 +149,7 @@ En la Entrega 2 esta pagina describia la libreria precompilada `micro_ros_arduin
 el Arduino IDE. El firmware final usa `micro_ros_platformio` con ROS 2 Jazzy y PlatformIO; esa
 carpeta no forma parte del repositorio.
 
-[fw]: https://github.com/fgutep/ORCA-Board/blob/dfe509c9ac104e451487e4ffe2b012f5739a9ba6/firmware/orca_micro_ros/README.md
-[agent]: https://github.com/fgutep/ORCA-Board/blob/dfe509c9ac104e451487e4ffe2b012f5739a9ba6/firmware/orca_micro_ros/agent.sh
-[pio]: https://github.com/fgutep/ORCA-Board/blob/dfe509c9ac104e451487e4ffe2b012f5739a9ba6/firmware/orca_micro_ros/platformio.ini
-[colcon]: https://github.com/fgutep/ORCA-Board/blob/dfe509c9ac104e451487e4ffe2b012f5739a9ba6/firmware/orca_micro_ros/colcon.meta
+[fw]: https://github.com/fgutep/ORCA-Board/blob/f16467104bf1d58d64501bef024676ff70e74231/firmware/orca_micro_ros/README.md
+[agent]: https://github.com/fgutep/ORCA-Board/blob/f16467104bf1d58d64501bef024676ff70e74231/firmware/orca_micro_ros/agent.sh
+[pio]: https://github.com/fgutep/ORCA-Board/blob/f16467104bf1d58d64501bef024676ff70e74231/firmware/orca_micro_ros/platformio.ini
+[colcon]: https://github.com/fgutep/ORCA-Board/blob/f16467104bf1d58d64501bef024676ff70e74231/firmware/orca_micro_ros/colcon.meta

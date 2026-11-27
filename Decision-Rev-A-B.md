@@ -6,7 +6,7 @@ Niveles de la rubrica: sin analisis (insuficiente), lista de fallos (aceptable),
 raiz** (bueno), **plan de correccion con criterio go/no-go para Rev. B** (excelente).
 
 > **Estado de esta pagina: propuesta de decision para que el equipo la confirme.** Consolida los
-> hallazgos de las dos placas registrados en el repositorio (corte `dfe509c`). La decision final la
+> hallazgos de las dos placas registrados en el repositorio (corte `f164671`). La decision final la
 > toma el equipo con la asesora.
 
 ---
@@ -34,7 +34,7 @@ raiz** (bueno), **plan de correccion con criterio go/no-go para Rev. B** (excele
 | P-b | Placa 2: apagados el 23-nov | Fuga transitoria en el pin EN (≈ 90 µA); la placa volvio a funcionar el 24-nov. Hipotesis principal: layout del entorno del LM5175 (componentes a 16–29 mm de U1) | [04][p04] |
 | P-c | Corte en la zona de transicion (Vout/Vin ≈ 1.0–1.2) | Probable sensado de corriente (CS no Kelvin) o compensacion de pendiente (C6 = 270 pF frente a ≈ 376 pF) | [04][p04], [registro][reg] |
 | P-d | Q3/Q4 a 142–180 °C a 200 W | Disipacion de la pierna de boost sin disipador; continuo practico ≈ 120 W | [04][p04] |
-| P-e | MOSFET montado distinto al del esquematico | Simbolo `PSMN3R2-40YLD`; en la placa estan los BUK9Y3R5-40E (marcado 93E540) | [02][p02], [cambios Rev 2][cambios] (C12) |
+| P-e | MOSFET montado distinto al del esquematico | Simbolo `PSMN3R2-40YLD`; en la placa estan los BUK9Y3R5-40E (marcado 93E540). Resuelto en documentacion: el KiCad declara BUK9Y3R5-40E desde `14a3aea` | [02][p02], [kicad_sch][sch] |
 
 ---
 
@@ -61,9 +61,10 @@ de 10 mm, C11 a menos de 2 mm de VCC, bootstrap pegado a BOOT/SW, C_EN en el pin
 resistencias de gate y snubbers opcionales, test points, R1 de 2.2–4.7 Ω, compensacion de pendiente
 (P17) y mejora termica de Q3/Q4 (P18).
 
-Proteccion de sistema (borrador [`CAMBIOS_Mejoras_Rev2_borrador.md`][cambios]): Q5 SiRS4401DP de
-polaridad (aprobado por simulacion), F1 0456025.ER (aprobado), interruptor de salida Q6 con PGOOD
-(decision provisional), snubber de hot-plug en VBUS (pendiente de la SOA de Q5).
+Proteccion de sistema (secciones 3 y 4 de [`RESULTADOS_Sim_Rev2.md`][res]): Q5 SiRS4401DP de
+polaridad (aprobado por simulacion), F1 0456025.ER (aprobado por simulacion), interruptor de salida
+Q6 con PGOOD (red de gate recomendada, provisional), snubber de hot-plug en VBUS (no comprometido,
+falta la SOA de Q5).
 
 **Estado de la Rev 2 de potencia: simulada, no fabricada.** Simulaciones S1–S5 en LTspice 26.0.2;
 resultados en [`RESULTADOS_Sim_Rev2.md`][res]. S1, S2, S3 y S5 corridas; S4c con remedio, S4d y S4e
@@ -82,17 +83,17 @@ en curso.
 la Rev A operativa en ambas placas, la Rev B y la Rev 2 quedan documentadas como trabajo futuro
 habilitado por esta lista, segun la contingencia de R2 en [[Riesgos y contingencias]].
 
-[d02]: https://github.com/fgutep/ORCA-Board/blob/dfe509c9ac104e451487e4ffe2b012f5739a9ba6/Hardware/physical_debug/02_errata_SW1_SW2.md
-[d04]: https://github.com/fgutep/ORCA-Board/blob/dfe509c9ac104e451487e4ffe2b012f5739a9ba6/Hardware/physical_debug/04_retiro_SW2.md
-[d05]: https://github.com/fgutep/ORCA-Board/blob/dfe509c9ac104e451487e4ffe2b012f5739a9ba6/Hardware/physical_debug/05_revision_CAN_I2C_sensores.md
-[d06]: https://github.com/fgutep/ORCA-Board/blob/dfe509c9ac104e451487e4ffe2b012f5739a9ba6/Hardware/physical_debug/06_retrabajo_I2C_INA226_PCA9685.md
-[d07]: https://github.com/fgutep/ORCA-Board/blob/dfe509c9ac104e451487e4ffe2b012f5739a9ba6/Hardware/physical_debug/07_revision_potencia.md
-[d10]: https://github.com/fgutep/ORCA-Board/blob/dfe509c9ac104e451487e4ffe2b012f5739a9ba6/Hardware/physical_debug/10_banco_motores.md
-[d11]: https://github.com/fgutep/ORCA-Board/blob/dfe509c9ac104e451487e4ffe2b012f5739a9ba6/Hardware/physical_debug/11_ensayo_motores_N20_Faulhaber.md
-[fw]: https://github.com/fgutep/ORCA-Board/blob/dfe509c9ac104e451487e4ffe2b012f5739a9ba6/firmware/orca_micro_ros/README.md
-[p01]: https://github.com/fgutep/ORCA-Board/blob/dfe509c9ac104e451487e4ffe2b012f5739a9ba6/Hardware-Potencia/physical_debug/01_diagnostico_placa1.md
-[p02]: https://github.com/fgutep/ORCA-Board/blob/dfe509c9ac104e451487e4ffe2b012f5739a9ba6/Hardware-Potencia/physical_debug/02_protocolo_bringup.md
-[p04]: https://github.com/fgutep/ORCA-Board/blob/dfe509c9ac104e451487e4ffe2b012f5739a9ba6/Hardware-Potencia/physical_debug/04_falla_placa2_y_mejoras.md
-[reg]: https://github.com/fgutep/ORCA-Board/blob/dfe509c9ac104e451487e4ffe2b012f5739a9ba6/Hardware-Potencia/pruebas_carga/registro.md
-[cambios]: https://github.com/fgutep/ORCA-Board/blob/dfe509c9ac104e451487e4ffe2b012f5739a9ba6/simulacion/rev2/CAMBIOS_Mejoras_Rev2_borrador.md
-[res]: https://github.com/fgutep/ORCA-Board/blob/dfe509c9ac104e451487e4ffe2b012f5739a9ba6/simulacion/rev2/RESULTADOS_Sim_Rev2.md
+[d02]: https://github.com/fgutep/ORCA-Board/blob/f16467104bf1d58d64501bef024676ff70e74231/Hardware/physical_debug/02_errata_SW1_SW2.md
+[d04]: https://github.com/fgutep/ORCA-Board/blob/f16467104bf1d58d64501bef024676ff70e74231/Hardware/physical_debug/04_retiro_SW2.md
+[d05]: https://github.com/fgutep/ORCA-Board/blob/f16467104bf1d58d64501bef024676ff70e74231/Hardware/physical_debug/05_revision_CAN_I2C_sensores.md
+[d06]: https://github.com/fgutep/ORCA-Board/blob/f16467104bf1d58d64501bef024676ff70e74231/Hardware/physical_debug/06_retrabajo_I2C_INA226_PCA9685.md
+[d07]: https://github.com/fgutep/ORCA-Board/blob/f16467104bf1d58d64501bef024676ff70e74231/Hardware/physical_debug/07_revision_potencia.md
+[d10]: https://github.com/fgutep/ORCA-Board/blob/f16467104bf1d58d64501bef024676ff70e74231/Hardware/physical_debug/10_banco_motores.md
+[d11]: https://github.com/fgutep/ORCA-Board/blob/f16467104bf1d58d64501bef024676ff70e74231/Hardware/physical_debug/11_ensayo_motores_N20_Faulhaber.md
+[fw]: https://github.com/fgutep/ORCA-Board/blob/f16467104bf1d58d64501bef024676ff70e74231/firmware/orca_micro_ros/README.md
+[p01]: https://github.com/fgutep/ORCA-Board/blob/f16467104bf1d58d64501bef024676ff70e74231/Hardware-Potencia/physical_debug/01_diagnostico_placa1.md
+[p02]: https://github.com/fgutep/ORCA-Board/blob/f16467104bf1d58d64501bef024676ff70e74231/Hardware-Potencia/physical_debug/02_protocolo_bringup.md
+[p04]: https://github.com/fgutep/ORCA-Board/blob/f16467104bf1d58d64501bef024676ff70e74231/Hardware-Potencia/physical_debug/04_falla_placa2_y_mejoras.md
+[reg]: https://github.com/fgutep/ORCA-Board/blob/f16467104bf1d58d64501bef024676ff70e74231/Hardware-Potencia/pruebas_carga/registro.md
+[sch]: https://github.com/fgutep/ORCA-Board/blob/f16467104bf1d58d64501bef024676ff70e74231/Hardware-Potencia/ORCA-BOARD.kicad_sch
+[res]: https://github.com/fgutep/ORCA-Board/blob/f16467104bf1d58d64501bef024676ff70e74231/simulacion/rev2/RESULTADOS_Sim_Rev2.md

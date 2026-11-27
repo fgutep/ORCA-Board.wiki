@@ -12,7 +12,7 @@ y documentado** (excelente).
 
 | Placa | Ensamblaje | Evidencia |
 |---|---|---|
-| Control Rev A | PCBA de JLCPCB. Variantes de montaje: D1 sin poblar, R6 = 0 Ω; BNO085 montado (declarado por el equipo) | [`Hardware/physical_debug/README.md`][hw-dbg] |
+| Control Rev A | PCBA de JLCPCB. Variantes de montaje: D1 sin poblar, R6 = 0 Ω; BNO085 (U1) montado. BOM de control: [`BOM-ORCA-BOARD-control.csv`][bom-csv] | [`Hardware/physical_debug/README.md`][hw-dbg] |
 | Potencia | PCBA de JLCPCB, con BOM y CPL del 13-oct en [`jlcpcb.zip`][jlc-pot]. Dos placas recibidas (Placa 1 y Placa 2) | [`Hardware-Potencia/physical_debug/README.md`][pot-dbg] |
 
 > **Decision que se aparto de la propuesta y de la Entrega 2.** La wiki de la semana 8 decia que la
@@ -48,7 +48,7 @@ puentear C4 (IO0) y C3 (EN) a GND ([03][d03]).
 | Placa | Estado |
 |---|---|
 | Placa 1 | LM5175 con la etapa high-side 2 danada internamente. Reclamo a JLCPCB abierto el 10-nov ([03][p03]) |
-| Placa 2 | Pasa las etapas 0 y 1 y es la que se uso en las [[Pruebas de carga de la placa de potencia]] |
+| Placa 2 | Pasa las etapas 0 y 1 y es la usada en las pruebas: [[Pruebas de carga de la placa de potencia]] y el ensayo de motores del 20-nov, donde alimento VM |
 
 ## Proximos pasos
 
@@ -56,14 +56,15 @@ puentear C4 (IO0) y C3 (EN) a GND ([03][d03]).
   o intercambio de los pads 2 y 4 ([02][d02]).
 - Direccion I2C fijada en el esquematico de la Rev B (A0 del INA226 a VS, o A0 del PCA9685 a VDD).
 
-[hw-dbg]: https://github.com/fgutep/ORCA-Board/blob/dfe509c9ac104e451487e4ffe2b012f5739a9ba6/Hardware/physical_debug/README.md
-[pot-dbg]: https://github.com/fgutep/ORCA-Board/blob/dfe509c9ac104e451487e4ffe2b012f5739a9ba6/Hardware-Potencia/physical_debug/README.md
-[jlc-pot]: https://github.com/fgutep/ORCA-Board/blob/dfe509c9ac104e451487e4ffe2b012f5739a9ba6/Hardware-Potencia/jlcpcb.zip
-[p01]: https://github.com/fgutep/ORCA-Board/blob/dfe509c9ac104e451487e4ffe2b012f5739a9ba6/Hardware-Potencia/physical_debug/01_diagnostico_placa1.md
-[p02]: https://github.com/fgutep/ORCA-Board/blob/dfe509c9ac104e451487e4ffe2b012f5739a9ba6/Hardware-Potencia/physical_debug/02_protocolo_bringup.md
-[p03]: https://github.com/fgutep/ORCA-Board/blob/dfe509c9ac104e451487e4ffe2b012f5739a9ba6/Hardware-Potencia/physical_debug/03_reclamo_jlcpcb.md
-[d01]: https://github.com/fgutep/ORCA-Board/blob/dfe509c9ac104e451487e4ffe2b012f5739a9ba6/Hardware/physical_debug/01_deteccion_USB.md
-[d02]: https://github.com/fgutep/ORCA-Board/blob/dfe509c9ac104e451487e4ffe2b012f5739a9ba6/Hardware/physical_debug/02_errata_SW1_SW2.md
-[d03]: https://github.com/fgutep/ORCA-Board/blob/dfe509c9ac104e451487e4ffe2b012f5739a9ba6/Hardware/physical_debug/03_flasheo_bootloader.md
-[d04]: https://github.com/fgutep/ORCA-Board/blob/dfe509c9ac104e451487e4ffe2b012f5739a9ba6/Hardware/physical_debug/04_retiro_SW2.md
-[d06]: https://github.com/fgutep/ORCA-Board/blob/dfe509c9ac104e451487e4ffe2b012f5739a9ba6/Hardware/physical_debug/06_retrabajo_I2C_INA226_PCA9685.md
+[bom-csv]: https://github.com/fgutep/ORCA-Board/blob/f16467104bf1d58d64501bef024676ff70e74231/Hardware/BOM-ORCA-BOARD-control.csv
+[hw-dbg]: https://github.com/fgutep/ORCA-Board/blob/f16467104bf1d58d64501bef024676ff70e74231/Hardware/physical_debug/README.md
+[pot-dbg]: https://github.com/fgutep/ORCA-Board/blob/f16467104bf1d58d64501bef024676ff70e74231/Hardware-Potencia/physical_debug/README.md
+[jlc-pot]: https://github.com/fgutep/ORCA-Board/blob/f16467104bf1d58d64501bef024676ff70e74231/Hardware-Potencia/jlcpcb.zip
+[p01]: https://github.com/fgutep/ORCA-Board/blob/f16467104bf1d58d64501bef024676ff70e74231/Hardware-Potencia/physical_debug/01_diagnostico_placa1.md
+[p02]: https://github.com/fgutep/ORCA-Board/blob/f16467104bf1d58d64501bef024676ff70e74231/Hardware-Potencia/physical_debug/02_protocolo_bringup.md
+[p03]: https://github.com/fgutep/ORCA-Board/blob/f16467104bf1d58d64501bef024676ff70e74231/Hardware-Potencia/physical_debug/03_reclamo_jlcpcb.md
+[d01]: https://github.com/fgutep/ORCA-Board/blob/f16467104bf1d58d64501bef024676ff70e74231/Hardware/physical_debug/01_deteccion_USB.md
+[d02]: https://github.com/fgutep/ORCA-Board/blob/f16467104bf1d58d64501bef024676ff70e74231/Hardware/physical_debug/02_errata_SW1_SW2.md
+[d03]: https://github.com/fgutep/ORCA-Board/blob/f16467104bf1d58d64501bef024676ff70e74231/Hardware/physical_debug/03_flasheo_bootloader.md
+[d04]: https://github.com/fgutep/ORCA-Board/blob/f16467104bf1d58d64501bef024676ff70e74231/Hardware/physical_debug/04_retiro_SW2.md
+[d06]: https://github.com/fgutep/ORCA-Board/blob/f16467104bf1d58d64501bef024676ff70e74231/Hardware/physical_debug/06_retrabajo_I2C_INA226_PCA9685.md

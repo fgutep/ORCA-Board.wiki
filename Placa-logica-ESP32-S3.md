@@ -17,7 +17,7 @@ El esquematico vigente de la Revision A esta en el repositorio:
 
 Hoja raiz del esquematico borrador (`Rev V.1.0.0`, 27 de agosto de 2026, KiCad 10.0.5):
 
-[foto]: https://raw.githubusercontent.com/fgutep/ORCA-Board/dfe509c9ac104e451487e4ffe2b012f5739a9ba6/docs/img/placa-control.png
+[foto]: https://raw.githubusercontent.com/fgutep/ORCA-Board/f16467104bf1d58d64501bef024676ff70e74231/docs/img/placa-control.png
 
 ![Esquematico de la placa logica, hoja raiz](assets/esquematico-logica-1.png)
 
@@ -41,7 +41,7 @@ Las cuatro hojas (raiz, dos drivers y el buck de 5 V) estan explicadas una a una
 | Encoders | Sensores I2C en los 4 canales del mux (J14–J17), por decision de diseno |
 | IMU | BNO085 (breakout Adafruit) en U1, **montado**, I2C 0x4A |
 | Conectividad | Wi-Fi, BLE, CAN, USB-C, I2C (dos buses), UART |
-| Componentes | 83 (44 referencias unicas) en la BOM; 86 huellas en el PCB |
+| Componentes | 83 (44 referencias unicas) en la [BOM CSV][bom-csv]; 86 huellas en el PCB |
 | Tipo de pedido | PCBA completa (JLCPCB) |
 | Estado | ✅ Fabricada y verificada: autoprueba 8 PASS, 0 FAIL; nodo micro-ROS; validada en SWARM ([[Parte 3 Verificacion Revision A]]) |
 
@@ -105,7 +105,7 @@ Fuente: [`07_revision_potencia.md`][d07]. VBUS lleva ceramicos (10 uF + 10 nF + 
 electroliticos de 100 uF (C10_Bulk1/2) estan en VMout, junto a los drivers. Desacople distribuido de
 100 nF X7R en los integrados.
 
-[d07]: https://github.com/fgutep/ORCA-Board/blob/dfe509c9ac104e451487e4ffe2b012f5739a9ba6/Hardware/physical_debug/07_revision_potencia.md
+[d07]: https://github.com/fgutep/ORCA-Board/blob/f16467104bf1d58d64501bef024676ff70e74231/Hardware/physical_debug/07_revision_potencia.md
 
 ---
 
@@ -152,7 +152,8 @@ El nodo que corre en esta placa es **`/orca_board`** ([`firmware/orca_micro_ros`
 Ver [[Firmware base micro-ROS]], [[Guia de uso de micro-ROS]] y [[Arquitectura ROS 2]]. El firmware de
 bring-up y de ejemplo esta listado en [[Banco de pruebas]].
 
-[hw-dbg]: https://github.com/fgutep/ORCA-Board/blob/dfe509c9ac104e451487e4ffe2b012f5739a9ba6/Hardware/physical_debug/README.md
-[d02]: https://github.com/fgutep/ORCA-Board/blob/dfe509c9ac104e451487e4ffe2b012f5739a9ba6/Hardware/physical_debug/02_errata_SW1_SW2.md
-[sch]: https://github.com/fgutep/ORCA-Board/blob/dfe509c9ac104e451487e4ffe2b012f5739a9ba6/Hardware/ORCA-BOARD.kicad_sch
-[fw]: https://github.com/fgutep/ORCA-Board/blob/dfe509c9ac104e451487e4ffe2b012f5739a9ba6/firmware/orca_micro_ros/README.md
+[bom-csv]: https://github.com/fgutep/ORCA-Board/blob/f16467104bf1d58d64501bef024676ff70e74231/Hardware/BOM-ORCA-BOARD-control.csv
+[hw-dbg]: https://github.com/fgutep/ORCA-Board/blob/f16467104bf1d58d64501bef024676ff70e74231/Hardware/physical_debug/README.md
+[d02]: https://github.com/fgutep/ORCA-Board/blob/f16467104bf1d58d64501bef024676ff70e74231/Hardware/physical_debug/02_errata_SW1_SW2.md
+[sch]: https://github.com/fgutep/ORCA-Board/blob/f16467104bf1d58d64501bef024676ff70e74231/Hardware/ORCA-BOARD.kicad_sch
+[fw]: https://github.com/fgutep/ORCA-Board/blob/f16467104bf1d58d64501bef024676ff70e74231/firmware/orca_micro_ros/README.md

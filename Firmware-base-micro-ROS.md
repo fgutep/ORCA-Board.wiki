@@ -7,7 +7,7 @@ Niveles de la rubrica: no compila (insuficiente), **compila micro-ROS en ESP-IDF
 topicos de prueba** (excelente).
 
 Firmware: [`firmware/orca_micro_ros/`][fw], version 1.1.0, probado el **26 de noviembre de 2026** en
-la placa Rev A. Corte del repositorio: `dfe509c`.
+la placa Rev A. Corte del repositorio: `f164671`.
 
 ---
 
@@ -39,7 +39,7 @@ objetivo especifico 2 del proyecto.
 | Transportes | USB-CDC nativo (`orca_usb`, por defecto) y UDP sobre Wi-Fi (`orca_wifi`) |
 | Memoria (v1.1.0) | `orca_usb`: 119 KB de RAM estatica (36 %), 559 KB de flash (43 %). `orca_wifi`: 145 KB y 972 KB (74 %) |
 
-Fuente: [README del firmware][fw].
+Fuente: [README del firmware][fw]. El README es del 26-nov, previo a la integracion con SWARM, y lista el transporte Wi-Fi como "compila; sin probar contra un agente"; la prueba por Wi-Fi esta en la integracion con SWARM (video).
 
 > Decision que se aparto de la propuesta: la propuesta pedia micro-ROS sobre ESP-IDF. El firmware
 > usa PlatformIO con el core de Arduino (que corre sobre ESP-IDF 4.4) y `micro_ros_platformio`, la
@@ -95,9 +95,9 @@ futuro, el reemplazo de micro-ROS por una capa simplificada orientada a la ensen
 
 | Periferico | API | Notas |
 |---|---|---|
-| Motores DC (U5, U6) | LEDC para PWM (20 kHz por defecto, hasta 75 kHz), GPIO para PH y nSLEEP | 2 canales; ITRIP del driver ≈ 3.06 A |
+| Motores DC (U5, U6) | LEDC para PWM (20 kHz por defecto, hasta 75 kHz), GPIO para PH y nSLEEP | 2 canales; ITRIP del driver ≈ 3 A |
 | Servos | I2C hacia PCA9685 (0x41) | 50 Hz, 500–2400 µs configurables, calibracion del oscilador |
-| IMU | I2C hacia BNO085 (0x4A), reportes SH-2 | Game Rotation Vector, giroscopo y acelerometro |
+| IMU | I2C hacia BNO085 (U1, 0x4A), reportes SH-2 | Game Rotation Vector, giroscopo y acelerometro |
 | Bateria | I2C hacia INA226 (0x40) | VBUS |
 | Corriente de VM | ADC1 (IO9) hacia ACS725 | 264 mV/A, cero calibrado al arrancar |
 | CAN | TWAI + SN65HVD230 | 25 kbit/s por defecto, de 25 k a 1 Mbit/s |
@@ -107,7 +107,7 @@ futuro, el reemplazo de micro-ROS por una capa simplificada orientada a la ensen
 
 ## 6. Proteccion de motores
 
-El DRV8874 limita la corriente por si mismo con ITRIP ≈ 3.06 A (IPROPI a 2.4 kΩ) y reintento
+El DRV8874 limita la corriente por si mismo con ITRIP ≈ 3 A y reintento
 automatico. El firmware suma un limite propio sobre la corriente total de VM medida por el ACS725:
 si la media de 100 ms supera `motor.i_limit_a` (2.0 A por defecto), la tarea de corriente baja nSLEEP
 directamente y deja la placa en HALT enclavado ([README del firmware][fw], seccion Seguridad).
@@ -121,7 +121,7 @@ directamente y deja la placa en HALT enclavado ([README del firmware][fw], secci
 | micro-ROS compilando para el ESP32-S3 | ✅ | `orca_usb` y `orca_wifi` compilan ([fw]) |
 | Estructura de nodo definida | ✅ | Nodo `/orca_board`, 13 handles en el executor |
 | Publicacion y suscripcion de topicos | ✅ | Todos los topicos probados el 26-nov ([fw]) |
-| Validacion sobre hardware real | ✅ | Placa Rev A por USB; validacion en SWARM por Wi-Fi con una Raspberry Pi 5 ([[Parte 4 Integracion validacion y documentacion]]) |
+| Validacion sobre hardware real | ✅ | Placa Rev A por USB (README, 26-nov). Aparte, el equipo reporta que en la integracion con SWARM la placa respondio por Wi-Fi a senales de movimiento desde ROS 2 en una Raspberry Pi 5 ([video](https://youtu.be/ohQkxq8agtg), [[Parte 4 Integracion validacion y documentacion]]) |
 
 ## 8. Otros firmwares del repositorio
 
@@ -134,11 +134,11 @@ directamente y deja la placa en HALT enclavado ([README del firmware][fw], secci
 | [`orca_motor_bench`][bench] | Banco de motores con panel web |
 | [`orca_gesture_imu`][gimu], [`orca_gesture_arm`][garm] | Ejemplos del brazo por gestos (BNO085 y servos) |
 
-[fw]: https://github.com/fgutep/ORCA-Board/blob/dfe509c9ac104e451487e4ffe2b012f5739a9ba6/firmware/orca_micro_ros/README.md
-[hello]: https://github.com/fgutep/ORCA-Board/blob/dfe509c9ac104e451487e4ffe2b012f5739a9ba6/Hardware/physical_debug/bringup_hello/bringup_hello.ino
-[perif]: https://github.com/fgutep/ORCA-Board/blob/dfe509c9ac104e451487e4ffe2b012f5739a9ba6/Hardware/physical_debug/perif_test/perif_test.ino
-[wifi]: https://github.com/fgutep/ORCA-Board/blob/dfe509c9ac104e451487e4ffe2b012f5739a9ba6/Hardware/physical_debug/wifi_telemetry/wifi_telemetry.ino
-[self]: https://github.com/fgutep/ORCA-Board/blob/dfe509c9ac104e451487e4ffe2b012f5739a9ba6/Hardware/physical_debug/orca_selftest/orca_selftest.ino
-[bench]: https://github.com/fgutep/ORCA-Board/blob/dfe509c9ac104e451487e4ffe2b012f5739a9ba6/Hardware/physical_debug/orca_motor_bench/src/main.cpp
-[gimu]: https://github.com/fgutep/ORCA-Board/blob/dfe509c9ac104e451487e4ffe2b012f5739a9ba6/examples/orca_gesture_imu/src/main.cpp
-[garm]: https://github.com/fgutep/ORCA-Board/blob/dfe509c9ac104e451487e4ffe2b012f5739a9ba6/examples/orca_gesture_arm/orca_gesture_arm.ino
+[fw]: https://github.com/fgutep/ORCA-Board/blob/f16467104bf1d58d64501bef024676ff70e74231/firmware/orca_micro_ros/README.md
+[hello]: https://github.com/fgutep/ORCA-Board/blob/f16467104bf1d58d64501bef024676ff70e74231/Hardware/physical_debug/bringup_hello/bringup_hello.ino
+[perif]: https://github.com/fgutep/ORCA-Board/blob/f16467104bf1d58d64501bef024676ff70e74231/Hardware/physical_debug/perif_test/perif_test.ino
+[wifi]: https://github.com/fgutep/ORCA-Board/blob/f16467104bf1d58d64501bef024676ff70e74231/Hardware/physical_debug/wifi_telemetry/wifi_telemetry.ino
+[self]: https://github.com/fgutep/ORCA-Board/blob/f16467104bf1d58d64501bef024676ff70e74231/Hardware/physical_debug/orca_selftest/orca_selftest.ino
+[bench]: https://github.com/fgutep/ORCA-Board/blob/f16467104bf1d58d64501bef024676ff70e74231/Hardware/physical_debug/orca_motor_bench/src/main.cpp
+[gimu]: https://github.com/fgutep/ORCA-Board/blob/f16467104bf1d58d64501bef024676ff70e74231/examples/orca_gesture_imu/src/main.cpp
+[garm]: https://github.com/fgutep/ORCA-Board/blob/f16467104bf1d58d64501bef024676ff70e74231/examples/orca_gesture_arm/orca_gesture_arm.ino

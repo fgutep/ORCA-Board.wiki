@@ -10,7 +10,7 @@ y aparece en el grafo de ROS 2 como un nodo mas, sin puente externo.
 
 ## 0. Interfaz implementada en el firmware final
 
-El firmware [`firmware/orca_micro_ros`][fw] (v1.1.0, ROS 2 Jazzy, corte `dfe509c`) implementa el
+El firmware [`firmware/orca_micro_ros`][fw] (v1.1.0, ROS 2 Jazzy, corte `f164671`) implementa el
 nodo `/orca_board`, que ajusta el ejemplo de la propuesta al hardware de la Rev A:
 
 | Direccion | Topico | Tipo | Hardware |
@@ -149,6 +149,6 @@ En ambos casos hace falta un agente micro-ROS corriendo en el host ROS 2.
 
 Estructura del firmware en [[Firmware base micro-ROS]] y uso en [[Guia de uso de micro-ROS]].
 
-[fw]: https://github.com/fgutep/ORCA-Board/blob/dfe509c9ac104e451487e4ffe2b012f5739a9ba6/firmware/orca_micro_ros/README.md
-[img]: https://github.com/fgutep/ORCA-Board/tree/dfe509c9ac104e451487e4ffe2b012f5739a9ba6/firmware/orca_micro_ros/docs/img
-[graph]: https://raw.githubusercontent.com/fgutep/ORCA-Board/dfe509c9ac104e451487e4ffe2b012f5739a9ba6/firmware/orca_micro_ros/docs/img/rqt_graph_sistema.png
+[fw]: https://github.com/fgutep/ORCA-Board/blob/f16467104bf1d58d64501bef024676ff70e74231/firmware/orca_micro_ros/README.md
+[img]: https://github.com/fgutep/ORCA-Board/tree/f16467104bf1d58d64501bef024676ff70e74231/firmware/orca_micro_ros/docs/img
+[graph]: https://raw.githubusercontent.com/fgutep/ORCA-Board/f16467104bf1d58d64501bef024676ff70e74231/firmware/orca_micro_ros/docs/img/rqt_graph_sistema.png

@@ -33,15 +33,28 @@ Raspberry Pi 5, que actuo como maestro y tuvo esclavizada a la placa de logica.
 | Plataforma | Robot del enjambre SWARM |
 | Host ROS 2 | Raspberry Pi 5 |
 | Enlace | Wi-Fi, transporte UDP de micro-ROS (entorno `orca_wifi` de [`orca_micro_ros`][fw]) |
-| Interfaz | Comandos de movimiento hacia la placa (`/cmd_vel`, `/motor_cmd`) |
+| Interfaz | Comandos de movimiento desde ROS 2 hacia el nodo `/orca_board` |
 | Resultado | Respuesta correcta a las senales de movimiento |
-| Evidencia | Registro en video del equipo (no publicado en el repositorio) |
+| Evidencia | [Video de la prueba][yt-swarm] (publico) y fotos del robot antes y despues de integrar ORCA |
+
+| SWARM antes de ORCA | SWARM con ORCA integrada |
+|---|---|
+| ![SWARM antes de ORCA][img-swarm-antes] | ![SWARM con ORCA][img-swarm-con] |
+
+### Robot diferencial
+
+ORCA tambien se integro a un robot diferencial con micro-ROS, ROS 2 y reconocimiento visual tipo
+TurtleBot, como validacion adicional a la del enjambre.
+
+| Robot diferencial con ORCA (1) | Robot diferencial con ORCA (2) |
+|---|---|
+| ![Robot diferencial con ORCA 1][img-rd1] | ![Robot diferencial con ORCA 2][img-rd2] |
 
 Validaciones previas sobre carga real que respaldan la integracion:
 
 | Fecha | Validacion | Fuente |
 |---|---|---|
-| 20-nov | DRV8874 con motores N20 y Faulhaber a 12 V, alimentados por la placa de potencia | [ensayo 11][d11] |
+| 20-nov | DRV8874 con motores N20 con reductora (referencia exacta no disponible) y Faulhaber, indicado por el equipo como M124 (referencia exacta no disponible), a 12 V, alimentados por la Placa 2 de potencia (LM5175 funcional) | [ensayo 11][d11] |
 | 24-nov | Brazo por gestos: PCA9685 con 4 servos (homing y pick & place hasta 90 °/s) y BNO085 como IMU | [`examples/README.md`][ex] |
 | 26-nov | Nodo micro-ROS `/orca_board` con todos sus topicos y parametros | [[Funcionamiento en micro-ROS]] |
 
@@ -66,7 +79,9 @@ El manual esta repartido entre el repositorio y esta wiki:
 |---|---|---|
 | Esquematicos y layout de control (KiCad) | [`Hardware/`][hw] | ✅ |
 | Esquematicos y layout de potencia (KiCad), gerbers, BOM y CPL de fabricacion | [`Hardware-Potencia/`][hwp] | ✅ |
-| BOM de la placa de control | [Google Sheets][bom-sheet], resumen en [[BOM y seleccion de componentes]] | ✅ |
+| BOM de la placa de control | [`BOM-ORCA-BOARD-control.csv`][bom-ctrl] (formato JLCPCB, carrito del 23-sep-2026, 44 lineas, 83 piezas; U1 BNO085 aparte); referencia secundaria en [Google Sheets][bom-sheet] y resumen en [[BOM y seleccion de componentes]] | ✅ |
+| BOM y CPL de la placa de potencia | [`BOM-ORCA-BOARD.csv`][bom-pot], [`CPL-ORCA-BOARD.csv`][cpl-pot]; MOSFET Nexperia BUK9Y3R5-40E declarados en el KiCad | ✅ |
+| KiCad de control con campo LCSC en los simbolos | [`Hardware/`][hw] | ✅ |
 | Guia de firmware | [`firmware/orca_micro_ros/README.md`][fw] | ✅ |
 | Bring-up y pruebas | [`Hardware/physical_debug/`][hwd], [`Hardware-Potencia/physical_debug/`][hwpd], [`pruebas_carga/`][pc] | ✅ |
 | Simulaciones | [`simulacion/`][sim] | ✅ |
@@ -78,21 +93,24 @@ El manual esta repartido entre el repositorio y esta wiki:
 Programada para la Entrega Final del 30 de noviembre de 2026. El enlace se agrega en
 [[Presentaciones]] cuando este publicada.
 
-## Proximos pasos
-
-- Exportar la BOM de la placa de control al repositorio junto a la de potencia.
-- Publicar un registro breve de la prueba en SWARM (fecha, robot, comandos) junto al video.
-
-[fw]: https://github.com/fgutep/ORCA-Board/blob/dfe509c9ac104e451487e4ffe2b012f5739a9ba6/firmware/orca_micro_ros/README.md
-[ex]: https://github.com/fgutep/ORCA-Board/blob/dfe509c9ac104e451487e4ffe2b012f5739a9ba6/examples/README.md
-[d03]: https://github.com/fgutep/ORCA-Board/blob/dfe509c9ac104e451487e4ffe2b012f5739a9ba6/Hardware/physical_debug/03_flasheo_bootloader.md
-[d11]: https://github.com/fgutep/ORCA-Board/blob/dfe509c9ac104e451487e4ffe2b012f5739a9ba6/Hardware/physical_debug/11_ensayo_motores_N20_Faulhaber.md
-[readme]: https://github.com/fgutep/ORCA-Board/blob/dfe509c9ac104e451487e4ffe2b012f5739a9ba6/README.md
-[hw]: https://github.com/fgutep/ORCA-Board/tree/dfe509c9ac104e451487e4ffe2b012f5739a9ba6/Hardware
-[hwp]: https://github.com/fgutep/ORCA-Board/tree/dfe509c9ac104e451487e4ffe2b012f5739a9ba6/Hardware-Potencia
-[hwd]: https://github.com/fgutep/ORCA-Board/tree/dfe509c9ac104e451487e4ffe2b012f5739a9ba6/Hardware/physical_debug
-[hwpd]: https://github.com/fgutep/ORCA-Board/tree/dfe509c9ac104e451487e4ffe2b012f5739a9ba6/Hardware-Potencia/physical_debug
-[pc]: https://github.com/fgutep/ORCA-Board/tree/dfe509c9ac104e451487e4ffe2b012f5739a9ba6/Hardware-Potencia/pruebas_carga
-[sim]: https://github.com/fgutep/ORCA-Board/tree/dfe509c9ac104e451487e4ffe2b012f5739a9ba6/simulacion
-[lic]: https://github.com/fgutep/ORCA-Board/blob/dfe509c9ac104e451487e4ffe2b012f5739a9ba6/LICENSE
+[fw]: https://github.com/fgutep/ORCA-Board/blob/f16467104bf1d58d64501bef024676ff70e74231/firmware/orca_micro_ros/README.md
+[ex]: https://github.com/fgutep/ORCA-Board/blob/f16467104bf1d58d64501bef024676ff70e74231/examples/README.md
+[d03]: https://github.com/fgutep/ORCA-Board/blob/f16467104bf1d58d64501bef024676ff70e74231/Hardware/physical_debug/03_flasheo_bootloader.md
+[d11]: https://github.com/fgutep/ORCA-Board/blob/f16467104bf1d58d64501bef024676ff70e74231/Hardware/physical_debug/11_ensayo_motores_N20_Faulhaber.md
+[readme]: https://github.com/fgutep/ORCA-Board/blob/f16467104bf1d58d64501bef024676ff70e74231/README.md
+[hw]: https://github.com/fgutep/ORCA-Board/tree/f16467104bf1d58d64501bef024676ff70e74231/Hardware
+[hwp]: https://github.com/fgutep/ORCA-Board/tree/f16467104bf1d58d64501bef024676ff70e74231/Hardware-Potencia
+[hwd]: https://github.com/fgutep/ORCA-Board/tree/f16467104bf1d58d64501bef024676ff70e74231/Hardware/physical_debug
+[hwpd]: https://github.com/fgutep/ORCA-Board/tree/f16467104bf1d58d64501bef024676ff70e74231/Hardware-Potencia/physical_debug
+[pc]: https://github.com/fgutep/ORCA-Board/tree/f16467104bf1d58d64501bef024676ff70e74231/Hardware-Potencia/pruebas_carga
+[sim]: https://github.com/fgutep/ORCA-Board/tree/f16467104bf1d58d64501bef024676ff70e74231/simulacion
+[lic]: https://github.com/fgutep/ORCA-Board/blob/f16467104bf1d58d64501bef024676ff70e74231/LICENSE
 [bom-sheet]: https://docs.google.com/spreadsheets/d/1o2bpRf4tdiMUVkian9nO1NoXQ4LNSvZRDgK6svuyaUw/edit
+[bom-ctrl]: https://github.com/fgutep/ORCA-Board/blob/f16467104bf1d58d64501bef024676ff70e74231/Hardware/BOM-ORCA-BOARD-control.csv
+[bom-pot]: https://github.com/fgutep/ORCA-Board/blob/f16467104bf1d58d64501bef024676ff70e74231/Hardware-Potencia/jlcpcb/production_files/BOM-ORCA-BOARD.csv
+[cpl-pot]: https://github.com/fgutep/ORCA-Board/blob/f16467104bf1d58d64501bef024676ff70e74231/Hardware-Potencia/jlcpcb/production_files/CPL-ORCA-BOARD.csv
+[yt-swarm]: https://youtu.be/ohQkxq8agtg
+[img-swarm-antes]: https://raw.githubusercontent.com/fgutep/ORCA-Board/f16467104bf1d58d64501bef024676ff70e74231/docs/img/swarm_antes_orca.jpg
+[img-swarm-con]: https://raw.githubusercontent.com/fgutep/ORCA-Board/f16467104bf1d58d64501bef024676ff70e74231/docs/img/swarm_con_orca.jpg
+[img-rd1]: https://raw.githubusercontent.com/fgutep/ORCA-Board/f16467104bf1d58d64501bef024676ff70e74231/docs/img/robot_diferencial_orca_1.jpg
+[img-rd2]: https://raw.githubusercontent.com/fgutep/ORCA-Board/f16467104bf1d58d64501bef024676ff70e74231/docs/img/robot_diferencial_orca_2.jpg

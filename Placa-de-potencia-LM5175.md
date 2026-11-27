@@ -34,7 +34,7 @@ conectadas no cambia el comportamiento de ninguno de los dos rieles.
 | Corriente de salida | Diseno: 8 A continuos, 15 A pico. Medido: 7.98 A a 25 V (198.7 W) |
 | Frecuencia de conmutacion | 350 kHz (R5 = 71.5 k) |
 | Modo | CCM mas hiccup (R4 = 93.1 k) |
-| Interruptores | 4x MOSFET N de 40 V en LFPAK56. **Montados: Nexperia BUK9Y3R5-40E** (marcado 93E540); el simbolo del esquematico dice PSMN3R2-40YLD (ver nota) |
+| Interruptores | 4x MOSFET N de 40 V en LFPAK56. **Nexperia BUK9Y3R5-40E** (marcado 93E540), declarado asi en el KiCad desde `14a3aea` (ver nota) |
 | Inductor | L1 = 4.7 uH, Pulse PA4344 |
 | Sensado de corriente | **R12 = 5 mOhm** (2512 Kelvin), lineas CS y CSG. R8 es un puente de 0 Ohm |
 | Capacitancia de entrada | C2 de 100 uF (polimero) mas ceramicos |
@@ -45,12 +45,12 @@ conectadas no cambia el comportamiento de ninguno de los dos rieles.
 | Componentes | 47 (BOM de fabricacion) |
 | Tipo de pedido | **PCBA de JLCPCB** (la semana 8 planeaba PCB desnuda; motivo del cambio no documentado) |
 
-> **MOSFET: discrepancia documentada.** El README del repositorio y el simbolo de Q1–Q4 en el
-> esquematico dicen `PSMN3R2-40YLD` (LCSC `C553274`). El bring-up identifico en la placa el marcado
-> **93E540**, que corresponde al **BUK9Y3R5-40E** ([protocolo 02][p02]), y la simulacion de la Rev 2
-> usa ese modelo ([`README_rev2.md`][rev2]). El borrador de cambios de la Rev 2 lo registra como
-> correccion documental del simbolo y la BOM (C12 de [`CAMBIOS_Mejoras_Rev2_borrador.md`][cambios]).
-> Gana la pieza fisica: BUK9Y3R5-40E, nivel logico, V_GS max ±10 V, Q_G ≈ 30 nC a 5 V.
+> **MOSFET.** El simbolo de Q1–Q4 se llamaba `PSMN3R2-40YLD` (LCSC `C553274`). El bring-up
+> identifico en la placa el marcado **93E540**, que corresponde al **BUK9Y3R5-40E**
+> ([protocolo 02][p02]). El commit `14a3aea` actualizo el KiCad de potencia a la pieza montada:
+> Value y MPN BUK9Y3R5-40E, fabricante Nexperia, LCSC `C553274` sin cambio
+> ([`ORCA-BOARD.kicad_sch`][sch]). La simulacion de la Rev 2 usa ese modelo
+> ([`README_rev2.md`][rev2]). BUK9Y3R5-40E: nivel logico, V_GS max ±10 V, Q_G ≈ 30 nC a 5 V.
 
 ---
 
@@ -58,7 +58,7 @@ conectadas no cambia el comportamiento de ninguno de los dos rieles.
 
 Resumen tal como se presento en la semana 4:
 
-> Buck-boost sincrono de 4 interruptores (LM5175 mas 4x PSMN3R2-40YLD) que entrega 7.2 a
+> Buck-boost sincrono de 4 interruptores (LM5175 mas 4 MOSFET de 40 V; en el diseno original, PSMN3R2-40YLD) que entrega 7.2 a
 > 25 V regulados a los DRV8874 desde cualquier pack LiPo 2S-6S. QH1/QL1 (buck) y QH2/QL2
 > (boost) comparten el inductor L1 por el nodo SW1-SW2. El sensado por R8 = 5 mOhm protege
 > ciclo a ciclo, en modo valle (buck) y modo pico (boost).
@@ -186,16 +186,16 @@ Comportamientos caracterizados:
 | C17/C18 (CS, ISNS) | 11.1 y 14.0 mm; R9/R10 sin Kelvin en R12 | En los pines, toma Kelvin |
 | PGOOD | Sin conectar | Test point |
 
-[p01]: https://github.com/fgutep/ORCA-Board/blob/dfe509c9ac104e451487e4ffe2b012f5739a9ba6/Hardware-Potencia/physical_debug/01_diagnostico_placa1.md
-[p02]: https://github.com/fgutep/ORCA-Board/blob/dfe509c9ac104e451487e4ffe2b012f5739a9ba6/Hardware-Potencia/physical_debug/02_protocolo_bringup.md
-[p03]: https://github.com/fgutep/ORCA-Board/blob/dfe509c9ac104e451487e4ffe2b012f5739a9ba6/Hardware-Potencia/physical_debug/03_reclamo_jlcpcb.md
-[p04]: https://github.com/fgutep/ORCA-Board/blob/dfe509c9ac104e451487e4ffe2b012f5739a9ba6/Hardware-Potencia/physical_debug/04_falla_placa2_y_mejoras.md
-[pot-dbg]: https://github.com/fgutep/ORCA-Board/blob/dfe509c9ac104e451487e4ffe2b012f5739a9ba6/Hardware-Potencia/physical_debug/README.md
-[d11]: https://github.com/fgutep/ORCA-Board/blob/dfe509c9ac104e451487e4ffe2b012f5739a9ba6/Hardware/physical_debug/11_ensayo_motores_N20_Faulhaber.md
-[rev2]: https://github.com/fgutep/ORCA-Board/blob/dfe509c9ac104e451487e4ffe2b012f5739a9ba6/simulacion/rev2/README_rev2.md
-[res]: https://github.com/fgutep/ORCA-Board/blob/dfe509c9ac104e451487e4ffe2b012f5739a9ba6/simulacion/rev2/RESULTADOS_Sim_Rev2.md
-[cambios]: https://github.com/fgutep/ORCA-Board/blob/dfe509c9ac104e451487e4ffe2b012f5739a9ba6/simulacion/rev2/CAMBIOS_Mejoras_Rev2_borrador.md
-[readme-sim]: https://github.com/fgutep/ORCA-Board/blob/dfe509c9ac104e451487e4ffe2b012f5739a9ba6/README.md#simulación-de-la-etapa-de-potencia
+[p01]: https://github.com/fgutep/ORCA-Board/blob/f16467104bf1d58d64501bef024676ff70e74231/Hardware-Potencia/physical_debug/01_diagnostico_placa1.md
+[p02]: https://github.com/fgutep/ORCA-Board/blob/f16467104bf1d58d64501bef024676ff70e74231/Hardware-Potencia/physical_debug/02_protocolo_bringup.md
+[p03]: https://github.com/fgutep/ORCA-Board/blob/f16467104bf1d58d64501bef024676ff70e74231/Hardware-Potencia/physical_debug/03_reclamo_jlcpcb.md
+[p04]: https://github.com/fgutep/ORCA-Board/blob/f16467104bf1d58d64501bef024676ff70e74231/Hardware-Potencia/physical_debug/04_falla_placa2_y_mejoras.md
+[pot-dbg]: https://github.com/fgutep/ORCA-Board/blob/f16467104bf1d58d64501bef024676ff70e74231/Hardware-Potencia/physical_debug/README.md
+[d11]: https://github.com/fgutep/ORCA-Board/blob/f16467104bf1d58d64501bef024676ff70e74231/Hardware/physical_debug/11_ensayo_motores_N20_Faulhaber.md
+[rev2]: https://github.com/fgutep/ORCA-Board/blob/f16467104bf1d58d64501bef024676ff70e74231/simulacion/rev2/README_rev2.md
+[res]: https://github.com/fgutep/ORCA-Board/blob/f16467104bf1d58d64501bef024676ff70e74231/simulacion/rev2/RESULTADOS_Sim_Rev2.md
+[sch]: https://github.com/fgutep/ORCA-Board/blob/f16467104bf1d58d64501bef024676ff70e74231/Hardware-Potencia/ORCA-BOARD.kicad_sch
+[readme-sim]: https://github.com/fgutep/ORCA-Board/blob/f16467104bf1d58d64501bef024676ff70e74231/README.md#simulación-de-la-etapa-de-potencia
 
 ---
 
@@ -204,7 +204,7 @@ Comportamientos caracterizados:
 | Componente | Archivo de datasheet |
 |---|---|
 | LM5175 | `LM5175_controlador.pdf` |
-| PSMN3R2-40YLD | `PSMN3R2-40YLD_mosfet.pdf` |
+| PSMN3R2-40YLD (simbolo original de Q1–Q4) | `PSMN3R2-40YLD_mosfet.pdf` |
 | Diodo S110FP-D | `S110FP-D_diodo.pdf` |
 | Condensadores KEMET A759 | `KEMET_A4072_A759_condensadores.pdf` |
 | Inductor | `e_rl8_inductor.pdf` |

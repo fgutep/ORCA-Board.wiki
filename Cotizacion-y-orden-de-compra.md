@@ -37,7 +37,9 @@ presupuesto.
 
 ## 2. Cotizacion de componentes de la placa logica
 
-Precios segun carrito JLCPCB del **23/09/2026**. Subtotales redondeados por linea.
+Precios segun carrito JLCPCB del **23/09/2026**. Subtotales redondeados por linea. Ese carrito se
+conservo en el repositorio como [`BOM-ORCA-BOARD-control.csv`][bom-csv], casado con los designadores del
+esquematico (44 lineas con LCSC, 83 piezas, mas U1 montado aparte).
 
 | Categoria | Referencias | Cantidad | Costo (USD) |
 |---|---|---|---|
@@ -187,10 +189,11 @@ fechas reales salen de los archivos y del `git log` del repositorio.
 
 Ver tambien [[Riesgos y contingencias]] (R1).
 
-[jlc-pot]: https://github.com/fgutep/ORCA-Board/blob/dfe509c9ac104e451487e4ffe2b012f5739a9ba6/Hardware-Potencia/jlcpcb.zip
-[jlc-dir]: https://github.com/fgutep/ORCA-Board/tree/dfe509c9ac104e451487e4ffe2b012f5739a9ba6/Hardware-Potencia/jlcpcb
-[quote]: https://github.com/fgutep/ORCA-Board/tree/dfe509c9ac104e451487e4ffe2b012f5739a9ba6/Hardware/Quote_fab
-[gbrjob]: https://github.com/fgutep/ORCA-Board/blob/dfe509c9ac104e451487e4ffe2b012f5739a9ba6/Hardware/Quote_fab/ORCA-BOARD-job.gbrjob
-[hw-dbg]: https://github.com/fgutep/ORCA-Board/blob/dfe509c9ac104e451487e4ffe2b012f5739a9ba6/Hardware/physical_debug/README.md
-[pot-dbg]: https://github.com/fgutep/ORCA-Board/blob/dfe509c9ac104e451487e4ffe2b012f5739a9ba6/Hardware-Potencia/physical_debug/README.md
-[p03]: https://github.com/fgutep/ORCA-Board/blob/dfe509c9ac104e451487e4ffe2b012f5739a9ba6/Hardware-Potencia/physical_debug/03_reclamo_jlcpcb.md
+[jlc-pot]: https://github.com/fgutep/ORCA-Board/blob/f16467104bf1d58d64501bef024676ff70e74231/Hardware-Potencia/jlcpcb.zip
+[jlc-dir]: https://github.com/fgutep/ORCA-Board/tree/f16467104bf1d58d64501bef024676ff70e74231/Hardware-Potencia/jlcpcb
+[quote]: https://github.com/fgutep/ORCA-Board/tree/f16467104bf1d58d64501bef024676ff70e74231/Hardware/Quote_fab
+[gbrjob]: https://github.com/fgutep/ORCA-Board/blob/f16467104bf1d58d64501bef024676ff70e74231/Hardware/Quote_fab/ORCA-BOARD-job.gbrjob
+[hw-dbg]: https://github.com/fgutep/ORCA-Board/blob/f16467104bf1d58d64501bef024676ff70e74231/Hardware/physical_debug/README.md
+[pot-dbg]: https://github.com/fgutep/ORCA-Board/blob/f16467104bf1d58d64501bef024676ff70e74231/Hardware-Potencia/physical_debug/README.md
+[p03]: https://github.com/fgutep/ORCA-Board/blob/f16467104bf1d58d64501bef024676ff70e74231/Hardware-Potencia/physical_debug/03_reclamo_jlcpcb.md
+[bom-csv]: https://github.com/fgutep/ORCA-Board/blob/f16467104bf1d58d64501bef024676ff70e74231/Hardware/BOM-ORCA-BOARD-control.csv

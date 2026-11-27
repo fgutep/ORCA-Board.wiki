@@ -5,7 +5,7 @@ Caracterizacion con carga del buck-boost LM5175 ([[Placa de potencia LM5175]]), 
 [[Parte 3 Verificacion Revision A]].
 
 Fuente de todos los datos: [`pruebas_carga/registro.md`][reg] (veredicto por corrida) y los logs
-crudos de [`pruebas_carga/logs/`][logs]. Corte del repositorio: `dfe509c`.
+crudos de [`pruebas_carga/logs/`][logs]. Corte del repositorio: `f164671`.
 
 ---
 
@@ -119,13 +119,13 @@ regimen transitorio: 198.7 W durante 4.3 s en R22.
 - Soak de 10 min a 120 W con foto termica tras la mejora termica P18.
 - Anotar las condiciones de medida del rizado (punto, sonda, ancho de banda).
 
-[reg]: https://github.com/fgutep/ORCA-Board/blob/dfe509c9ac104e451487e4ffe2b012f5739a9ba6/Hardware-Potencia/pruebas_carga/registro.md
-[logs]: https://github.com/fgutep/ORCA-Board/tree/dfe509c9ac104e451487e4ffe2b012f5739a9ba6/Hardware-Potencia/pruebas_carga/logs
-[carga-py]: https://github.com/fgutep/ORCA-Board/blob/dfe509c9ac104e451487e4ffe2b012f5739a9ba6/Hardware-Potencia/pruebas_carga/carga.py
-[carga-readme]: https://github.com/fgutep/ORCA-Board/blob/dfe509c9ac104e451487e4ffe2b012f5739a9ba6/Hardware-Potencia/pruebas_carga/README.md
-[codigos]: https://github.com/fgutep/ORCA-Board/blob/dfe509c9ac104e451487e4ffe2b012f5739a9ba6/Hardware-Potencia/pruebas_carga/CODIGOS.md
-[p04]: https://github.com/fgutep/ORCA-Board/blob/dfe509c9ac104e451487e4ffe2b012f5739a9ba6/Hardware-Potencia/physical_debug/04_falla_placa2_y_mejoras.md
-[readme-sim]: https://github.com/fgutep/ORCA-Board/blob/dfe509c9ac104e451487e4ffe2b012f5739a9ba6/README.md#simulación-de-la-etapa-de-potencia
-[f1]: https://raw.githubusercontent.com/fgutep/ORCA-Board/dfe509c9ac104e451487e4ffe2b012f5739a9ba6/Hardware-Potencia/pruebas_carga/fotos_termicas/20261124_1802_R16_soak_min1.png
-[f2]: https://raw.githubusercontent.com/fgutep/ORCA-Board/dfe509c9ac104e451487e4ffe2b012f5739a9ba6/Hardware-Potencia/pruebas_carga/fotos_termicas/20261124_1808_R16_soak_71C.png
-[f3]: https://raw.githubusercontent.com/fgutep/ORCA-Board/dfe509c9ac104e451487e4ffe2b012f5739a9ba6/Hardware-Potencia/pruebas_carga/fotos_termicas/20261124_1837_R22_200W_142C.png
+[reg]: https://github.com/fgutep/ORCA-Board/blob/f16467104bf1d58d64501bef024676ff70e74231/Hardware-Potencia/pruebas_carga/registro.md
+[logs]: https://github.com/fgutep/ORCA-Board/tree/f16467104bf1d58d64501bef024676ff70e74231/Hardware-Potencia/pruebas_carga/logs
+[carga-py]: https://github.com/fgutep/ORCA-Board/blob/f16467104bf1d58d64501bef024676ff70e74231/Hardware-Potencia/pruebas_carga/carga.py
+[carga-readme]: https://github.com/fgutep/ORCA-Board/blob/f16467104bf1d58d64501bef024676ff70e74231/Hardware-Potencia/pruebas_carga/README.md
+[codigos]: https://github.com/fgutep/ORCA-Board/blob/f16467104bf1d58d64501bef024676ff70e74231/Hardware-Potencia/pruebas_carga/CODIGOS.md
+[p04]: https://github.com/fgutep/ORCA-Board/blob/f16467104bf1d58d64501bef024676ff70e74231/Hardware-Potencia/physical_debug/04_falla_placa2_y_mejoras.md
+[readme-sim]: https://github.com/fgutep/ORCA-Board/blob/f16467104bf1d58d64501bef024676ff70e74231/README.md#simulación-de-la-etapa-de-potencia
+[f1]: https://raw.githubusercontent.com/fgutep/ORCA-Board/f16467104bf1d58d64501bef024676ff70e74231/Hardware-Potencia/pruebas_carga/fotos_termicas/20261124_1802_R16_soak_min1.png
+[f2]: https://raw.githubusercontent.com/fgutep/ORCA-Board/f16467104bf1d58d64501bef024676ff70e74231/Hardware-Potencia/pruebas_carga/fotos_termicas/20261124_1808_R16_soak_71C.png
+[f3]: https://raw.githubusercontent.com/fgutep/ORCA-Board/f16467104bf1d58d64501bef024676ff70e74231/Hardware-Potencia/pruebas_carga/fotos_termicas/20261124_1837_R22_200W_142C.png

@@ -29,7 +29,7 @@ completa en lugar de solo la PCB desnuda. Ver [[Cotizacion y orden de compra]].
 ## 2. Reglas de diseno aplicadas
 
 Las reglas que se cargan en KiCad derivan de las capacidades publicadas del proceso de 4
-capas de JLCPCB. Valores leidos de `design_settings.rules` de cada `.kicad_pro` (corte `dfe509c`):
+capas de JLCPCB. Valores leidos de `design_settings.rules` de cada `.kicad_pro` (corte `f164671`):
 
 | Regla | Placa de control ([`.kicad_pro`][pro-ctrl]) | Placa de potencia ([`.kicad_pro`][pro-pot]) |
 |---|---|---|
@@ -118,7 +118,7 @@ semana 8.
 ## 5. Checklist de cierre de la Revision A
 
 Fecha comprometida en la semana 8: 25/09/2026. Casillas marcadas con la evidencia del repositorio
-(corte `dfe509c`):
+(corte `f164671`):
 
 - [x] **DRC limpio en la placa de potencia**: 0 violaciones y 0 pads sin conectar sobre el diseno
   fabricado, regenerado el 26-nov con KiCad 10.0.1 ([`DRC.rpt`][drc-pot]). La paridad con el
@@ -132,8 +132,9 @@ Fecha comprometida en la semana 8: 25/09/2026. Casillas marcadas con la evidenci
   orientacion de Q1–Q4 y del LM5175 correctas en la inspeccion de la etapa 0 ([protocolo 02][p02])
 - [x] Gerber: control en [`Quote_fab/`][quote] (regenerados el 9-oct), potencia en
   [`jlcpcb/gerber/`][gerber-pot] (13-oct)
-- [x] BOM y CPL de la potencia en [`jlcpcb.zip`][jlc-pot]; BOM de la logica en el
-  [Google Sheet][bom-sheet]
+- [x] BOM de la logica en [`BOM-ORCA-BOARD-control.csv`][bom-csv] (formato JLCPCB; Google Sheet
+  como referencia secundaria, [hoja][bom-sheet]); BOM y CPL de la potencia en [`jlcpcb.zip`][jlc-pot]
+  y sueltos en [`production_files/`][pot-prod]
 - [x] Revision A congelada: control el 7-oct (commit `98bd294`), potencia con los archivos de
   produccion del 13-oct
 
@@ -149,17 +150,19 @@ Fecha comprometida en la semana 8: 25/09/2026. Casillas marcadas con la evidenci
 | Reglas de diseno | [`Hardware/ORCA-BOARD.kicad_pro`][pro-ctrl], [`Hardware-Potencia/ORCA-BOARD.kicad_pro`][pro-pot], [`ORCA-BOARD.kicad_dru`][dru-pot] |
 | Paridad esquematico ↔ PCB de la logica | [`05_revision_CAN_I2C_sensores.md`][d05] |
 
-[pro-ctrl]: https://github.com/fgutep/ORCA-Board/blob/dfe509c9ac104e451487e4ffe2b012f5739a9ba6/Hardware/ORCA-BOARD.kicad_pro
-[pro-pot]: https://github.com/fgutep/ORCA-Board/blob/dfe509c9ac104e451487e4ffe2b012f5739a9ba6/Hardware-Potencia/ORCA-BOARD.kicad_pro
-[dru-pot]: https://github.com/fgutep/ORCA-Board/blob/dfe509c9ac104e451487e4ffe2b012f5739a9ba6/Hardware-Potencia/ORCA-BOARD.kicad_dru
-[rep-drc]: https://github.com/fgutep/ORCA-Board/blob/dfe509c9ac104e451487e4ffe2b012f5739a9ba6/Hardware-Potencia/REPORTE_DRC_Potencia.md
-[drc-pot]: https://github.com/fgutep/ORCA-Board/blob/dfe509c9ac104e451487e4ffe2b012f5739a9ba6/Hardware-Potencia/DRC.rpt
-[d05]: https://github.com/fgutep/ORCA-Board/blob/dfe509c9ac104e451487e4ffe2b012f5739a9ba6/Hardware/physical_debug/05_revision_CAN_I2C_sensores.md
-[d07]: https://github.com/fgutep/ORCA-Board/blob/dfe509c9ac104e451487e4ffe2b012f5739a9ba6/Hardware/physical_debug/07_revision_potencia.md
-[quote]: https://github.com/fgutep/ORCA-Board/tree/dfe509c9ac104e451487e4ffe2b012f5739a9ba6/Hardware/Quote_fab
-[gerber-pot]: https://github.com/fgutep/ORCA-Board/tree/dfe509c9ac104e451487e4ffe2b012f5739a9ba6/Hardware-Potencia/jlcpcb/gerber
-[jlc-pot]: https://github.com/fgutep/ORCA-Board/blob/dfe509c9ac104e451487e4ffe2b012f5739a9ba6/Hardware-Potencia/jlcpcb.zip
-[hw-dbg]: https://github.com/fgutep/ORCA-Board/blob/dfe509c9ac104e451487e4ffe2b012f5739a9ba6/Hardware/physical_debug/README.md
-[pot-dbg]: https://github.com/fgutep/ORCA-Board/blob/dfe509c9ac104e451487e4ffe2b012f5739a9ba6/Hardware-Potencia/physical_debug/README.md
+[pro-ctrl]: https://github.com/fgutep/ORCA-Board/blob/f16467104bf1d58d64501bef024676ff70e74231/Hardware/ORCA-BOARD.kicad_pro
+[pro-pot]: https://github.com/fgutep/ORCA-Board/blob/f16467104bf1d58d64501bef024676ff70e74231/Hardware-Potencia/ORCA-BOARD.kicad_pro
+[dru-pot]: https://github.com/fgutep/ORCA-Board/blob/f16467104bf1d58d64501bef024676ff70e74231/Hardware-Potencia/ORCA-BOARD.kicad_dru
+[rep-drc]: https://github.com/fgutep/ORCA-Board/blob/f16467104bf1d58d64501bef024676ff70e74231/Hardware-Potencia/REPORTE_DRC_Potencia.md
+[drc-pot]: https://github.com/fgutep/ORCA-Board/blob/f16467104bf1d58d64501bef024676ff70e74231/Hardware-Potencia/DRC.rpt
+[d05]: https://github.com/fgutep/ORCA-Board/blob/f16467104bf1d58d64501bef024676ff70e74231/Hardware/physical_debug/05_revision_CAN_I2C_sensores.md
+[d07]: https://github.com/fgutep/ORCA-Board/blob/f16467104bf1d58d64501bef024676ff70e74231/Hardware/physical_debug/07_revision_potencia.md
+[quote]: https://github.com/fgutep/ORCA-Board/tree/f16467104bf1d58d64501bef024676ff70e74231/Hardware/Quote_fab
+[gerber-pot]: https://github.com/fgutep/ORCA-Board/tree/f16467104bf1d58d64501bef024676ff70e74231/Hardware-Potencia/jlcpcb/gerber
+[jlc-pot]: https://github.com/fgutep/ORCA-Board/blob/f16467104bf1d58d64501bef024676ff70e74231/Hardware-Potencia/jlcpcb.zip
+[hw-dbg]: https://github.com/fgutep/ORCA-Board/blob/f16467104bf1d58d64501bef024676ff70e74231/Hardware/physical_debug/README.md
+[pot-dbg]: https://github.com/fgutep/ORCA-Board/blob/f16467104bf1d58d64501bef024676ff70e74231/Hardware-Potencia/physical_debug/README.md
+[bom-csv]: https://github.com/fgutep/ORCA-Board/blob/f16467104bf1d58d64501bef024676ff70e74231/Hardware/BOM-ORCA-BOARD-control.csv
+[pot-prod]: https://github.com/fgutep/ORCA-Board/blob/f16467104bf1d58d64501bef024676ff70e74231/Hardware-Potencia/jlcpcb/production_files
 [bom-sheet]: https://docs.google.com/spreadsheets/d/1o2bpRf4tdiMUVkian9nO1NoXQ4LNSvZRDgK6svuyaUw/edit
-[p02]: https://github.com/fgutep/ORCA-Board/blob/dfe509c9ac104e451487e4ffe2b012f5739a9ba6/Hardware-Potencia/physical_debug/02_protocolo_bringup.md
+[p02]: https://github.com/fgutep/ORCA-Board/blob/f16467104bf1d58d64501bef024676ff70e74231/Hardware-Potencia/physical_debug/02_protocolo_bringup.md

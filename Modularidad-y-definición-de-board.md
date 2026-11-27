@@ -53,7 +53,7 @@ en lugar de uno.
 | Tipo de pedido | PCBA (JLCPCB) | PCBA completa (JLCPCB) |
 
 Fuentes: Edge.Cuts del [`.kicad_pcb` de potencia][pcb-pot] y su [BOM de fabricacion][jlc-pot]
-(corte `dfe509c`).
+(corte `f164671`).
 
 ---
 
@@ -144,8 +144,8 @@ La Rev A expone la expansion mediante conectores dedicados por interfaz, en luga
 | Alimentacion para modulos | 5 V y 3.3 V en el pin 2 de J14–J17 |
 | SPI y riel conmutado | Contemplados para el header unico de la Rev B ([[Decision Rev A B]], B9) |
 
-[pcb-pot]: https://github.com/fgutep/ORCA-Board/blob/dfe509c9ac104e451487e4ffe2b012f5739a9ba6/Hardware-Potencia/ORCA-BOARD.kicad_pcb
-[jlc-pot]: https://github.com/fgutep/ORCA-Board/blob/dfe509c9ac104e451487e4ffe2b012f5739a9ba6/Hardware-Potencia/jlcpcb.zip
+[pcb-pot]: https://github.com/fgutep/ORCA-Board/blob/f16467104bf1d58d64501bef024676ff70e74231/Hardware-Potencia/ORCA-BOARD.kicad_pcb
+[jlc-pot]: https://github.com/fgutep/ORCA-Board/blob/f16467104bf1d58d64501bef024676ff70e74231/Hardware-Potencia/jlcpcb.zip
 
 El header de computo auxiliar (UART y GPIO reservados) es un segundo punto de expansion,
 pensado especificamente para una tarjeta companion de vision.

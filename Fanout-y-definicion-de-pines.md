@@ -7,7 +7,7 @@ Niveles de la rubrica: sin asignacion (insuficiente), asignacion parcial (acepta
 perifericos: UART, CAN, I2C** (excelente).
 
 Fuente: netlist exportado con `kicad-cli` (KiCad 10.0.1) del esquematico de la Revision A
-([`Hardware/ORCA-BOARD.kicad_sch`][sch], corte `dfe509c`), contrastado con el bring-up de
+([`Hardware/ORCA-BOARD.kicad_sch`][sch], corte `f164671`), contrastado con el bring-up de
 [`Hardware/physical_debug/`][hw-dbg].
 
 ![Hoja de MCU del esquematico](assets/esquematico-mcu.png)
@@ -179,7 +179,7 @@ Rev B ([10][d10]).
 | CAN (IO6/IO7) | Eco por el transceptor a 500 kbit/s; puente micro-ROS a 25 kbit/s | ✅ 0 errores de bus | [09][d09], [fw] |
 | ADC1 (IO9) | VIOUT del ACS725 sin carga y con motores | ✅ 318 mV en cero; corriente de VM en el banco de motores | [09][d09], [11][d11] |
 | UART 1 (IO47/IO48) | Asignado en J5 | ✅ Coherente con el netlist | [sch] |
-| Drivers (IO11–IO16) | Banco de motores con N20 y Faulhaber | ✅ | [11][d11] |
+| Drivers (IO11–IO16) | Banco de motores con motor N20 y motor Faulhaber (Placa 2, 20-nov) | ✅ | [11][d11] |
 | Servos (J6–J9) | Brazo por gestos con 4 servos | ✅ | [examples][ex] |
 
 ---
@@ -190,15 +190,15 @@ El esquematico de KiCad es la fuente de verdad del fanout. Esta tabla es su copi
 debe actualizarse cada vez que el esquematico cambie. El firmware la consume en
 [`firmware/orca_micro_ros`][fw] y en los sketches de [`Hardware/physical_debug/`][hw-dbg].
 
-[sch]: https://github.com/fgutep/ORCA-Board/blob/dfe509c9ac104e451487e4ffe2b012f5739a9ba6/Hardware/ORCA-BOARD.kicad_sch
-[hw-dbg]: https://github.com/fgutep/ORCA-Board/blob/dfe509c9ac104e451487e4ffe2b012f5739a9ba6/Hardware/physical_debug/README.md
-[d02]: https://github.com/fgutep/ORCA-Board/blob/dfe509c9ac104e451487e4ffe2b012f5739a9ba6/Hardware/physical_debug/02_errata_SW1_SW2.md
-[d04]: https://github.com/fgutep/ORCA-Board/blob/dfe509c9ac104e451487e4ffe2b012f5739a9ba6/Hardware/physical_debug/04_retiro_SW2.md
-[d05]: https://github.com/fgutep/ORCA-Board/blob/dfe509c9ac104e451487e4ffe2b012f5739a9ba6/Hardware/physical_debug/05_revision_CAN_I2C_sensores.md
-[d06]: https://github.com/fgutep/ORCA-Board/blob/dfe509c9ac104e451487e4ffe2b012f5739a9ba6/Hardware/physical_debug/06_retrabajo_I2C_INA226_PCA9685.md
-[d09]: https://github.com/fgutep/ORCA-Board/blob/dfe509c9ac104e451487e4ffe2b012f5739a9ba6/Hardware/physical_debug/09_autoprueba.md
-[d10]: https://github.com/fgutep/ORCA-Board/blob/dfe509c9ac104e451487e4ffe2b012f5739a9ba6/Hardware/physical_debug/10_banco_motores.md
-[d11]: https://github.com/fgutep/ORCA-Board/blob/dfe509c9ac104e451487e4ffe2b012f5739a9ba6/Hardware/physical_debug/11_ensayo_motores_N20_Faulhaber.md
-[fw]: https://github.com/fgutep/ORCA-Board/blob/dfe509c9ac104e451487e4ffe2b012f5739a9ba6/firmware/orca_micro_ros/README.md
-[arm]: https://github.com/fgutep/ORCA-Board/blob/dfe509c9ac104e451487e4ffe2b012f5739a9ba6/examples/orca_gesture_arm/orca_gesture_arm.ino
-[ex]: https://github.com/fgutep/ORCA-Board/blob/dfe509c9ac104e451487e4ffe2b012f5739a9ba6/examples/README.md
+[sch]: https://github.com/fgutep/ORCA-Board/blob/f16467104bf1d58d64501bef024676ff70e74231/Hardware/ORCA-BOARD.kicad_sch
+[hw-dbg]: https://github.com/fgutep/ORCA-Board/blob/f16467104bf1d58d64501bef024676ff70e74231/Hardware/physical_debug/README.md
+[d02]: https://github.com/fgutep/ORCA-Board/blob/f16467104bf1d58d64501bef024676ff70e74231/Hardware/physical_debug/02_errata_SW1_SW2.md
+[d04]: https://github.com/fgutep/ORCA-Board/blob/f16467104bf1d58d64501bef024676ff70e74231/Hardware/physical_debug/04_retiro_SW2.md
+[d05]: https://github.com/fgutep/ORCA-Board/blob/f16467104bf1d58d64501bef024676ff70e74231/Hardware/physical_debug/05_revision_CAN_I2C_sensores.md
+[d06]: https://github.com/fgutep/ORCA-Board/blob/f16467104bf1d58d64501bef024676ff70e74231/Hardware/physical_debug/06_retrabajo_I2C_INA226_PCA9685.md
+[d09]: https://github.com/fgutep/ORCA-Board/blob/f16467104bf1d58d64501bef024676ff70e74231/Hardware/physical_debug/09_autoprueba.md
+[d10]: https://github.com/fgutep/ORCA-Board/blob/f16467104bf1d58d64501bef024676ff70e74231/Hardware/physical_debug/10_banco_motores.md
+[d11]: https://github.com/fgutep/ORCA-Board/blob/f16467104bf1d58d64501bef024676ff70e74231/Hardware/physical_debug/11_ensayo_motores_N20_Faulhaber.md
+[fw]: https://github.com/fgutep/ORCA-Board/blob/f16467104bf1d58d64501bef024676ff70e74231/firmware/orca_micro_ros/README.md
+[arm]: https://github.com/fgutep/ORCA-Board/blob/f16467104bf1d58d64501bef024676ff70e74231/examples/orca_gesture_arm/orca_gesture_arm.ino
+[ex]: https://github.com/fgutep/ORCA-Board/blob/f16467104bf1d58d64501bef024676ff70e74231/examples/README.md

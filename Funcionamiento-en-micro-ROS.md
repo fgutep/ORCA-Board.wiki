@@ -21,12 +21,12 @@ Prueba del 26 de noviembre de 2026 en la placa Rev A (MAC `80:45:6b:52:f6:2c`) p
 | Nodo `/orca_board` en ROS 2 Jazzy | ✅ Sesion estable con `micro_ros_agent`; reconexion del agente sin reiniciar la placa |
 | Topicos publicados | ✅ `/battery_state`, `/imu`, `/diagnostics`, `/can_rx` |
 | Topicos suscritos | ✅ `/cmd_vel`, `/motor_cmd`, `/servo_cmd`, `/can_tx`, `/orca/estop` |
-| `/imu` (BNO085) | ✅ A 50 Hz y a 100 Hz, con cambio de frecuencia en caliente |
-| Parametros | ✅ 20 parametros: `set`, rechazo por rango y por tipo, persistencia en NVS tras un reset, `dump` y `load` |
+| `/imu` (BNO085, U1) | ✅ A 50 Hz y a 100 Hz, con cambio de frecuencia en caliente |
+| Parametros | ✅ 20 parametros: cambio, rechazo, persistencia en NVS tras un reinicio, `dump` y `load` |
 | `/cmd_vel` → motores | ✅ Traccion diferencial: `linear.x = 0.2`, `angular.z = −1.0` da 60 % y 20 % de duty |
 | Seguridad | ✅ `max_duty`, deadman, paso a libre, HALT por `/orca/estop` y liberacion |
 | CAN | ✅ Tramas estandar y extendidas de `/can_tx` de vuelta en `/can_rx` por el transceptor (autoprueba); *error passive* reportado en `/diagnostics` sin otro nodo |
-| Transporte Wi-Fi (`orca_wifi`) | ✅ Compila; usado en la validacion en SWARM con una Raspberry Pi 5 (ver [[Parte 4 Integracion validacion y documentacion]]) |
+| Transporte Wi-Fi (`orca_wifi`) | ✅ Compila (README, 26-nov: sin probar contra un agente). Probado en la integracion con SWARM: la placa respondio a senales de movimiento por Wi-Fi desde ROS 2 en una Raspberry Pi 5 ([video](https://youtu.be/ohQkxq8agtg), [[Parte 4 Integracion validacion y documentacion]]) |
 
 ![rqt_graph de /orca_board][graph]
 
@@ -39,7 +39,14 @@ I2C a traves del multiplexor TCA9548A (J14–J17, canales CH0–CH3; ver [[Fanou
 El firmware actual hace traccion en lazo abierto; el topico de encoders y la odometria se integran al
 sumar el sensor I2C concreto.
 
-## 3. Como reproducirlo
+## 3. Uso en un robot diferencial
+
+El equipo tambien uso ORCA en un robot diferencial con micro-ROS, ROS 2 y reconocimiento visual tipo
+TurtleBot.
+
+![Robot diferencial con ORCA][robot]
+
+## 4. Como reproducirlo
 
 ```bash
 cd firmware/orca_micro_ros
@@ -56,6 +63,7 @@ ros2 param list /orca_board
 - Topico de encoders y odometria con el sensor I2C que se elija para J14–J17.
 - CAN contra otro nodo real a 25 kbit/s.
 
-[fw]: https://github.com/fgutep/ORCA-Board/blob/dfe509c9ac104e451487e4ffe2b012f5739a9ba6/firmware/orca_micro_ros/README.md
-[img]: https://github.com/fgutep/ORCA-Board/tree/dfe509c9ac104e451487e4ffe2b012f5739a9ba6/firmware/orca_micro_ros/docs/img
-[graph]: https://raw.githubusercontent.com/fgutep/ORCA-Board/dfe509c9ac104e451487e4ffe2b012f5739a9ba6/firmware/orca_micro_ros/docs/img/rqt_graph_orca_board.png
+[fw]: https://github.com/fgutep/ORCA-Board/blob/f16467104bf1d58d64501bef024676ff70e74231/firmware/orca_micro_ros/README.md
+[robot]: https://raw.githubusercontent.com/fgutep/ORCA-Board/f16467104bf1d58d64501bef024676ff70e74231/docs/img/robot_diferencial_orca_1.jpg
+[img]: https://github.com/fgutep/ORCA-Board/tree/f16467104bf1d58d64501bef024676ff70e74231/firmware/orca_micro_ros/docs/img
+[graph]: https://raw.githubusercontent.com/fgutep/ORCA-Board/f16467104bf1d58d64501bef024676ff70e74231/firmware/orca_micro_ros/docs/img/rqt_graph_orca_board.png

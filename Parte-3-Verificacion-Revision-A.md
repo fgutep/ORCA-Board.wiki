@@ -5,7 +5,7 @@ Revision A de las dos placas, banco de pruebas, funcionamiento con micro-ROS y d
 Revision B.
 
 Las dos placas llegaron ensambladas por JLCPCB y el bring-up arranco el **10 de noviembre de 2026**
-([control][hw-dbg], [potencia][pot-dbg]). Corte del repositorio usado en esta parte: `dfe509c`.
+([control][hw-dbg], [potencia][pot-dbg]). Corte del repositorio usado en esta parte: `f164671`.
 
 ## Que se pedia
 
@@ -32,8 +32,8 @@ de potencia tienen pagina propia: [[Pruebas de carga de la placa de potencia]].
 
 | Placa | Resultado de la verificacion |
 |---|---|
-| **Control Rev A** (ESP32-S3) | Enumera por USB y flashea tras retirar SW1/SW2 (errata de huella). PCA9685 movido a 0x41 con retrabajo. Autoprueba **8 PASS, 0 FAIL**. VBUS estable de 8 a 22 V. DRV8874 probados con N20 y Faulhaber a 12 V. Nodo micro-ROS operativo. Validada en SWARM (ver [[Parte 4 Integracion validacion y documentacion]]) |
-| **Potencia** (LM5175) | Placa 1: LM5175 con la etapa BOOT2/SW2 danada de fabrica, reclamo abierto a JLCPCB. Placa 2: regula en las cuatro esquinas de diseno, hasta **198.7 W**, soak de 10 min a 59.5 W. Alimento VM de la placa de control en el ensayo de motores |
+| **Control Rev A** (ESP32-S3) | Enumera por USB y flashea tras retirar SW1/SW2 (errata de huella). PCA9685 movido a 0x41 con retrabajo. Autoprueba **8 PASS, 0 FAIL**. VBUS estable de 8 a 22 V. DRV8874 probados con N20 y Faulhaber a 12 V. Nodo micro-ROS operativo. BNO085 (U1) montado. Validada en SWARM, [video publico](https://youtu.be/ohQkxq8agtg) (ver [[Parte 4 Integracion validacion y documentacion]]) |
+| **Potencia** (LM5175) | Placa 1: LM5175 con la etapa BOOT2/SW2 danada de fabrica, reclamo abierto a JLCPCB. Placa 2: regula en las cuatro esquinas de diseno, hasta **198.7 W**, soak de 10 min a 59.5 W. La Placa 2 alimento VM de la placa de control en el ensayo de motores del 20-nov. MOSFET de potencia montados: BUK9Y3R5-40E |
 
-[hw-dbg]: https://github.com/fgutep/ORCA-Board/blob/dfe509c9ac104e451487e4ffe2b012f5739a9ba6/Hardware/physical_debug/README.md
-[pot-dbg]: https://github.com/fgutep/ORCA-Board/blob/dfe509c9ac104e451487e4ffe2b012f5739a9ba6/Hardware-Potencia/physical_debug/README.md
+[hw-dbg]: https://github.com/fgutep/ORCA-Board/blob/f16467104bf1d58d64501bef024676ff70e74231/Hardware/physical_debug/README.md
+[pot-dbg]: https://github.com/fgutep/ORCA-Board/blob/f16467104bf1d58d64501bef024676ff70e74231/Hardware-Potencia/physical_debug/README.md

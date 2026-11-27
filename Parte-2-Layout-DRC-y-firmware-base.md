@@ -51,7 +51,7 @@ segundo tramo del proyecto durante la semana de receso.
 | Fanout y definicion de pines | 15 | Sin asignacion | Asignacion parcial | Fanout completo y coherente con esquematico | Fanout validado contra perifericos (UART, CAN, I2C) |
 | Cotizacion y orden de compra | 15 | Sin cotizacion | Cotizacion preliminar | Cotizacion final mas sustrato seleccionado | Orden emitida con fecha de entrega confirmada dentro del receso, ensamblaje SMD de poderse |
 
-## Estado real de cada criterio (corte `dfe509c`, 26-nov-2026)
+## Estado real de cada criterio (corte `f164671`, 26-nov-2026)
 
 | Criterio | Estado | Evidencia |
 |---|---|---|
@@ -95,6 +95,6 @@ Tabla tal como se presento el 5 de octubre de 2026. El estado vigente es el de l
 
 La verificacion de la Revision A continua en [[Parte 3 Verificacion Revision A]].
 
-[drc-pot]: https://github.com/fgutep/ORCA-Board/blob/dfe509c9ac104e451487e4ffe2b012f5739a9ba6/Hardware-Potencia/DRC.rpt
-[d07]: https://github.com/fgutep/ORCA-Board/blob/dfe509c9ac104e451487e4ffe2b012f5739a9ba6/Hardware/physical_debug/07_revision_potencia.md
-[fw]: https://github.com/fgutep/ORCA-Board/blob/dfe509c9ac104e451487e4ffe2b012f5739a9ba6/firmware/orca_micro_ros/README.md
+[drc-pot]: https://github.com/fgutep/ORCA-Board/blob/f16467104bf1d58d64501bef024676ff70e74231/Hardware-Potencia/DRC.rpt
+[d07]: https://github.com/fgutep/ORCA-Board/blob/f16467104bf1d58d64501bef024676ff70e74231/Hardware/physical_debug/07_revision_potencia.md
+[fw]: https://github.com/fgutep/ORCA-Board/blob/f16467104bf1d58d64501bef024676ff70e74231/firmware/orca_micro_ros/README.md

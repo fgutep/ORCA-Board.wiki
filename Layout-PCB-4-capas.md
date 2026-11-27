@@ -12,7 +12,7 @@ Herramienta: **KiCad**. Ambas placas usan el mismo stackup de 4 capas de JLCPCB.
 ## 1. Stackup
 
 Ambas placas comparten el stackup **JLC04161H-3313**. Espesores leidos del `(stackup ...)` de
-cada `.kicad_pcb` (corte `dfe509c`):
+cada `.kicad_pcb` (corte `f164671`):
 
 | Capa | Cobre | Dielectrico debajo |
 |---|---|---|
@@ -183,8 +183,8 @@ El firmware micro-ROS fija por defecto el limite de corriente de motores en 2.0 
 Clearance de las zonas de potencia: 0.7 mm (0.8 mm en GNDA), por encima del minimo de la netclass
 POWER_HI de 0.3 mm ([REPORTE][rep-drc], §3).
 
-[rep-drc]: https://github.com/fgutep/ORCA-Board/blob/dfe509c9ac104e451487e4ffe2b012f5739a9ba6/Hardware-Potencia/REPORTE_DRC_Potencia.md
-[drc-pot]: https://github.com/fgutep/ORCA-Board/blob/dfe509c9ac104e451487e4ffe2b012f5739a9ba6/Hardware-Potencia/DRC.rpt
-[edge-pot]: https://github.com/fgutep/ORCA-Board/blob/dfe509c9ac104e451487e4ffe2b012f5739a9ba6/Hardware-Potencia/jlcpcb/gerber/ORCA-BOARD-EdgeCuts.gbr
-[p04]: https://github.com/fgutep/ORCA-Board/blob/dfe509c9ac104e451487e4ffe2b012f5739a9ba6/Hardware-Potencia/physical_debug/04_falla_placa2_y_mejoras.md
-[d07]: https://github.com/fgutep/ORCA-Board/blob/dfe509c9ac104e451487e4ffe2b012f5739a9ba6/Hardware/physical_debug/07_revision_potencia.md
+[rep-drc]: https://github.com/fgutep/ORCA-Board/blob/f16467104bf1d58d64501bef024676ff70e74231/Hardware-Potencia/REPORTE_DRC_Potencia.md
+[drc-pot]: https://github.com/fgutep/ORCA-Board/blob/f16467104bf1d58d64501bef024676ff70e74231/Hardware-Potencia/DRC.rpt
+[edge-pot]: https://github.com/fgutep/ORCA-Board/blob/f16467104bf1d58d64501bef024676ff70e74231/Hardware-Potencia/jlcpcb/gerber/ORCA-BOARD-EdgeCuts.gbr
+[p04]: https://github.com/fgutep/ORCA-Board/blob/f16467104bf1d58d64501bef024676ff70e74231/Hardware-Potencia/physical_debug/04_falla_placa2_y_mejoras.md
+[d07]: https://github.com/fgutep/ORCA-Board/blob/f16467104bf1d58d64501bef024676ff70e74231/Hardware/physical_debug/07_revision_potencia.md

@@ -128,7 +128,7 @@ A con el rework viable, y la Revision B queda documentada como trabajo futuro. V
 
 Las fechas de la propuesta se fijaron como referencia, para tener claro cuando iniciar cada tipo de
 prueba. Las fechas reales salen del `git log` de `main` y de los documentos de bring-up (corte
-`dfe509c`).
+`f164671`).
 
 | Hito | Referencia (propuesta) | Real | Evidencia |
 |---|---|---|---|
@@ -145,8 +145,10 @@ prueba. Las fechas reales salen del `git log` de `main` y de los documentos de b
 | Pruebas de carga de la potencia | S9 a S11 | **23 y 24-nov-2026** | [registro][reg] |
 | Brazo por gestos (servos e IMU) | S13 a S15 | 24-nov-2026 | [`examples/README.md`][ex] |
 | Firmware micro-ROS validado | S10 a S12 | **26-nov-2026** | [firmware][fw], commit `9d1ef89` |
-| Prueba en SWARM | S13 a S15 | Realizada (registro en video del equipo) | [[Parte 4 Integracion validacion y documentacion]] |
+| Prueba en SWARM | S13 a S15 | Realizada ([video publico](https://youtu.be/ohQkxq8agtg)) | [[Parte 4 Integracion validacion y documentacion]] |
 | DRC de potencia regenerado sobre el diseno fabricado | — | 26-nov-2026 | commit `dfe509c` |
+| KiCad alineado a las BOM usadas y BOM de control versionada | — | 26-nov-2026 | commit `14a3aea` |
+| README con la integracion en SWARM y en el robot diferencial | — | 26-nov-2026 | commit `f164671` |
 | Entrega Final | 30-nov-2026 | 30-nov-2026 | — |
 
 ## 6. Estado actual
@@ -159,15 +161,15 @@ prueba. Las fechas reales salen del `git log` de `main` y de los documentos de b
 | Verificacion Rev A | ✅ [[Parte 3 Verificacion Revision A]] |
 | Integracion y cierre | ✅ Validacion en SWARM y documentacion; presentacion final el 30-nov ([[Parte 4 Integracion validacion y documentacion]]) |
 
-[readme]: https://github.com/fgutep/ORCA-Board/blob/dfe509c9ac104e451487e4ffe2b012f5739a9ba6/README.md
-[rep-drc]: https://github.com/fgutep/ORCA-Board/blob/dfe509c9ac104e451487e4ffe2b012f5739a9ba6/Hardware-Potencia/REPORTE_DRC_Potencia.md
-[gbrjob]: https://github.com/fgutep/ORCA-Board/blob/dfe509c9ac104e451487e4ffe2b012f5739a9ba6/Hardware/Quote_fab/ORCA-BOARD-job.gbrjob
-[jlc-pot]: https://github.com/fgutep/ORCA-Board/blob/dfe509c9ac104e451487e4ffe2b012f5739a9ba6/Hardware-Potencia/jlcpcb.zip
-[hw-dbg]: https://github.com/fgutep/ORCA-Board/blob/dfe509c9ac104e451487e4ffe2b012f5739a9ba6/Hardware/physical_debug/README.md
-[pot-dbg]: https://github.com/fgutep/ORCA-Board/blob/dfe509c9ac104e451487e4ffe2b012f5739a9ba6/Hardware-Potencia/physical_debug/README.md
-[d09]: https://github.com/fgutep/ORCA-Board/blob/dfe509c9ac104e451487e4ffe2b012f5739a9ba6/Hardware/physical_debug/09_autoprueba.md
-[d11]: https://github.com/fgutep/ORCA-Board/blob/dfe509c9ac104e451487e4ffe2b012f5739a9ba6/Hardware/physical_debug/11_ensayo_motores_N20_Faulhaber.md
-[pausa]: https://github.com/fgutep/ORCA-Board/blob/dfe509c9ac104e451487e4ffe2b012f5739a9ba6/simulacion/rev2/ESTADO_PAUSA.md
-[reg]: https://github.com/fgutep/ORCA-Board/blob/dfe509c9ac104e451487e4ffe2b012f5739a9ba6/Hardware-Potencia/pruebas_carga/registro.md
-[ex]: https://github.com/fgutep/ORCA-Board/blob/dfe509c9ac104e451487e4ffe2b012f5739a9ba6/examples/README.md
-[fw]: https://github.com/fgutep/ORCA-Board/blob/dfe509c9ac104e451487e4ffe2b012f5739a9ba6/firmware/orca_micro_ros/README.md
+[readme]: https://github.com/fgutep/ORCA-Board/blob/f16467104bf1d58d64501bef024676ff70e74231/README.md
+[rep-drc]: https://github.com/fgutep/ORCA-Board/blob/f16467104bf1d58d64501bef024676ff70e74231/Hardware-Potencia/REPORTE_DRC_Potencia.md
+[gbrjob]: https://github.com/fgutep/ORCA-Board/blob/f16467104bf1d58d64501bef024676ff70e74231/Hardware/Quote_fab/ORCA-BOARD-job.gbrjob
+[jlc-pot]: https://github.com/fgutep/ORCA-Board/blob/f16467104bf1d58d64501bef024676ff70e74231/Hardware-Potencia/jlcpcb.zip
+[hw-dbg]: https://github.com/fgutep/ORCA-Board/blob/f16467104bf1d58d64501bef024676ff70e74231/Hardware/physical_debug/README.md
+[pot-dbg]: https://github.com/fgutep/ORCA-Board/blob/f16467104bf1d58d64501bef024676ff70e74231/Hardware-Potencia/physical_debug/README.md
+[d09]: https://github.com/fgutep/ORCA-Board/blob/f16467104bf1d58d64501bef024676ff70e74231/Hardware/physical_debug/09_autoprueba.md
+[d11]: https://github.com/fgutep/ORCA-Board/blob/f16467104bf1d58d64501bef024676ff70e74231/Hardware/physical_debug/11_ensayo_motores_N20_Faulhaber.md
+[pausa]: https://github.com/fgutep/ORCA-Board/blob/f16467104bf1d58d64501bef024676ff70e74231/simulacion/rev2/ESTADO_PAUSA.md
+[reg]: https://github.com/fgutep/ORCA-Board/blob/f16467104bf1d58d64501bef024676ff70e74231/Hardware-Potencia/pruebas_carga/registro.md
+[ex]: https://github.com/fgutep/ORCA-Board/blob/f16467104bf1d58d64501bef024676ff70e74231/examples/README.md
+[fw]: https://github.com/fgutep/ORCA-Board/blob/f16467104bf1d58d64501bef024676ff70e74231/firmware/orca_micro_ros/README.md

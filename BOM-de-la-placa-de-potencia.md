@@ -5,15 +5,14 @@ Lista de materiales del convertidor buck-boost. Complementa la
 
 Fuente de la lista: `production_files/BOM-ORCA-BOARD.csv` dentro de
 [`Hardware-Potencia/jlcpcb.zip`][jlc-pot] (archivos de produccion de JLCPCB del 13-oct-2026,
-junto con el CPL), corte `dfe509c`. Las 31 lineas de la tabla coinciden con ese archivo.
+junto con el CPL), corte `f164671`. Las 31 lineas de la tabla coinciden con ese archivo.
 Fuente de los precios: fichas de producto de LCSC, precio unitario a cantidad 1+,
 consultado el 5 de octubre de 2026.
 
 > **Q1–Q4.** En el CSV de fabricacion la linea de los MOSFET tiene Comment `~` y LCSC `C553274`; el
-> simbolo del esquematico se llama `PSMN3R2-40YLD`. La pieza montada en la placa es la Nexperia
-> BUK9Y3R5-40E (marcado 93E540, [protocolo 02][p02]). El borrador de cambios de la Rev 2 cita para
-> esa pieza el LCSC `C478247` y pide corregir simbolo y BOM (C12 de
-> [`CAMBIOS_Mejoras_Rev2_borrador.md`][cambios]). Detalle en [[Placa de potencia LM5175]].
+> simbolo se llamaba `PSMN3R2-40YLD`. La pieza montada en la placa es la Nexperia BUK9Y3R5-40E
+> (marcado 93E540, [protocolo 02][p02]) y el KiCad se actualizo a ella en `14a3aea`, manteniendo
+> LCSC `C553274`. Detalle en [[Placa de potencia LM5175]].
 
 | Metrica | Valor |
 |---|---|
@@ -100,8 +99,7 @@ Esto activa el riesgo R3 de la matriz del proyecto, que pedia tener una segunda 
 pin-to-pin identificada en la BOM desde la semana 3. Ver [[Riesgos y contingencias]].
 
 Resultado: la placa se ensamblo con BUK9Y3R5-40E (Nexperia, LFPAK56, 40 V), que actua de hecho
-como la pieza montada de esta posicion. Queda registrar formalmente el alterno en la BOM (C12 del
-borrador de la Rev 2).
+como la pieza montada de esta posicion. El KiCad se actualizo a esa pieza en `14a3aea`.
 
 Acciones sugeridas en la semana 8:
 
@@ -132,12 +130,13 @@ Otras lineas con stock bajo frente al resto:
   mayor que la suma de esta tabla, aunque el costo atribuible a una tarjeta siga siendo
   ~USD 16.
 - En la semana 8 el tipo de pedido previsto era PCB desnuda. La placa se pidio finalmente como
-  PCBA de JLCPCB con esta BOM y su CPL (47 posiciones) ([`jlcpcb.zip`][jlc-pot]). Ver
+  PCBA de JLCPCB con esta BOM y su CPL (47 posiciones) ([`jlcpcb.zip`][jlc-pot]; BOM y CPL tambien como archivos sueltos: [`BOM-ORCA-BOARD.csv`][bom-csv], [`CPL-ORCA-BOARD.csv`][cpl-csv]). Ver
   [[DRC y cumplimiento de fabricante]].
 
-[jlc-pot]: https://github.com/fgutep/ORCA-Board/blob/dfe509c9ac104e451487e4ffe2b012f5739a9ba6/Hardware-Potencia/jlcpcb.zip
-[p02]: https://github.com/fgutep/ORCA-Board/blob/dfe509c9ac104e451487e4ffe2b012f5739a9ba6/Hardware-Potencia/physical_debug/02_protocolo_bringup.md
-[cambios]: https://github.com/fgutep/ORCA-Board/blob/dfe509c9ac104e451487e4ffe2b012f5739a9ba6/simulacion/rev2/CAMBIOS_Mejoras_Rev2_borrador.md
+[jlc-pot]: https://github.com/fgutep/ORCA-Board/blob/f16467104bf1d58d64501bef024676ff70e74231/Hardware-Potencia/jlcpcb.zip
+[p02]: https://github.com/fgutep/ORCA-Board/blob/f16467104bf1d58d64501bef024676ff70e74231/Hardware-Potencia/physical_debug/02_protocolo_bringup.md
+[bom-csv]: https://github.com/fgutep/ORCA-Board/blob/f16467104bf1d58d64501bef024676ff70e74231/Hardware-Potencia/jlcpcb/production_files/BOM-ORCA-BOARD.csv
+[cpl-csv]: https://github.com/fgutep/ORCA-Board/blob/f16467104bf1d58d64501bef024676ff70e74231/Hardware-Potencia/jlcpcb/production_files/CPL-ORCA-BOARD.csv
 
 ---
 
