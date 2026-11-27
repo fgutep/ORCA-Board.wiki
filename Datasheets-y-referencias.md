@@ -26,7 +26,7 @@ Referencia en linea del ESP32-S3:
 | Componente | Archivo | Uso en ORCA-Board |
 |---|---|---|
 | LM5175 | `LM5175_controlador.pdf` | Controlador buck-boost sincrono de la placa de potencia |
-| PSMN3R2-40YLD | `PSMN3R2-40YLD_mosfet.pdf` | Los 4 MOSFET del buck-boost |
+| PSMN3R2-40YLD | `PSMN3R2-40YLD_mosfet.pdf` | Simbolo del esquematico de Q1–Q4. En la placa estan montados BUK9Y3R5-40E (marcado 93E540); ver [[Placa de potencia LM5175]] |
 | TPS54331 | `TPS54331 (1).PDF` | Buck de 5 V de la placa logica |
 | AMS1117 | `ds1117.pdf` | LDO de 3.3 V |
 | S110FP-D | `S110FP-D_diodo.pdf` | Diodo de la etapa de potencia |

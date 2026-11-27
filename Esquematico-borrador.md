@@ -1,5 +1,7 @@
 # Esquematico borrador
 
+> **Registro historico de la Entrega 1** (borrador del 27 de agosto). El esquematico vigente de la Revision A y su fanout estan en [[Fanout y definicion de pines]] y [[Placa logica ESP32-S3]].
+
 **Criterio 3 de la rubrica de [[Parte 1 Arquitectura y esquematico]] (peso 30, el mas alto
 de la entrega).**
 

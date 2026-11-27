@@ -1,5 +1,7 @@
 # Diagrama de bloques y arquitectura
 
+> **Registro historico de la Entrega 1.** La implementacion final (2 drivers, encoders por I2C, placa de potencia separada) esta en [[Placa logica ESP32-S3]] y [[Estado del proyecto frente a la propuesta]].
+
 **Criterio 2 de la rubrica de [[Parte 1 Arquitectura y esquematico]] (peso 25).**
 
 El criterio pide no solo los bloques, sino **las interfaces entre ellos** (I2C, SPI, CAN) y

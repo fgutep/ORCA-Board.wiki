@@ -21,6 +21,21 @@
 - [[Fanout y definicion de pines]]
 - [[Cotizacion y orden de compra]]
 
+**Parte 3: Verificacion Rev A**
+
+- [[Parte 3 Verificacion Revision A]]
+- [[Ensamblaje y soldadura]]
+- [[Verificacion electrica]]
+- [[Banco de pruebas]]
+- [[Funcionamiento en micro-ROS]]
+- [[Decision Rev A B]]
+- [[Pruebas de carga de la placa de potencia]]
+
+**Parte 4: Integracion y cierre**
+
+- [[Parte 4 Integracion validacion y documentacion]]
+- [[Estado del proyecto frente a la propuesta]]
+
 **Tecnico**
 
 - [[Placa de potencia LM5175]]

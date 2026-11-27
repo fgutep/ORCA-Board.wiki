@@ -12,7 +12,17 @@ sin necesidad de un nodo puente externo.
 | Equipo | Juan Felipe Angulo, Luis Angel Aristizabal Correa, Felipe Gutierrez Apraez |
 | Asesora | Alba Avila |
 | Semestre | 2026-II (clases 3 ago, receso 28 sep a 3 oct, fin de clases 28 nov) |
-| Estado | Revision A congelada, ordenes de fabricacion emitidas |
+| Estado | Revision A de ambas placas fabricada, verificada y validada en SWARM. Entrega Final el 30-nov-2026 |
+| Corte del repositorio | [`dfe509c`](https://github.com/fgutep/ORCA-Board/tree/dfe509c9ac104e451487e4ffe2b012f5739a9ba6) (26-nov-2026); las cifras de esta wiki enlazan a ese commit |
+
+## Estado por placa
+
+| Placa | Estado |
+|---|---|
+| Control Rev A (ESP32-S3) | ✅ Autoprueba 8 PASS, 0 FAIL; VBUS de 8 a 22 V; DRV8874 probados con N20 y Faulhaber; servos con el brazo por gestos; BNO085 montado; nodo micro-ROS `/orca_board` (ROS 2 Jazzy); validada en SWARM por Wi-Fi con una Raspberry Pi 5 |
+| Potencia (LM5175) | ✅ Placa 2 caracterizada en las cuatro esquinas de diseno, hasta 198.7 W; continuo practico ≈ 120 W sin disipador. Placa 1 con LM5175 defectuoso de fabrica, reclamo a JLCPCB. Rev 2 simulada |
+
+Resumen frente a la propuesta en [[Estado del proyecto frente a la propuesta]].
 
 ---
 
@@ -46,6 +56,23 @@ firmware y emision de la orden de compra. Presentada en la **semana 8**.
 - [[Fanout y definicion de pines]]
 - [[Cotizacion y orden de compra]]
 
+### Parte 3 (Entrega 3): Verificacion de la Revision A
+
+Recepcion, verificacion y banco de pruebas de las dos placas, micro-ROS sobre hardware real y decision sobre la Revision B.
+
+- [[Parte 3 Verificacion Revision A]] (indice y rubrica)
+- [[Ensamblaje y soldadura]]
+- [[Verificacion electrica]]
+- [[Banco de pruebas]]
+- [[Funcionamiento en micro-ROS]]
+- [[Decision Rev A B]]
+- [[Pruebas de carga de la placa de potencia]]
+
+### Parte 4 (Entrega Final): Integracion, validacion y documentacion
+
+- [[Parte 4 Integracion validacion y documentacion]] (indice y rubrica)
+- [[Estado del proyecto frente a la propuesta]]
+
 ### Paginas tecnicas transversales
 
 - [[Placa de potencia LM5175]]
@@ -71,12 +98,13 @@ LiPo 2S a 6S:
 | | Placa de potencia | Placa logica |
 |---|---|---|
 | Nucleo | TI LM5175PWP (buck-boost sincrono de 4 interruptores) | ESP32-S3-WROOM-1-N4 |
-| Funcion | Riel de motores regulado 7.2 a 25 V | Nodo micro-ROS, drivers, sensado, buses |
-| Salida | 8 A continuos, 15 A pico, f_sw 350 kHz | 5 V y 3.3 V para logica y perifericos |
+| Funcion | Riel de motores regulado ≈ 6.8 a 25 V | Nodo micro-ROS, 2 drivers, servos, sensado, buses |
+| Salida | Diseno 8 A continuos, 15 A pico, f_sw 350 kHz; 198.7 W medidos | 5 V y 3.3 V para logica y perifericos |
 | Capas | 4 | 4 |
-| Conectores | XT60 de entrada y de salida | USB-C, CAN, encoders, servos, I2C |
+| Dimensiones | 77.50 x 52.02 mm | 85 x 72 mm |
+| Conectores | XT60 de entrada y de salida | USB-C, CAN, UART, I2C externo (4 canales), servos, motores, XT60 |
 | Responsable | Luis Angel Aristizabal | J. F. Angulo y F. Gutierrez Apraez |
-| Tipo de pedido | PCB desnuda | PCBA completa (JLCPCB) |
+| Tipo de pedido | PCBA (JLCPCB) | PCBA completa (JLCPCB) |
 
 El detalle de cada una esta en [[Placa de potencia LM5175]] y [[Placa logica ESP32-S3]].
 
@@ -110,3 +138,5 @@ ROS 2, reduciendo la duplicacion de esfuerzo de hardware y comunicacion.
 - Presentacion semana 4: <https://canva.link/zuls99uxflp5b00>
 - Presentacion semana 6: <https://canva.link/zmliug5votr85np>
 - Presentacion semana 8: <https://canva.link/bvvc39yn42mhff2>
+- Repositorio: <https://github.com/fgutep/ORCA-Board>
+- Poster de la Semana de la Innovacion: [`docs/img/poster.jpg`](https://github.com/fgutep/ORCA-Board/blob/dfe509c9ac104e451487e4ffe2b012f5739a9ba6/docs/img/poster.jpg)
