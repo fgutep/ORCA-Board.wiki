@@ -134,9 +134,16 @@ Esos huecos estan recogidos como pendientes en
 
 ---
 
-## Presentaciones pendientes
+## Poster: Semana de la Innovacion
 
-| Presentacion | Semana | Entrega asociada |
-|---|---|---|
-| Verificacion de la Revision A | 12 | Entrega 3 |
-| Integracion, validacion y documentacion | 16 | Entrega Final |
+El proyecto se presento en la Semana de la Innovacion de la Facultad de Ingenieria. El poster esta en
+el repositorio: [`docs/img/poster.jpg`][poster] (agregado el 18-nov-2026, commit `bfb878c`).
+
+## Presentaciones de las Entregas 3 y Final
+
+| Presentacion | Semana | Entrega asociada | Estado |
+|---|---|---|---|
+| Verificacion de la Revision A | 12 | Entrega 3 ([[Parte 3 Verificacion Revision A]]) | ⏳ Enlace por agregar en esta pagina |
+| Integracion, validacion y documentacion | 16 | Entrega Final ([[Parte 4 Integracion validacion y documentacion]]) | ⏳ Programada para el 30-nov-2026 |
+
+[poster]: https://github.com/fgutep/ORCA-Board/blob/dfe509c9ac104e451487e4ffe2b012f5739a9ba6/docs/img/poster.jpg

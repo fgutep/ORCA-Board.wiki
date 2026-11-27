@@ -61,17 +61,16 @@ evaluando unicamente lo que estuvo dentro del control del equipo.
 
 ## 4. Estado de las mitigaciones
 
+Estado al corte `dfe509c` (26-nov-2026), con lo que muestra el repositorio:
+
 | Riesgo | Mitigacion preventiva | Estado |
 |---|---|---|
-| R1 | Orden emitida en o antes de S8 | Comprometida para la semana de receso. Falta archivar numero de orden y fecha de despacho confirmada. Ver [[Cotizacion y orden de compra]] |
-| R1 | Envio expres cotizado | Por documentar |
-| R2 | Rev. A conservadora, footprints y jumpers de correccion | Por documentar que puntos de correccion quedaron previstos en el layout |
-| R3 | Segunda fuente pin-to-pin en la BOM desde S3 | **Pendiente.** La columna de alternativa no esta poblada en el Google Sheet. Ver [[BOM y seleccion de componentes]] |
-| R4 | Documentacion viva y repositorio compartido | Esta wiki es parte de esa mitigacion |
-| R5 | Puntos de prueba en el layout | Por documentar en [[Layout PCB 4 capas]] |
-
-El pendiente mas accionable es **R3**: la segunda fuente del DRV8874 debia estar identificada
-desde la semana 3 y todavia no figura en la BOM.
+| R1 | Orden de fabricacion y envio | ✅ **No se materializo.** Las dos placas llegaron ensambladas y el bring-up empezo el 10-nov ([control][hw-dbg], [potencia][pot-dbg]). Archivos de fabricacion del 9-oct (control) y 13-oct (potencia). La clausula de continuidad de R1 no fue necesaria. Ver [[Cotizacion y orden de compra]] |
+| R2 | Rev. A conservadora, con puntos de correccion | ✅ La Rev A de control se dejo operativa con retrabajos simples: SW1/SW2 desoldados y PCA9685 movido a 0x41 levantando una pata ([02][d02], [06][d06]). La Placa 2 de potencia opera sin retrabajo |
+| R2 | Contingencia si la Rev B no se despacha antes de S14 | ✅ **Aplica la contingencia prevista**: la validacion se hizo sobre la Rev A y la Rev B de control y la Rev 2 de potencia (simulada) quedan documentadas como trabajo futuro en [[Decision Rev A B]] |
+| R3 | Segunda fuente pin-to-pin | ✅ No hubo ruptura de stock; las placas se ensamblaron completas. En la potencia, la posicion Q1–Q4 se monto con BUK9Y3R5-40E, un MOSFET de 40 V en el mismo LFPAK56 ([protocolo 02][p02]) |
+| R4 | Documentacion viva y repositorio compartido | ✅ Repositorio con bring-up por documento, registros de prueba y esta wiki |
+| R5 | Validacion por subsistema, no big-bang | ✅ **Aplicada.** Cada subsistema se verifico por separado: USB, I2C, CAN, sensado, potencia de logica, motores, servos, convertidor y micro-ROS ([[Banco de pruebas]]). La falla del LM5175 de la Placa 1 se aislo con el protocolo por etapas y la Placa 2 siguio adelante ([01][p01], [02][p02]) |
 
 ---
 
@@ -103,5 +102,12 @@ requiere rediseñar la tarjeta base.
 - **Soporte BLDC/FOC como linea de extension**: complemento, no reemplazo, del control DC
   actual.
 - **Validacion en mas plataformas roboticas**: este ciclo valida en una sola plataforma
-  activa de la universidad. Una siguiente iteracion podria extender la validacion para
+  activa de la universidad (SWARM). Una siguiente iteracion podria extender la validacion para
   consolidar ORCA-Board como punto de entrada estandarizado en distintos contextos.
+
+[hw-dbg]: https://github.com/fgutep/ORCA-Board/blob/dfe509c9ac104e451487e4ffe2b012f5739a9ba6/Hardware/physical_debug/README.md
+[pot-dbg]: https://github.com/fgutep/ORCA-Board/blob/dfe509c9ac104e451487e4ffe2b012f5739a9ba6/Hardware-Potencia/physical_debug/README.md
+[d02]: https://github.com/fgutep/ORCA-Board/blob/dfe509c9ac104e451487e4ffe2b012f5739a9ba6/Hardware/physical_debug/02_errata_SW1_SW2.md
+[d06]: https://github.com/fgutep/ORCA-Board/blob/dfe509c9ac104e451487e4ffe2b012f5739a9ba6/Hardware/physical_debug/06_retrabajo_I2C_INA226_PCA9685.md
+[p01]: https://github.com/fgutep/ORCA-Board/blob/dfe509c9ac104e451487e4ffe2b012f5739a9ba6/Hardware-Potencia/physical_debug/01_diagnostico_placa1.md
+[p02]: https://github.com/fgutep/ORCA-Board/blob/dfe509c9ac104e451487e4ffe2b012f5739a9ba6/Hardware-Potencia/physical_debug/02_protocolo_bringup.md

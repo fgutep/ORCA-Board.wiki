@@ -124,11 +124,50 @@ A con el rework viable, y la Revision B queda documentada como trabajo futuro. V
 
 ---
 
-## 5. Estado actual
+## 5. Fechas de referencia y fechas reales
 
-| Semana | Estado |
+Las fechas de la propuesta se fijaron como referencia, para tener claro cuando iniciar cada tipo de
+prueba. Las fechas reales salen del `git log` de `main` y de los documentos de bring-up (corte
+`dfe509c`).
+
+| Hito | Referencia (propuesta) | Real | Evidencia |
+|---|---|---|---|
+| Separacion de la placa de potencia y layout Rev A ruteado | S5 a S8 | 25-sep y 2-oct-2026 | commits `c97b900`, `0cb0be9` |
+| Simulacion del buck-boost (LTspice) | S3 a S4 | 28 y 29-ago (corridas); agregada al repositorio el 2-oct | [README][readme], commit `a17f09a` |
+| DRC de potencia sin violaciones | S5 a S6 | 4-oct-2026 | [`REPORTE_DRC_Potencia.md`][rep-drc] |
+| Congelamiento de la Rev A de control | S8 (25-sep) | **7-oct-2026** | commit `98bd294` |
+| Archivos de fabricacion finales | S8 | 9-oct (control) y 13-oct (potencia) | [`.gbrjob`][gbrjob], [`jlcpcb.zip`][jlc-pot] |
+| Recepcion de la Rev A e inicio del bring-up | S9 | **10-nov-2026** | [control][hw-dbg], [potencia][pot-dbg] |
+| Autoprueba de la placa de control (8 PASS, 0 FAIL) | S9 a S11 | 10-nov-2026 | [09][d09] |
+| Simulacion de la Rev 2 de potencia | S12 a S13 (Rev B) | En pausa el 16-nov; agregada el 23-nov | [`ESTADO_PAUSA.md`][pausa], commit `93e69fd` |
+| README y poster (Semana de la Innovacion) | — | 18-nov-2026 | commit `bfb878c` |
+| Ensayo de motores (N20 y Faulhaber) | S9 a S11 | **20-nov-2026** | [11][d11] |
+| Pruebas de carga de la potencia | S9 a S11 | **23 y 24-nov-2026** | [registro][reg] |
+| Brazo por gestos (servos e IMU) | S13 a S15 | 24-nov-2026 | [`examples/README.md`][ex] |
+| Firmware micro-ROS validado | S10 a S12 | **26-nov-2026** | [firmware][fw], commit `9d1ef89` |
+| Prueba en SWARM | S13 a S15 | Realizada (registro en video del equipo) | [[Parte 4 Integracion validacion y documentacion]] |
+| DRC de potencia regenerado sobre el diseno fabricado | — | 26-nov-2026 | commit `dfe509c` |
+| Entrega Final | 30-nov-2026 | 30-nov-2026 | — |
+
+## 6. Estado actual
+
+| Tramo | Estado |
 |---|---|
-| S1 a S4 | Entrega 1 completada |
-| S5 a S8 | Entrega 2 completada, layouts cerrados y BOM congelada |
-| R | Manufactura de la Rev A en curso |
-| S9 en adelante | Pendiente |
+| S1 a S4 | ✅ Entrega 1 |
+| S5 a S8 | ✅ Entrega 2: layouts cerrados y archivos de fabricacion |
+| Manufactura | ✅ Placas recibidas ensambladas |
+| Verificacion Rev A | ✅ [[Parte 3 Verificacion Revision A]] |
+| Integracion y cierre | ✅ Validacion en SWARM y documentacion; presentacion final el 30-nov ([[Parte 4 Integracion validacion y documentacion]]) |
+
+[readme]: https://github.com/fgutep/ORCA-Board/blob/dfe509c9ac104e451487e4ffe2b012f5739a9ba6/README.md
+[rep-drc]: https://github.com/fgutep/ORCA-Board/blob/dfe509c9ac104e451487e4ffe2b012f5739a9ba6/Hardware-Potencia/REPORTE_DRC_Potencia.md
+[gbrjob]: https://github.com/fgutep/ORCA-Board/blob/dfe509c9ac104e451487e4ffe2b012f5739a9ba6/Hardware/Quote_fab/ORCA-BOARD-job.gbrjob
+[jlc-pot]: https://github.com/fgutep/ORCA-Board/blob/dfe509c9ac104e451487e4ffe2b012f5739a9ba6/Hardware-Potencia/jlcpcb.zip
+[hw-dbg]: https://github.com/fgutep/ORCA-Board/blob/dfe509c9ac104e451487e4ffe2b012f5739a9ba6/Hardware/physical_debug/README.md
+[pot-dbg]: https://github.com/fgutep/ORCA-Board/blob/dfe509c9ac104e451487e4ffe2b012f5739a9ba6/Hardware-Potencia/physical_debug/README.md
+[d09]: https://github.com/fgutep/ORCA-Board/blob/dfe509c9ac104e451487e4ffe2b012f5739a9ba6/Hardware/physical_debug/09_autoprueba.md
+[d11]: https://github.com/fgutep/ORCA-Board/blob/dfe509c9ac104e451487e4ffe2b012f5739a9ba6/Hardware/physical_debug/11_ensayo_motores_N20_Faulhaber.md
+[pausa]: https://github.com/fgutep/ORCA-Board/blob/dfe509c9ac104e451487e4ffe2b012f5739a9ba6/simulacion/rev2/ESTADO_PAUSA.md
+[reg]: https://github.com/fgutep/ORCA-Board/blob/dfe509c9ac104e451487e4ffe2b012f5739a9ba6/Hardware-Potencia/pruebas_carga/registro.md
+[ex]: https://github.com/fgutep/ORCA-Board/blob/dfe509c9ac104e451487e4ffe2b012f5739a9ba6/examples/README.md
+[fw]: https://github.com/fgutep/ORCA-Board/blob/dfe509c9ac104e451487e4ffe2b012f5739a9ba6/firmware/orca_micro_ros/README.md
