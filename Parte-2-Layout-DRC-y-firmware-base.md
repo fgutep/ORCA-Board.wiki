@@ -5,26 +5,26 @@
 [[la presentacion de semana 8|Presentaciones]].
 
 Esta entrega cubre el trazado fisico de las PCB de 4 capas y el arranque del firmware base.
-**La orden de compra de la PCB debe emitirse en o antes de esta entrega**, de manera que la
+La orden de compra de la PCB debe emitirse en o antes de esta entrega, de manera que la
 fabricacion y el envio ocurran durante la semana de receso y la tarjeta este disponible al
-regreso de clases. Ese es el hito critico de todo el proyecto.
+regreso de clases.
 
 ## Que se pedia
 
-1. **Revision de la hoja de especificaciones del fabricante** seleccionado, para que el
+1. Revision de la hoja de especificaciones del fabricante seleccionado, para que el
    diseno respete sus capacidades (espesores de cobre, separaciones minimas, tolerancias de
-   perforacion), y **formulacion de las reglas de DRC** que garanticen ese cumplimiento.
-2. **Routing completo** de la tarjeta de 4 capas, cuidando los planos de referencia y las
+   perforacion), y formulacion de las reglas de DRC que garanticen ese cumplimiento.
+2. Routing completo de la tarjeta de 4 capas, cuidando los planos de referencia y las
    trayectorias de retorno de corriente en las etapas de potencia.
-3. **Definicion del tipo de soldadura** para el ensamblaje (reflujo con pasta de estano
+3. Definicion del tipo de soldadura para el ensamblaje (reflujo con pasta de estano
    frente a soldadura manual de componentes THT), decision que condiciona manufactura y banco
    de pruebas.
-4. **Firmware base**: compilar micro-ROS sobre ESP-IDF como base del nodo que correra en el
+4. Firmware base: compilar micro-ROS sobre ESP-IDF como base del nodo que correra en el
    ESP32-S3.
-5. **Fanout de pines**: asignacion concreta de cada periferico (encoders, I2C, SPI, UART,
+5. Fanout de pines: asignacion concreta de cada periferico (encoders, I2C, SPI, UART,
    CAN) a un pin fisico del MCU, coherente con el esquematico ya cerrado.
-6. **Cotizacion final** del proceso de fabricacion y ensamblaje, y **emision formal de la
-   orden de compra**.
+6. Cotizacion final del proceso de fabricacion y ensamblaje, y emision formal de la
+   orden de compra.
 
 ## Paginas de esta parte
 

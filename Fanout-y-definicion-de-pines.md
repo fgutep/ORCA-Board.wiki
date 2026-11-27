@@ -16,11 +16,11 @@ Fuente: netlist exportado con `kicad-cli` (KiCad 10.0.1) del esquematico de la R
 
 ## 1. Que es el fanout en este proyecto
 
-La propuesta lo define como **la asignacion concreta de cada periferico (encoders, I2C, SPI,
-UART, CAN) a un pin fisico del microcontrolador**, de forma coherente con el esquematico ya
+La propuesta lo define como la asignacion concreta de cada periferico (encoders, I2C, SPI,
+UART, CAN) a un pin fisico del microcontrolador, de forma coherente con el esquematico ya
 cerrado.
 
-No es una tarea de layout: es el contrato entre el esquematico y el firmware. Si el fanout
+Funciona como contrato entre el esquematico y el firmware. Si el fanout
 cambia despues de fabricar, el firmware se corrige; si el firmware asume un pin que el
 esquematico no conecta, la placa no funciona y no hay rework posible en pines internos del
 modulo.
@@ -54,7 +54,7 @@ La columna "Pin" es el numero de pin fisico del modulo ESP32-S3-WROOM-1 (U2).
 | USB, D- | IO19 | 13 | `USB_N` | USB nativo, con U10 TPD4E001 |
 | USB, D+ | IO20 | 14 | `USB_P` | USB nativo, con U10 TPD4E001 |
 
-> **Dos buses I2C independientes por hardware**, no uno multiplexado. `OB_I2C` es el bus
+> Hay dos buses I2C independientes por hardware. `OB_I2C` es el bus
 > interno de la tarjeta y `EXT_I2C` el que sale a expansion a traves del TCA9548A, cada uno con
 > su propio par de pull-ups de 10k.
 
@@ -69,7 +69,7 @@ La columna "Pin" es el numero de pin fisico del modulo ESP32-S3-WROOM-1 (U2).
 | Motor 2, entrada 2 | IO13 | 21 | `DRV2_IN2` | `PH/IN2` de U6 |
 | Motor 2, sleep | IO11 | 19 | `DRV2_PMode` | **`NSLEEP`** de U6, pull-up R13 de 10k |
 
-> **Nombre de red.** La red se llama `DRVx_PMode`, pero va al pin `NSLEEP` del DRV8874. `PMODE`
+> Nombre de red: la red se llama `DRVx_PMode`, pero va al pin `NSLEEP` del DRV8874. `PMODE`
 > e `IMODE` estan atados a GND (modo PH/EN, off-time fijo con reintento) y `VREF` a +3V3. Salidas:
 > U5 → J3 (M1), U6 → J4 (M2).
 
@@ -120,12 +120,12 @@ resolvio moviendo el PCA9685 a 0x41 ([06][d06]).
 | J19 | XT60-F | VBUS (bateria 2S–6S) | 1 = GND, 2 = VBUS |
 | J20 | XT60-F | VM (riel de motores, desde la placa de potencia) | 1 = GND, 2 = VM → ACS725 |
 
-> **J14–J17.** Las etiquetas del esquematico dicen `I2C_SDA_CHn` en el pin 3 y `I2C_SCL_CHn` en el
+> J14–J17: las etiquetas del esquematico dicen `I2C_SDA_CHn` en el pin 3 y `I2C_SCL_CHn` en el
 > pin 4, pero el TCA9548A tiene SDn = dato y SCn = reloj: el pin 3 lleva **SCL** y el 4 **SDA**. En la
 > Rev A se cruza en el cable. Los canales no tienen pull-ups propios: se usan modulos que traen las
 > suyas ([05][d05], [09][d09]).
 >
-> **Encoders.** Por decision de diseno, los encoders se conectan como sensores I2C en J14–J17. No hay
+> Encoders: por decision de diseno, los encoders se conectan como sensores I2C en J14–J17. No hay
 > lineas de cuadratura hacia PCNT.
 
 El PCA9685 tiene 16 canales; en la Rev A se rutearon **5** (LED0–LED4 a J6–J10). LED5–LED15 no estan

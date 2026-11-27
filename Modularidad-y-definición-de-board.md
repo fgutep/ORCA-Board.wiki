@@ -2,15 +2,15 @@
 
 **Criterio 4 de la rubrica de [[Parte 1 Arquitectura y esquematico]] (peso 20).**
 
-Para el nivel Excelente la rubrica pide **estrategia de modularidad clara mas restricciones
-mecanicas**, no solo una lista de piezas reemplazables.
+Para el nivel Excelente la rubrica pide estrategia de modularidad clara mas restricciones
+mecanicas, no solo una lista de piezas reemplazables.
 
 ---
 
 ## 1. Por que dos tarjetas y no solo una
 
 La propuesta original describia una sola tarjeta. Durante el diseno el sistema se partio en
-una **placa de potencia** y una **placa logica**, alimentadas en paralelo desde el mismo
+una placa de potencia y una placa logica, alimentadas en paralelo desde el mismo
 pack LiPo. Las razones:
 
 1. **Ruido y dV/dt.** El buck-boost sincrono del LM5175 conmuta a 350 kHz con corrientes de
@@ -19,9 +19,9 @@ pack LiPo. Las razones:
    cualquier estrategia de planos dentro de una misma placa.
 2. **Riesgo de fabricacion repartido.** Un error en la etapa de potencia no obliga a
    refabricar la placa logica, y al reves. Cada placa puede entrar en Revision B por separado.
-3. **Tipos de pedido distintos.** La placa de potencia se pide como **PCB desnuda** (los
+3. **Tipos de pedido distintos.** La placa de potencia se pide como PCB desnuda (los
    MOSFET, el inductor y los electroliticos se sueldan en el laboratorio). La placa logica se
-   pide como **PCBA completa** en JLCPCB, porque su componente critico va en encapsulados
+   pide como PCBA completa en JLCPCB, porque su componente critico va en encapsulados
    finos (HTSSOP-16-EP, VSSOP-10, TSSOP-24) dificiles de soldar a mano.
 4. **Responsabilidades separables.** Permite que la potencia y la logica avancen en paralelo
    con responsables distintos sin bloquearse.
@@ -147,16 +147,16 @@ La Rev A expone la expansion mediante conectores dedicados por interfaz, en luga
 [pcb-pot]: https://github.com/fgutep/ORCA-Board/blob/dfe509c9ac104e451487e4ffe2b012f5739a9ba6/Hardware-Potencia/ORCA-BOARD.kicad_pcb
 [jlc-pot]: https://github.com/fgutep/ORCA-Board/blob/dfe509c9ac104e451487e4ffe2b012f5739a9ba6/Hardware-Potencia/jlcpcb.zip
 
-El header de **computo auxiliar** (UART y GPIO reservados) es un segundo punto de expansion,
+El header de computo auxiliar (UART y GPIO reservados) es un segundo punto de expansion,
 pensado especificamente para una tarjeta companion de vision.
 
 ---
 
 ## 6. Trabajo futuro que esta modularidad habilita
 
-- **Computo auxiliar de vision** sobre el header de expansion, sin modificar la base.
-- **Firmware educativo alternativo**: el firmware se estructura con una capa HAL que separa
+- Computo auxiliar de vision sobre el header de expansion, sin modificar la base.
+- Firmware educativo alternativo: el firmware se estructura con una capa HAL que separa
   logica de hardware, de modo que micro-ROS pueda reemplazarse por una capa simplificada de
   ensenanza sin rediseñar hardware. Ver [[Firmware base micro-ROS]].
-- **Soporte BLDC/FOC** como tarjeta complementaria colgada del bus CAN, no como reemplazo
-  del control DC actual.
+- Soporte BLDC/FOC como tarjeta complementaria colgada del bus CAN, sin reemplazar el
+  control DC actual.

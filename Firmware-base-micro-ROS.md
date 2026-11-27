@@ -14,26 +14,25 @@ la placa Rev A. Corte del repositorio: `dfe509c`.
 ## 1. Por que micro-ROS y no un puente
 
 El problema que motiva el proyecto es la deuda tecnica de la capa de comunicacion: el patron
-tipico de **firmware propio mas un nodo bridge hacia ROS 2** implica que cada actualizacion
+tipico de firmware propio mas un nodo bridge hacia ROS 2 implica que cada actualizacion
 de hardware obliga a reescribir tanto el firmware como el puente, lo que genera bugs y rompe
 funcionalidad ya implementada.
 
-micro-ROS resuelve eso de raiz: permite que un microcontrolador sea un **nodo real de ROS 2**
+micro-ROS permite que un microcontrolador sea un nodo real de ROS 2
 con topicos, servicios y parametros, sin puente externo. Eso elimina la capa de abstraccion
-de firmware y reduce el mantenimiento a un unico codigo base.
-
-Esta decision es la que define el objetivo especifico 2 del proyecto.
+de firmware y reduce el mantenimiento a un unico codigo base. Esta decision define el
+objetivo especifico 2 del proyecto.
 
 ---
 
 ## 2. Entorno de desarrollo
 
-> **Instalacion y uso paso a paso en [[Guia de uso de micro-ROS]].**
+> Instalacion y uso paso a paso en [[Guia de uso de micro-ROS]].
 
 | | |
 |---|---|
 | Target | ESP32-S3-WROOM-1-N4 (v0.2, 4 MB de flash, sin PSRAM) |
-| Distribucion de ROS 2 | **Jazzy** |
+| Distribucion de ROS 2 | Jazzy |
 | Libreria | `micro_ros_platformio`, fijada en el commit `cfee17f`, compilada desde fuente con colcon |
 | Plataforma | PlatformIO espressif32 6.5.0 (Arduino core 2.0.14, ESP-IDF 4.4) |
 | Agente | `microros/micro-ros-agent:jazzy` en Docker (`agent.sh`) |
@@ -42,7 +41,7 @@ Esta decision es la que define el objetivo especifico 2 del proyecto.
 
 Fuente: [README del firmware][fw].
 
-> **Decision que se aparto de la propuesta.** La propuesta pedia micro-ROS sobre ESP-IDF. El firmware
+> Decision que se aparto de la propuesta: la propuesta pedia micro-ROS sobre ESP-IDF. El firmware
 > usa PlatformIO con el core de Arduino (que corre sobre ESP-IDF 4.4) y `micro_ros_platformio`, la
 > misma plataforma de los demas firmwares del repositorio. Motivo no documentado en el repositorio.
 > En la Entrega 2 la wiki describia la libreria `micro_ros_arduino` 2.0.8-kilted; el firmware final
@@ -52,7 +51,7 @@ Fuente: [README del firmware][fw].
 
 ## 3. Estructura del nodo
 
-El nodo que corre en el ESP32-S3 se llama **`/orca_board`**. Interfaz completa en
+El nodo que corre en el ESP32-S3 se llama `/orca_board`. Interfaz completa en
 [[Arquitectura ROS 2]].
 
 | Direccion | Topico | Tipo |

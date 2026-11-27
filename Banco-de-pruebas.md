@@ -6,7 +6,7 @@ Niveles de la rubrica: inexistente (insuficiente), planteado pero no ejecutado (
 **ejecutado en subsistemas clave** (bueno), **metodologia reproducible con resultados registrados**
 (excelente).
 
-El banco se organizo **por subsistema**, no en big-bang (mitigacion R5 de [[Riesgos y contingencias]]).
+El banco se organizo por subsistema y no en big-bang (mitigacion R5 de [[Riesgos y contingencias]]).
 Cada banco tiene su firmware o script en el repositorio, su procedimiento y sus resultados.
 
 ---

@@ -2,8 +2,8 @@
 
 **Criterio 2 de la rubrica de [[Parte 2 Layout DRC y firmware base]] (peso 20).**
 
-Niveles de la rubrica: sin DRC (insuficiente), DRC generico (aceptable), **DRC ajustado al
-fabricante seleccionado** (bueno), **DRC mas DFM sin violaciones, documentado** (excelente).
+Niveles de la rubrica: sin DRC (insuficiente), DRC generico (aceptable), DRC ajustado al
+fabricante seleccionado (bueno), DRC mas DFM sin violaciones, documentado (excelente).
 
 ---
 
@@ -21,8 +21,8 @@ fabricante seleccionado** (bueno), **DRC mas DFM sin violaciones, documentado** 
 | Traza / espacio minimo | 0.2 mm |
 
 La eleccion de JLCPCB va atada a la eleccion de BOM: todas las partes de la placa logica se
-cotizaron contra el catalogo LCSC del propio fabricante, lo que permite pedir **PCBA
-completa** en lugar de solo la PCB desnuda. Ver [[Cotizacion y orden de compra]].
+cotizaron contra el catalogo LCSC del propio fabricante, lo que permite pedir PCBA
+completa en lugar de solo la PCB desnuda. Ver [[Cotizacion y orden de compra]].
 
 ---
 
@@ -68,8 +68,8 @@ Netclasses:
 En la potencia la corriente va por zonas de cobre apiladas en F.Cu, In1.Cu e In2.Cu, no por pistas
 de 2 mm ([`REPORTE_DRC_Potencia.md`][rep-drc], seccion 3).
 
-El ancho de traza **no** se deja en el minimo en las rutas de potencia: ahi se dimensiona por
-corriente, no por capacidad del proceso. Ver la seccion de pendientes en
+En las rutas de potencia el ancho de traza no se deja en el minimo: se dimensiona por
+corriente. Ver la seccion de pendientes en
 [[Layout PCB 4 capas]].
 
 ---
@@ -130,11 +130,11 @@ Fecha comprometida en la semana 8: 25/09/2026. Casillas marcadas con la evidenci
 - [x] DFM: placas fabricadas y ensambladas por JLCPCB sin rechazo de fabricacion
 - [x] Ensamblaje de JLCPCB validado en la placa recibida: polaridad de D1–D3, C2, C19 y C20 y
   orientacion de Q1–Q4 y del LM5175 correctas en la inspeccion de la etapa 0 ([protocolo 02][p02])
-- [x] **Gerber**: control en [`Quote_fab/`][quote] (regenerados el 9-oct), potencia en
+- [x] Gerber: control en [`Quote_fab/`][quote] (regenerados el 9-oct), potencia en
   [`jlcpcb/gerber/`][gerber-pot] (13-oct)
-- [x] **BOM y CPL** de la potencia en [`jlcpcb.zip`][jlc-pot]; BOM de la logica en el
+- [x] BOM y CPL de la potencia en [`jlcpcb.zip`][jlc-pot]; BOM de la logica en el
   [Google Sheet][bom-sheet]
-- [x] **Revision A congelada**: control el 7-oct (commit `98bd294`), potencia con los archivos de
+- [x] Revision A congelada: control el 7-oct (commit `98bd294`), potencia con los archivos de
   produccion del 13-oct
 
 ---

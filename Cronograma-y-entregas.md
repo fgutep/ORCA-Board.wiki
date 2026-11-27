@@ -1,10 +1,10 @@
 # Cronograma y entregas
 
-Semestre **2026-II**. Inicio de clases: 3 de agosto de 2026. Semana de receso: 28 de
+Semestre 2026-II. Inicio de clases: 3 de agosto de 2026. Semana de receso: 28 de
 septiembre a 3 de octubre. Ultimo dia de clases: 28 de noviembre.
 
-La semana de receso se usa especificamente para **esperar la llegada de la Revision A de la
-PCB**, cuya fabricacion y envio se gestionan antes del receso. Esa dependencia es la que
+La semana de receso se usa para esperar la llegada de la Revision A de la
+PCB, cuya fabricacion y envio se gestionan antes del receso. Esa dependencia es la que
 convierte la emision de la orden de compra en el hito critico del proyecto.
 
 ---
@@ -60,7 +60,7 @@ Columnas: semanas S1 a S16. **R** marca la semana de receso.
 | Documentacion y manual | S14 a S16 |
 | Entrega final | S16 (hito) |
 
-Las barras claras del diagrama original senalan tramos con **dependencia de terceros**
+Las barras claras del diagrama original senalan tramos con dependencia de terceros
 (fabricacion y envio). Los hitos en rojo son la emision de la orden de compra y la entrega
 final.
 
@@ -77,8 +77,8 @@ de restricciones de diseno. Ver [[Parte 1 Arquitectura y esquematico]].
 
 ### Entrega 2: Layout, DRC y firmware base (fin S8)
 
-Trazado fisico de la PCB de 4 capas y arranque del firmware base. **La orden de compra debe
-emitirse en o antes de esta entrega.** Ver [[Parte 2 Layout DRC y firmware base]].
+Trazado fisico de la PCB de 4 capas y arranque del firmware base. La orden de compra debe
+emitirse en o antes de esta entrega. Ver [[Parte 2 Layout DRC y firmware base]].
 
 ### Entrega 3: Verificacion de la Revision A (fin S12)
 
@@ -90,24 +90,24 @@ Recepcion de la PCB, verificacion de la Revision A y puesta en marcha del banco 
    pistas, niveles de voltaje en los rieles, corrientes de reposo, respuesta de protecciones.
 4. Validacion del entorno micro-ROS sobre hardware real, confirmando que el nodo inicializa
    y que los topicos basicos (IMU, encoders) responden.
-5. **Decision documentada go/no-go** sobre la necesidad de una Revision B. Si hay fallos que
+5. Decision documentada go/no-go sobre la necesidad de una Revision B. Si hay fallos que
    comprometan el funcionamiento, se documentan con su causa raiz y se define el alcance de
    los cambios.
 
 ### Entrega Final: Integracion, validacion y documentacion (fin S16)
 
-1. **Prueba sobre plataforma robotica activa**: el enjambre **SWARM** de la universidad, con
-   validacion en **CREA**. Se valida control de motores y servos, lectura de sensores y
+1. Prueba sobre plataforma robotica activa: el enjambre SWARM de la universidad, con
+   validacion en CREA. Se valida control de motores y servos, lectura de sensores y
    comunicacion con un host ROS 2 en operacion real.
-2. **Manual de usuario** que permita a un tercero flashear, configurar y operar la tarjeta
+2. Manual de usuario que permita a un tercero flashear, configurar y operar la tarjeta
    sin haber participado en su desarrollo.
-3. **Documentacion tecnica abierta**: esquematicos, archivos de layout, BOM y guia de
+3. Documentacion tecnica abierta: esquematicos, archivos de layout, BOM y guia de
    firmware, organizados para que equipos futuros puedan replicar o iterar.
-4. **Presentacion final** del proceso y los resultados.
+4. Presentacion final del proceso y los resultados.
 
 Si en la Entrega 3 se determino la necesidad de una Revision B, esta etapa incluye ademas el
 ciclo de correccion de esquematico y layout, el envio a fabricacion y su periodo de espera,
-**siempre que el fabricante confirme el despacho antes del cierre de la semana S14**. Si para
+siempre que el fabricante confirme el despacho antes del cierre de la semana S14. Si para
 esa fecha no hay confirmacion, se activa el riesgo R2: el proyecto continua sobre la Revision
 A con el rework viable, y la Revision B queda documentada como trabajo futuro. Ver
 [[Riesgos y contingencias]].

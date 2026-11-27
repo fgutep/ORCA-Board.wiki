@@ -2,12 +2,12 @@
 
 **Criterio 5 de la rubrica de [[Parte 2 Layout DRC y firmware base]] (peso 15).**
 
-El peso de este criterio se ajusto al alza en la propuesta porque **habilita todo el segundo
-tramo del proyecto**: si la orden no sale antes del receso, la placa no llega y la Entrega 3
+El peso de este criterio se ajusto al alza en la propuesta porque habilita todo el segundo
+tramo del proyecto: si la orden no sale antes del receso, la placa no llega y la Entrega 3
 se queda sin hardware.
 
-Nivel Excelente: **orden emitida con fecha de entrega confirmada dentro del receso, con
-ensamblaje SMD de poderse.**
+Nivel Excelente: orden emitida con fecha de entrega confirmada dentro del receso, con
+ensamblaje SMD de poderse.
 
 ---
 
@@ -69,10 +69,10 @@ en conjunto son el 73 %.
 | Estimado PCBA (ensamblaje mas setup) | cotizando |
 | **Total estimado** | **cotizando** |
 
-> El **cargo Extended** de JLCPCB se aplica por cada referencia unica de tipo Extended, es
+> El cargo Extended de JLCPCB se aplica por cada referencia unica de tipo Extended, es
 > decir, partes que no estan en el feeder permanente de la maquina y que obligan a montar un
 > carrete especifico. Reducir el numero de referencias Extended es la palanca principal para
-> bajar el costo de PCBA, por encima del precio de los componentes en si.
+> bajar el costo de PCBA, mas que el precio de los componentes.
 
 Carrito completo:
 <https://docs.google.com/spreadsheets/d/1o2bpRf4tdiMUVkian9nO1NoXQ4LNSvZRDgK6svuyaUw/edit>
@@ -88,8 +88,8 @@ Carrito completo:
 | **CPL** (archivo de posicion) | Pick and place | logica |
 | Vista previa de ensamblaje | Validacion de orientacion y polaridad antes de pagar | logica |
 
-La validacion de la vista previa de ensamblaje es el ultimo filtro antes de emitir la orden:
-ahi se detectan diodos y electroliticos invertidos, que es el error de PCBA mas frecuente.
+La vista previa de ensamblaje es el ultimo filtro antes de emitir la orden: ahi se detectan
+diodos y electroliticos invertidos, el error de PCBA mas frecuente.
 
 ---
 
@@ -106,9 +106,9 @@ ahi se detectan diodos y electroliticos invertidos, que es el error de PCBA mas 
 | Fuente del precio | carrito JLCPCB del 23/09/2026 | fichas LCSC, cantidad 1+, 5/10/2026 |
 | Detalle | [[BOM y seleccion de componentes]] | [[BOM de la placa de potencia]] |
 
-**Componentes de un juego completo: USD 41.03.**
+Componentes de un juego completo: USD 41.03.
 
-A eso hay que sumarle, y todavia no esta cotizado:
+A eso hay que sumarle lo siguiente, que todavia no esta cotizado:
 
 | Concepto | Estado |
 |---|---|
@@ -119,15 +119,15 @@ A eso hay que sumarle, y todavia no esta cotizado:
 
 ### Los dos numeros no son estrictamente comparables
 
-- El de la **placa logica** sale de un carrito real de JLCPCB, con las cantidades del pedido y
+- El de la placa logica sale de un carrito real de JLCPCB, con las cantidades del pedido y
   sus descuentos por volumen.
-- El de la **placa de potencia** sale de consultar LCSC pieza por pieza a **cantidad 1**, que
+- El de la placa de potencia sale de consultar LCSC pieza por pieza a cantidad 1, que
   es el peor caso. Ademas, varias resistencias y condensadores 0603 tienen cantidad minima de
   50 o 100 unidades, asi que el carrito real costara mas que la suma, aunque el costo
   atribuible a una tarjeta siga siendo ~USD 16.
 
-Para cerrar la cotizacion con cifras homogeneas hace falta **armar el carrito de JLCPCB de la
-placa de potencia** y reemplazar la tabla de [[BOM de la placa de potencia]].
+Para cerrar la cotizacion con cifras homogeneas hace falta armar el carrito de JLCPCB de la
+placa de potencia y reemplazar la tabla de [[BOM de la placa de potencia]].
 
 ### Donde esta el dinero
 
@@ -140,9 +140,9 @@ placa de potencia** y reemplazar la tabla de [[BOM de la placa de potencia]].
 | PCA9685PW | logica | 2.87 | 12 % |
 | Inductor PA4344 | potencia | 1.95 | 12.0 % |
 
-Comparando: la placa de potencia es **un tercio mas barata en componentes** que la logica, con
-la mitad de piezas, pero su costo se concentra en tres referencias de potencia que son
-justamente las de mayor riesgo de abastecimiento. Ver [[Riesgos y contingencias]].
+La placa de potencia es un tercio mas barata en componentes que la logica, con
+la mitad de piezas, pero su costo se concentra en tres referencias de potencia, las de
+mayor riesgo de abastecimiento. Ver [[Riesgos y contingencias]].
 
 ---
 
@@ -159,7 +159,7 @@ Del presupuesto estimado en la propuesta (pesos colombianos):
 | **Total estimado** | | **$1.950.000** |
 
 Cifras sujetas a ajuste final una vez confirmadas las cotizaciones de fabricacion. El rubro de
-PCB ya incluye margen para una **Revision B**.
+PCB ya incluye margen para una Revision B.
 
 ---
 
@@ -185,8 +185,7 @@ fechas reales salen de los archivos y del `git log` del repositorio.
 | Recepcion de las placas ensambladas | Bring-up del 10-nov ([control][hw-dbg], [potencia][pot-dbg]) |
 | Comunicacion con el fabricante | Reclamo de posventa del 10-nov ([`03_reclamo_jlcpcb.md`][p03]) |
 
-La recepcion de las placas en el laboratorio es la evidencia empirica de la orden. Ver tambien
-[[Riesgos y contingencias]] (R1).
+Ver tambien [[Riesgos y contingencias]] (R1).
 
 [jlc-pot]: https://github.com/fgutep/ORCA-Board/blob/dfe509c9ac104e451487e4ffe2b012f5739a9ba6/Hardware-Potencia/jlcpcb.zip
 [jlc-dir]: https://github.com/fgutep/ORCA-Board/tree/dfe509c9ac104e451487e4ffe2b012f5739a9ba6/Hardware-Potencia/jlcpcb

@@ -34,7 +34,7 @@ raiz** (bueno), **plan de correccion con criterio go/no-go para Rev. B** (excele
 | P-b | Placa 2: apagados el 23-nov | Fuga transitoria en el pin EN (≈ 90 µA); la placa volvio a funcionar el 24-nov. Hipotesis principal: layout del entorno del LM5175 (componentes a 16–29 mm de U1) | [04][p04] |
 | P-c | Corte en la zona de transicion (Vout/Vin ≈ 1.0–1.2) | Probable sensado de corriente (CS no Kelvin) o compensacion de pendiente (C6 = 270 pF frente a ≈ 376 pF) | [04][p04], [registro][reg] |
 | P-d | Q3/Q4 a 142–180 °C a 200 W | Disipacion de la pierna de boost sin disipador; continuo practico ≈ 120 W | [04][p04] |
-| P-e | MOSFET montado distinto al del esquematico | Simbolo `PSMN3R2-40YLD`; en la placa estan los **BUK9Y3R5-40E** (marcado 93E540) | [02][p02], [cambios Rev 2][cambios] (C12) |
+| P-e | MOSFET montado distinto al del esquematico | Simbolo `PSMN3R2-40YLD`; en la placa estan los BUK9Y3R5-40E (marcado 93E540) | [02][p02], [cambios Rev 2][cambios] (C12) |
 
 ---
 

@@ -9,8 +9,7 @@ Fuente viva de la BOM de la placa logica:
 
 ## 1. Criterios de seleccion
 
-El equipo no eligio por corriente pico ni por precio aislado. Los criterios declarados en
-la presentacion de semana 4 son:
+Criterios declarados en la presentacion de semana 4:
 
 | Subsistema | Criterio dominante |
 |---|---|
@@ -27,7 +26,7 @@ la presentacion de semana 4 son:
 
 Se eligio por el ancho de espectro de canales nativos sin sacrificar footprint ni pines.
 Al traer Wi-Fi y BLE integrados en el mismo SoC, resuelve transporte remoto y configuracion
-sin hardware adicional, y deja **UART, I2C y CAN libres** para los tres frentes restantes:
+sin hardware adicional, y deja UART, I2C y CAN libres para los tres frentes restantes:
 enlace con otras tarjetas del robot, sensorica interna y comunicacion junto a la etapa de
 potencia.
 
@@ -35,25 +34,25 @@ Caracteristicas que pesaron en la decision:
 
 - Doble nucleo Xtensa LX7 a 240 MHz.
 - Soporte oficial de micro-ROS.
-- Periferico **PCNT con 4 unidades independientes**, capaz de decodificar 4 encoders en
+- Periferico PCNT con 4 unidades independientes, capaz de decodificar 4 encoders en
   cuadratura por hardware sin carga de CPU.
-- Controlador **TWAI** integrado para CAN.
+- Controlador TWAI integrado para CAN.
 
 Parte: `ESP32-S3-WROOM-1-N4`, LCSC `C2913197`, USD 4.1128.
 
 ### DRV8874 (drivers de motor DC)
 
-El criterio de seleccion partio del **rango de alimentacion**, no de la corriente pico. Un
+El criterio de seleccion partio del rango de alimentacion. Un
 driver que exige un voltaje minimo alto, o que se queda corto en 6S, obliga a rediseñar la
 etapa de potencia cada vez que cambia el robot.
 
 El DRV8874 cubre ambos extremos con margen (4.5 a 37 V, hasta 6 A pico, 2.1 A continuos por
-canal) y suma **sensado de corriente integrado por el pin IPROPI**, sin resistencia shunt
+canal) y suma sensado de corriente integrado por el pin IPROPI, sin resistencia shunt
 externa. Eso da deteccion de stall y monitoreo de carga por motor de forma economica.
 
 Parte: `DRV8874PWPR`, HTSSOP-16-EP, LCSC `C1855818`, USD 1.0234.
 
-> **Decision de diseno.** La propuesta describe **4x DRV8874**. La Revision A monta **2x DRV8874**
+> **Decision de diseno.** La propuesta describe 4x DRV8874. La Revision A monta 2x DRV8874
 > (U5, U6), es decir 2 canales de motor, por decision de diseno del equipo. Aparece por primera vez
 > en la presentacion de la semana 6. Los dos canales se probaron con motores N20 y Faulhaber
 > ([[Banco de pruebas]]). En la Rev A, IPROPI termina en 2.4 kΩ a GND y fija el limite de corriente
@@ -62,8 +61,8 @@ Parte: `DRV8874PWPR`, HTSSOP-16-EP, LCSC `C1855818`, USD 1.0234.
 ### TPS54331D (buck de logica)
 
 La logica solo necesita bajar tension: el pack entrega 7.4 a 25.2 V y la logica consume 5 V,
-asi que la entrada nunca cruza la salida. Un buck fijo y economico es suficiente, sin gastar
-complejidad en una topologia buck-boost que ahi no aporta nada.
+asi que la entrada nunca cruza la salida. Un buck fijo y economico es suficiente, sin
+necesidad de una topologia buck-boost.
 
 Parte: `TPS54331DR`, SOIC-8, LCSC `C9865`, USD 0.3386.
 Inductor asociado: `SRP7050WA-150M`, 15 uH, 5.5 A, LCSC `C7461222`.
@@ -71,7 +70,7 @@ Inductor asociado: `SRP7050WA-150M`, 15 uH, 5.5 A, LCSC `C7461222`.
 ### LM5175 (buck-boost de motores)
 
 El riel de motores si debe sostener un punto de operacion fijo sin importar si el pack es
-2S o 6S, lo que obliga a una topologia buck-boost. Vive en una **placa separada**. Detalle
+2S o 6S, lo que obliga a una topologia buck-boost. Vive en una placa separada. Detalle
 completo en [[Placa de potencia LM5175]].
 
 ### PCA9685 (banco de servos)
@@ -128,14 +127,14 @@ entraron durante el trazado del esquematico:
 | **Serigrafia de la huella en la PCB** | **`BNO08x 9-DoF`**, con pines 3Vo, GND, VIN, SDA, SCL, INT, RST, CS, DI, SD0, P0 y P1 (12 pines) |
 | Nota TODO del esquematico | "Conectar IMU (BMO055)" |
 
-La breakout Adafruit **BNO055** tiene 10 pines y la **BNO08x** tiene 12, con orden distinto.
+La breakout Adafruit BNO055 tiene 10 pines y la BNO08x tiene 12, con orden distinto.
 Si el simbolo del esquematico es el del BNO055 y la huella asignada es la del BNO08x, el
 modulo no asienta bien y las conexiones de I2C quedan corridas. Hay que abrir el proyecto de
 KiCad, mirar que huella tiene asignada el simbolo y dejar la decision registrada aqui.
 
 Datasheet de referencia disponible: `BNO080_085-Datasheet_v1.16.pdf`.
 
-En ambos casos la IMU va **sobre socket**, no soldada, asi que el modulo se puede cambiar sin
+En ambos casos la IMU va sobre socket, sin soldar, asi que el modulo se puede cambiar sin
 tocar la PCB. Lo que no se puede cambiar sin refabricar es la huella.
 
 ---
@@ -225,7 +224,7 @@ La tabla completa, con subtotales y estado de stock, esta en el
 Todas las lineas del carrito JLCPCB figuraban **En stock** al 23/09/2026.
 
 El riesgo R3 de la matriz de la propuesta (ver [[Riesgos y contingencias]]) exige tener una
-**segunda fuente pin-to-pin identificada en la BOM desde la semana 3**, en particular para
+segunda fuente pin-to-pin identificada en la BOM desde la semana 3, en particular para
 el DRV8874. Todas las lineas estuvieron en stock y las placas se ensamblaron completas, asi que la
 contingencia no hizo falta. Proximo paso: agregar la columna de alternativas a la hoja de calculo.
 

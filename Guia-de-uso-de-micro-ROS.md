@@ -11,12 +11,12 @@ Referencia completa: [`firmware/orca_micro_ros/README.md`][fw] (corte `dfe509c`)
 ## 1. Que es micro-ROS y para que sirve aqui
 
 Un microcontrolador normal no puede correr ROS 2: el stack de DDS es demasiado pesado. La
-solucion habitual es escribir firmware propio y, aparte, un **nodo puente** en el host que
+solucion habitual es escribir firmware propio y, aparte, un nodo puente en el host que
 traduzca ese protocolo a ROS 2. Eso significa mantener dos codigos que tienen que cambiar
-juntos cada vez que cambia el hardware, y es exactamente el problema que motiva el proyecto.
+juntos cada vez que cambia el hardware, y es el problema que motiva el proyecto.
 
-**micro-ROS elimina el puente.** El ESP32-S3 corre un cliente ligero (Micro XRCE-DDS) que
-habla con un **agente** en el host. El agente crea las entidades DDS en nombre de la placa, asi que
+micro-ROS elimina el puente. El ESP32-S3 corre un cliente ligero (Micro XRCE-DDS) que
+habla con un agente en el host. El agente crea las entidades DDS en nombre de la placa, asi que
 desde el grafo de ROS 2 la tarjeta aparece como un nodo mas. `ros2 topic list`, `ros2 topic echo`,
 `ros2 param` y rqt funcionan sin nada adicional.
 
@@ -38,7 +38,7 @@ las destruye y vuelve a esperar. El agente se puede reiniciar sin reiniciar la p
 
 | Dato | Valor |
 |---|---|
-| Distribucion de ROS 2 | **Jazzy** (`/opt/ros/jazzy`). Agente y libreria deben ser de la misma |
+| Distribucion de ROS 2 | Jazzy (`/opt/ros/jazzy`). Agente y libreria deben ser de la misma |
 | Libreria | `micro_ros_platformio`, commit `cfee17f`, compilada desde fuente |
 | Plataforma | PlatformIO espressif32 6.5.0 (Arduino core 2.0.14) |
 | Agente | `microros/micro-ros-agent:jazzy` en Docker, lanzado con [`agent.sh`][agent] |
@@ -54,7 +54,7 @@ cd firmware/orca_micro_ros
 env -i HOME=$HOME PATH=$HOME/.platformio/penv/bin:/usr/bin:/bin pio run -t upload
 ```
 
-- **No compilar con ROS sourceado**: las variables de `/opt/ros/jazzy/setup.bash` rompen la
+- No compilar con ROS sourceado: las variables de `/opt/ros/jazzy/setup.bash` rompen la
   construccion de la libreria. `env -i ...` arranca un entorno limpio.
 - La primera compilacion descarga y construye micro-ROS Jazzy (~2–3 min, requiere red). Las
   siguientes tardan ~10 s.

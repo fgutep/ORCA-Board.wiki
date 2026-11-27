@@ -15,7 +15,7 @@ Cada entrega del problema especial va acompanada de un espacio de sustentacion d
 
 ## Semana 4: ORCA-Dossier, seleccion de componentes
 
-29 diapositivas. Es la presentacion de la **Entrega 1**.
+29 diapositivas. Es la presentacion de la Entrega 1.
 
 ### Contenido
 
@@ -29,15 +29,15 @@ Cada entrega del problema especial va acompanada de un espacio de sustentacion d
 
 ### Lo que se decidio aqui
 
-- **ESP32-S3** como MCU, por espectro de canales nativos sin gastar footprint ni pines.
-- **DRV8874** como driver, por rango 4.5 a 37 V y sensado IPROPI integrado.
-- **Dos topologias de potencia**: TPS54331D (buck fijo, logica) y LM5175 (buck-boost
+- ESP32-S3 como MCU, por espectro de canales nativos sin gastar footprint ni pines.
+- DRV8874 como driver, por rango 4.5 a 37 V y sensado IPROPI integrado.
+- Dos topologias de potencia: TPS54331D (buck fijo, logica) y LM5175 (buck-boost
   variable, motores).
 - Esquematico del buck-boost con sus parametros: L1 de 4.7 uH, R8 de 5 mOhm, 350 kHz, CCM
   mas hiccup.
 - Plan de pruebas: C1 a C5 en LTspice, con arranque con hiccup, bootstrap de QH2 y OCP en
   zona de transicion.
-- Validacion final en el **enjambre SWARM** mas validacion en **CREA**.
+- Validacion final en el enjambre SWARM mas validacion en CREA.
 
 ### Anexos de esta presentacion
 
@@ -71,18 +71,18 @@ Cada entrega del problema especial va acompanada de un espacio de sustentacion d
 
 ### Lo que aparece por primera vez aqui
 
-- **Referencias U asignadas**: U2 (ESP32-S3), U3 (AMS1117-3.3), U4 (TCA9548A),
+- Referencias U asignadas: U2 (ESP32-S3), U3 (AMS1117-3.3), U4 (TCA9548A),
   U5 y U6 (DRV8874), U7 (SN65HVD230), U8 (TPS54331D), U9 (PCA9685), U10 (TPD4E001).
-- **Solo 2 DRV8874** en lugar de los 4 de la propuesta.
-- **IMU como modulo**: listada aqui como `BNO055_Adafruit1`, BNO055 de 9 ejes, sobre header.
-  La Revision A terminó montando el footprint de la breakout Adafruit **BNO08x** (BNO085).
-- **TCA9548A** (mux I2C) y la decision de segmentar el bus.
+- Solo 2 DRV8874 en lugar de los 4 de la propuesta.
+- IMU como modulo: listada aqui como `BNO055_Adafruit1`, BNO055 de 9 ejes, sobre header.
+  La Revision A terminó montando el footprint de la breakout Adafruit BNO08x (BNO085).
+- TCA9548A (mux I2C) y la decision de segmentar el bus.
 
 ---
 
 ## Semana 8: Layout final y fabricacion
 
-15 diapositivas, numeracion interna sobre 16. Es la presentacion de la **Entrega 2**.
+15 diapositivas, numeracion interna sobre 16. Es la presentacion de la Entrega 2.
 
 ### Contenido
 
@@ -98,12 +98,12 @@ Cada entrega del problema especial va acompanada de un espacio de sustentacion d
 
 ### Lo que se cerro aqui
 
-- **Stackup JLC04161H-3313**: 4 capas, FR-4, 1.6 mm, HASL, traza y espacio minimo de 0.2 mm,
+- Stackup JLC04161H-3313: 4 capas, FR-4, 1.6 mm, HASL, traza y espacio minimo de 0.2 mm,
   cobre 1 oz en L1 y L4, 0.5 oz en L2 y L3.
-- **Placa de potencia**: 7.2 a 25 V ajustable, 8 A continuos, 15 A pico.
-- **Placa logica**: 85 x 72 mm, 4 capas.
-- **Tipo de pedido por placa**: potencia como PCB desnuda, logica como PCBA completa.
-- **BOM congelada**: 44 referencias, 83 componentes, USD 24.79 en componentes (carrito del
+- Placa de potencia: 7.2 a 25 V ajustable, 8 A continuos, 15 A pico.
+- Placa logica: 85 x 72 mm, 4 capas.
+- Tipo de pedido por placa: potencia como PCB desnuda, logica como PCBA completa.
+- BOM congelada: 44 referencias, 83 componentes, USD 24.79 en componentes (carrito del
   23/09/2026).
 
 ### Campos que quedaron marcados como "por completar"

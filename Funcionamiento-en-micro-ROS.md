@@ -13,7 +13,7 @@ Firmware: [`firmware/orca_micro_ros/`][fw] (version 1.1.0). Uso paso a paso en
 
 ## 1. Que se valido
 
-Prueba del **26 de noviembre de 2026** en la placa Rev A (MAC `80:45:6b:52:f6:2c`) por USB
+Prueba del 26 de noviembre de 2026 en la placa Rev A (MAC `80:45:6b:52:f6:2c`) por USB
 ([README del firmware][fw]):
 
 | Item | Resultado |

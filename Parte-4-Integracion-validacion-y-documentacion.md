@@ -5,10 +5,10 @@ sobre una plataforma robotica activa, manual de usuario, documentacion abierta y
 
 ## Que se pedia
 
-1. **Prueba sobre plataforma robotica activa**: el enjambre SWARM de la universidad.
-2. **Manual de usuario** que permita a un tercero flashear, configurar y operar la tarjeta.
-3. **Documentacion tecnica abierta**: esquematicos, layout, BOM y guia de firmware.
-4. **Presentacion final** del proceso y los resultados.
+1. Prueba sobre plataforma robotica activa: el enjambre SWARM de la universidad.
+2. Manual de usuario que permita a un tercero flashear, configurar y operar la tarjeta.
+3. Documentacion tecnica abierta: esquematicos, layout, BOM y guia de firmware.
+4. Presentacion final del proceso y los resultados.
 
 ## Estado por criterio
 
@@ -25,8 +25,8 @@ sobre una plataforma robotica activa, manual de usuario, documentacion abierta y
 ## 1. Validacion en SWARM
 
 **Validacion realizada.** La placa de control ORCA Rev A, montada en un robot del enjambre SWARM,
-**respondio correctamente a senales de movimiento enviadas por Wi-Fi** desde ROS 2 corriendo en una
-**Raspberry Pi 5**, que actuo como maestro y tuvo esclavizada a la placa de logica.
+respondio correctamente a senales de movimiento enviadas por Wi-Fi desde ROS 2 corriendo en una
+Raspberry Pi 5, que actuo como maestro y tuvo esclavizada a la placa de logica.
 
 | | |
 |---|---|

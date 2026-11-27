@@ -2,7 +2,7 @@
 
 **Criterio 1 de la rubrica de [[Parte 2 Layout DRC y firmware base]] (peso 25).**
 
-Para el nivel Excelente la rubrica pide **layout optimizado para cumplimiento IPC/NTC**, por
+Para el nivel Excelente la rubrica pide layout optimizado para cumplimiento IPC/NTC, por
 encima de simplemente tener buenas practicas de potencia y retorno.
 
 Herramienta: **KiCad**. Ambas placas usan el mismo stackup de 4 capas de JLCPCB.
@@ -31,7 +31,7 @@ Uso real de las capas internas (zonas de cobre del `.kicad_pcb`):
 
 | Placa | In1.Cu | In2.Cu |
 |---|---|---|
-| Control | Plano de **GND** | Zonas de **+3V3**, **5V_SERVOS** y **VMout** (y GND) |
+| Control | Plano de GND | Zonas de +3V3, 5V_SERVOS y VMout (y GND) |
 | Potencia | Zonas de GND (1668 mm²) y de las redes de potencia; sin pistas | Zonas de GND, VBUS, VOUT, SW1, SW2; 170 mm de pistas |
 
 En la placa de control In1.Cu da un plano de GND continuo bajo F.Cu, que es donde van las senales
@@ -76,32 +76,32 @@ PDF del layout: [layout-potencia.pdf](assets/layout-potencia.pdf)
 
 Leyendo el render superior, el flujo de potencia va de izquierda a derecha:
 
-1. **J1 (XT60 de entrada)** arriba a la izquierda, con C2 (electrolitico de entrada) justo
+1. J1 (XT60 de entrada) arriba a la izquierda, con C2 (electrolitico de entrada) justo
    debajo.
-2. **Q1, Q2, Q4, Q3**: los cuatro MOSFET (montados BUK9Y3R5-40E), alineados en fila bajo el inductor.
+2. Q1, Q2, Q4, Q3: los cuatro MOSFET (montados BUK9Y3R5-40E), alineados en fila bajo el inductor.
    Q1/Q2 forman la media puente del lado buck y Q3/Q4 la del lado boost.
-3. **L1**: el inductor, centrado arriba, entre ambas medias puentes. Su posicion minimiza la
+3. L1: el inductor, centrado arriba, entre ambas medias puentes. Su posicion minimiza la
    longitud del nodo conmutado SW1-SW2, que es el lazo de mayor dV/dt del sistema.
-4. **R12 y C5**: R12 es la resistencia de sensado de 5 mOhm y C5 el bootstrap de BOOT2.
-5. **J2 (XT60 de salida)** arriba a la derecha, con C19 y C20 (electroliticos de salida)
+4. R12 y C5: R12 es la resistencia de sensado de 5 mOhm y C5 el bootstrap de BOOT2.
+5. J2 (XT60 de salida) arriba a la derecha, con C19 y C20 (electroliticos de salida)
    debajo, mas R8 (puente de 0 Ohm) a su lado.
-6. **U1 (LM5175)**: el controlador abajo al centro, separado de la zona de conmutacion, con
+6. U1 (LM5175): el controlador abajo al centro, separado de la zona de conmutacion, con
    toda su red de compensacion y configuracion (R1 a R15, C1 a C18) alrededor.
-7. **RV1**: trimmer a la derecha, para el ajuste de la tension de salida.
-8. **D1, D2, D3**: diodos de bootstrap y proteccion.
+7. RV1: trimmer a la derecha, para el ajuste de la tension de salida.
+8. D1, D2, D3: diodos de bootstrap y proteccion.
 
 ### Buenas practicas aplicadas
 
-- **Lazos de conmutacion cortos**: los MOSFET quedan pegados al inductor y a sus capacitores
+- Lazos de conmutacion cortos: los MOSFET quedan pegados al inductor y a sus capacitores
   de desacople, de modo que el area del lazo de alta di/dt sea minima.
-- **Controlador alejado del nodo conmutado**: el LM5175 y su red de compensacion ocupan la
+- Controlador alejado del nodo conmutado: el LM5175 y su red de compensacion ocupan la
   mitad inferior de la placa, lejos de SW1-SW2.
-- **Plano de retorno solido**: la cara inferior se usa principalmente como cobre de retorno,
+- Plano de retorno solido: la cara inferior se usa principalmente como cobre de retorno,
   con stitching de vias denso (visible como las columnas de vias en el render inferior)
   cosiendo los planos alrededor del nodo conmutado y de los conectores de potencia.
-- **Entrada y salida en bordes opuestos**: evita que la corriente de salida regrese por
+- Entrada y salida en bordes opuestos: evita que la corriente de salida regrese por
   encima de la corriente de entrada.
-- **Vias termicas** bajo las zonas de disipacion.
+- Vias termicas bajo las zonas de disipacion.
 
 ### Lecciones de la verificacion
 
@@ -140,20 +140,20 @@ pestanas en ambas caras y espacio para disipador.
 
 La presentacion de semana 8 identifica cuatro zonas en el detalle de la placa logica:
 
-1. **MCU (ESP32-S3)**: con la antena del modulo en el borde de la placa y sin cobre debajo.
-2. **USB-C**: conector en angulo recto al borde, con la proteccion ESD en el conector.
-3. **Sensado de voltaje y corriente**: INA226 y ACS725 sobre el riel principal.
-4. **Regulacion**: TPS54331D (5 V) con su inductor de 15 uH, y AMS1117-3.3 (3.3 V).
+1. MCU (ESP32-S3): con la antena del modulo en el borde de la placa y sin cobre debajo.
+2. USB-C: conector en angulo recto al borde, con la proteccion ESD en el conector.
+3. Sensado de voltaje y corriente: INA226 y ACS725 sobre el riel principal.
+4. Regulacion: TPS54331D (5 V) con su inductor de 15 uH, y AMS1117-3.3 (3.3 V).
 
 ### Buenas practicas aplicadas
 
-- **Separacion de la etapa de motor**: los DRV8874 y sus borneras de 15 A quedan agrupados,
+- Separacion de la etapa de motor: los DRV8874 y sus borneras de 15 A quedan agrupados,
   con el retorno de corriente de motor separado del retorno de senal.
-- **Desacople junto a cada pin de alimentacion**: 10 condensadores de 100 nF X7R 0603
+- Desacople junto a cada pin de alimentacion: 10 condensadores de 100 nF X7R 0603
   repartidos entre todos los integrados.
-- **Pares diferenciales**: USB (D+/D-) y CAN (CANH/CANL) ruteados como par, con longitudes
+- Pares diferenciales: USB (D+/D-) y CAN (CANH/CANL) ruteados como par, con longitudes
   igualadas y sin cambio de plano de referencia.
-- **I2C segmentado**: el bus que sale al header de expansion pasa por el TCA9548A, de modo
+- I2C segmentado: el bus que sale al header de expansion pasa por el TCA9548A, de modo
   que su capacitancia no se suma al bus interno.
 
 ### Layout de referencia del TPS54331

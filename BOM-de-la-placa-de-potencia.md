@@ -4,14 +4,14 @@ Lista de materiales del convertidor buck-boost. Complementa la
 [[BOM de la placa logica|BOM y seleccion de componentes]].
 
 Fuente de la lista: `production_files/BOM-ORCA-BOARD.csv` dentro de
-[`Hardware-Potencia/jlcpcb.zip`][jlc-pot] (archivos de produccion de JLCPCB del **13-oct-2026**,
+[`Hardware-Potencia/jlcpcb.zip`][jlc-pot] (archivos de produccion de JLCPCB del 13-oct-2026,
 junto con el CPL), corte `dfe509c`. Las 31 lineas de la tabla coinciden con ese archivo.
-Fuente de los precios: fichas de producto de **LCSC**, precio unitario a cantidad 1+,
-consultado el **5 de octubre de 2026**.
+Fuente de los precios: fichas de producto de LCSC, precio unitario a cantidad 1+,
+consultado el 5 de octubre de 2026.
 
 > **Q1–Q4.** En el CSV de fabricacion la linea de los MOSFET tiene Comment `~` y LCSC `C553274`; el
-> simbolo del esquematico se llama `PSMN3R2-40YLD`. La pieza montada en la placa es la **Nexperia
-> BUK9Y3R5-40E** (marcado 93E540, [protocolo 02][p02]). El borrador de cambios de la Rev 2 cita para
+> simbolo del esquematico se llama `PSMN3R2-40YLD`. La pieza montada en la placa es la Nexperia
+> BUK9Y3R5-40E (marcado 93E540, [protocolo 02][p02]). El borrador de cambios de la Rev 2 cita para
 > esa pieza el LCSC `C478247` y pide corregir simbolo y BOM (C12 de
 > [`CAMBIOS_Mejoras_Rev2_borrador.md`][cambios]). Detalle en [[Placa de potencia LM5175]].
 
@@ -22,7 +22,7 @@ consultado el **5 de octubre de 2026**.
 | Componentes totales | **47** |
 | Costo de componentes | **USD 16.24** |
 
-> El CSV exportado de KiCad **no trae precios**. Los de esta pagina se consultaron uno a uno
+> El CSV exportado de KiCad no trae precios. Los de esta pagina se consultaron uno a uno
 > en LCSC a cantidad 1, que es el peor caso. Un carrito real de JLCPCB con las cantidades del
 > pedido dara un numero menor. Cuando exista ese carrito, conviene reemplazar esta tabla, como
 > ya se hizo con la placa logica.
@@ -86,22 +86,20 @@ campo de valor esta escrito distinto en el esquematico. En total son 4 unidades.
 | **Total** | **47** | **16.2350** | **100 %** |
 
 Tres lineas concentran el **73 %** del costo: los cuatro MOSFET, el controlador y el inductor.
-Es el reparto esperable en una etapa de potencia: el cobre y el silicio de conmutacion pesan,
-los pasivos de senal no.
 
 ---
 
 ## 3. Riesgos de abastecimiento
 
-> **Riesgo alto, revisar antes de ordenar.** El MOSFET **PSMN3R2-40YLDX** (`C553274`) figuraba
-> con **6 unidades en stock** en LCSC al momento de la consulta, y la placa necesita **4**.
+> **Riesgo alto, revisar antes de ordenar.** El MOSFET PSMN3R2-40YLDX (`C553274`) figuraba
+> con 6 unidades en stock en LCSC al momento de la consulta, y la placa necesita 4.
 > Una sola tarjeta se puede armar; dos ya no, y no queda margen para repuestos ni para una
 > Revision B.
 
-Esto activa el riesgo **R3** de la matriz del proyecto, que pedia tener una segunda fuente
+Esto activa el riesgo R3 de la matriz del proyecto, que pedia tener una segunda fuente
 pin-to-pin identificada en la BOM desde la semana 3. Ver [[Riesgos y contingencias]].
 
-**Resultado:** la placa se ensamblo con BUK9Y3R5-40E (Nexperia, LFPAK56, 40 V), que actua de hecho
+Resultado: la placa se ensamblo con BUK9Y3R5-40E (Nexperia, LFPAK56, 40 V), que actua de hecho
 como la pieza montada de esta posicion. Queda registrar formalmente el alterno en la BOM (C12 del
 borrador de la Rev 2).
 
@@ -126,15 +124,15 @@ Otras lineas con stock bajo frente al resto:
 
 ## 4. Notas sobre los precios
 
-- Todos los precios son **unitarios a cantidad 1+**, salvo `C556651` (R_SENSE de 0 Ohm), cuya
+- Todos los precios son unitarios a cantidad 1+, salvo `C556651` (R_SENSE de 0 Ohm), cuya
   ficha solo publica el escalon de 10+. Se uso ese valor, asi que el costo real de esa linea
   puede ser algo mayor.
-- Varias partes tienen **cantidad minima de pedido** de 50 o 100 unidades (las resistencias y
+- Varias partes tienen cantidad minima de pedido de 50 o 100 unidades (las resistencias y
   condensadores 0603). Comprando de a uno no se pueden pedir: el costo real del carrito sera
   mayor que la suma de esta tabla, aunque el costo atribuible a una tarjeta siga siendo
   ~USD 16.
 - En la semana 8 el tipo de pedido previsto era PCB desnuda. La placa se pidio finalmente como
-  **PCBA de JLCPCB** con esta BOM y su CPL (47 posiciones) ([`jlcpcb.zip`][jlc-pot]). Ver
+  PCBA de JLCPCB con esta BOM y su CPL (47 posiciones) ([`jlcpcb.zip`][jlc-pot]). Ver
   [[DRC y cumplimiento de fabricante]].
 
 [jlc-pot]: https://github.com/fgutep/ORCA-Board/blob/dfe509c9ac104e451487e4ffe2b012f5739a9ba6/Hardware-Potencia/jlcpcb.zip

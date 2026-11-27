@@ -1,8 +1,8 @@
 # Riesgos y contingencias
 
 El proyecto depende de terceros (fabricacion y envio de PCB, disponibilidad de componentes) y
-de recurso humano. La propuesta separa explicitamente **lo que el equipo controla de lo que
-no controla**, mediante una matriz de riesgos y dos mecanismos de proteccion de la
+de recurso humano. La propuesta separa explicitamente lo que el equipo controla de lo que
+no controla, mediante una matriz de riesgos y dos mecanismos de proteccion de la
 calificacion.
 
 ---
@@ -23,24 +23,24 @@ calificacion.
 
 Cuando un factor fuera del control del equipo (retraso de fabricacion o envio, ruptura de
 stock de un componente critico, o ausencia justificada de un integrante por hasta dos
-semanas) impida completar un criterio de una entrega, **dicho criterio se evalua sobre la
-evidencia de gestion del riesgo en lugar del entregable fisico**, atendiendo a:
+semanas) impida completar un criterio de una entrega, dicho criterio se evalua sobre la
+evidencia de gestion del riesgo en lugar del entregable fisico, atendiendo a:
 
 1. que el riesgo estuviera identificado en la matriz de arriba,
 2. que la mitigacion preventiva se hubiera ejecutado en la fecha prevista, y
 3. que se demuestre el maximo avance posible en la ruta alterna (firmware, simulacion, banco
    de pruebas, documentacion).
 
-La activacion requiere **evidencia verificable** del evento (orden de compra con fecha,
-correspondencia del proveedor, incapacidad) y **no cubre demoras atribuibles a la
-organizacion interna del equipo**.
+La activacion requiere evidencia verificable del evento (orden de compra con fecha,
+correspondencia del proveedor, incapacidad) y no cubre demoras atribuibles a la
+organizacion interna del equipo.
 
 ---
 
 ## 3. Reponderacion por criterio no ejecutable
 
 Un criterio cuya ejecucion dependa de un entregable bloqueado por un riesgo externo
-verificado se **retira del computo**, y su peso se redistribuye proporcionalmente entre los
+verificado se retira del computo, y su peso se redistribuye proporcionalmente entre los
 criterios restantes de la misma entrega. La entrega conserva su escala sobre 100 puntos.
 
 ### Ejemplo: estado "PCB en transito" en la Entrega 3
@@ -67,17 +67,17 @@ Estado al corte `dfe509c` (26-nov-2026), con lo que muestra el repositorio:
 |---|---|---|
 | R1 | Orden de fabricacion y envio | ✅ **No se materializo.** Las dos placas llegaron ensambladas y el bring-up empezo el 10-nov ([control][hw-dbg], [potencia][pot-dbg]). Archivos de fabricacion del 9-oct (control) y 13-oct (potencia). La clausula de continuidad de R1 no fue necesaria. Ver [[Cotizacion y orden de compra]] |
 | R2 | Rev. A conservadora, con puntos de correccion | ✅ La Rev A de control se dejo operativa con retrabajos simples: SW1/SW2 desoldados y PCA9685 movido a 0x41 levantando una pata ([02][d02], [06][d06]). La Placa 2 de potencia opera sin retrabajo |
-| R2 | Contingencia si la Rev B no se despacha antes de S14 | ✅ **Aplica la contingencia prevista**: la validacion se hizo sobre la Rev A y la Rev B de control y la Rev 2 de potencia (simulada) quedan documentadas como trabajo futuro en [[Decision Rev A B]] |
+| R2 | Contingencia si la Rev B no se despacha antes de S14 | ✅ Aplica la contingencia prevista: la validacion se hizo sobre la Rev A y la Rev B de control y la Rev 2 de potencia (simulada) quedan documentadas como trabajo futuro en [[Decision Rev A B]] |
 | R3 | Segunda fuente pin-to-pin | ✅ No hubo ruptura de stock; las placas se ensamblaron completas. En la potencia, la posicion Q1–Q4 se monto con BUK9Y3R5-40E, un MOSFET de 40 V en el mismo LFPAK56 ([protocolo 02][p02]) |
 | R4 | Documentacion viva y repositorio compartido | ✅ Repositorio con bring-up por documento, registros de prueba y esta wiki |
-| R5 | Validacion por subsistema, no big-bang | ✅ **Aplicada.** Cada subsistema se verifico por separado: USB, I2C, CAN, sensado, potencia de logica, motores, servos, convertidor y micro-ROS ([[Banco de pruebas]]). La falla del LM5175 de la Placa 1 se aislo con el protocolo por etapas y la Placa 2 siguio adelante ([01][p01], [02][p02]) |
+| R5 | Validacion por subsistema, no big-bang | ✅ Aplicada. Cada subsistema se verifico por separado: USB, I2C, CAN, sensado, potencia de logica, motores, servos, convertidor y micro-ROS ([[Banco de pruebas]]). La falla del LM5175 de la Placa 1 se aislo con el protocolo por etapas y la Placa 2 siguio adelante ([01][p01], [02][p02]) |
 
 ---
 
 ## 5. Limitaciones de alcance declaradas
 
-Estas no son riesgos, sino decisiones de alcance tomadas de forma deliberada para priorizar
-un prototipo funcional, verificable y bien documentado:
+Son decisiones de alcance tomadas de forma deliberada para priorizar un prototipo funcional
+y verificable:
 
 | Limitacion | Que queda fuera | Como se deja preparado |
 |---|---|---|
@@ -86,7 +86,7 @@ un prototipo funcional, verificable y bien documentado:
 | **Firmware educativo alternativo** | El reemplazo de micro-ROS por una capa simplificada no se implementa ni se prueba | El firmware se estructura con capa HAL que separa hardware de aplicacion |
 | **Revision B** | Condicionada a los hallazgos de la Revision A | Si el cronograma no lo permite, queda documentada como trabajo futuro |
 
-Cada una se apoya en interfaces fisicas **ya incluidas en el diseno** (header de computo
+Cada una se apoya en interfaces fisicas ya incluidas en el diseno (header de computo
 auxiliar, bus CAN, header de expansion estandar), de modo que abordarlas en el futuro no
 requiere rediseñar la tarjeta base.
 
@@ -94,14 +94,13 @@ requiere rediseñar la tarjeta base.
 
 ## 6. Trabajo futuro habilitado por la arquitectura
 
-- **Computo auxiliar de vision**: el header de expansion expone UART, SPI, I2C externo y
+- Computo auxiliar de vision: el header de expansion expone UART, SPI, I2C externo y
   GPIO libres, reservados para una tarjeta companion, sin modificar la base.
-- **Migracion o coexistencia de firmware educativo**: la separacion HAL frente a logica de
+- Migracion o coexistencia de firmware educativo: la separacion HAL frente a logica de
   aplicacion permite introducir una capa de firmware simplificada orientada a la ensenanza,
   sin rediseñar hardware.
-- **Soporte BLDC/FOC como linea de extension**: complemento, no reemplazo, del control DC
-  actual.
-- **Validacion en mas plataformas roboticas**: este ciclo valida en una sola plataforma
+- Soporte BLDC/FOC como linea de extension: complemento del control DC actual.
+- Validacion en mas plataformas roboticas: este ciclo valida en una sola plataforma
   activa de la universidad (SWARM). Una siguiente iteracion podria extender la validacion para
   consolidar ORCA-Board como punto de entrada estandarizado en distintos contextos.
 

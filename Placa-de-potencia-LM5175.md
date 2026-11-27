@@ -3,7 +3,7 @@
 Convertidor **buck-boost sincrono de 4 interruptores** que entrega un riel de motores
 regulado desde cualquier pack LiPo de 2S a 6S.
 
-Responsable: **Luis Angel Aristizabal**.
+Responsable: Luis Angel Aristizabal.
 
 ---
 
@@ -11,12 +11,12 @@ Responsable: **Luis Angel Aristizabal**.
 
 La logica y los motores tienen exigencias opuestas:
 
-- La **logica** solo necesita bajar tension. El pack entrega 7.4 a 25.2 V y la logica consume
-  5 V, asi que la entrada nunca cruza la salida. Un **buck fijo** (TPS54331D) basta.
-- El **riel de motores** debe sostener un punto de operacion fijo sin importar si el pack
+- La logica solo necesita bajar tension. El pack entrega 7.4 a 25.2 V y la logica consume
+  5 V, asi que la entrada nunca cruza la salida. Un buck fijo (TPS54331D) basta.
+- El riel de motores debe sostener un punto de operacion fijo sin importar si el pack
   conectado es 2S o 6S. Con un objetivo de salida dentro del rango 7.2 a 25 V, la entrada
-  puede quedar por encima **o por debajo** de la salida segun el pack. Eso obliga a una
-  topologia **buck-boost**.
+  puede quedar por encima o por debajo de la salida segun el pack. Eso obliga a una
+  topologia buck-boost.
 
 El resultado: dos topologias distintas alimentadas del mismo pack. El numero de celdas
 conectadas no cambia el comportamiento de ninguno de los dos rieles.
@@ -67,14 +67,14 @@ Los cuatro interruptores se agrupan en dos medias puentes alrededor del mismo in
 
 | Media puente | Interruptores | Modo en que conmuta |
 |---|---|---|
-| Lado de entrada | QH1 y QL1 | **Buck**, cuando Vin > Vout |
-| Lado de salida | QH2 y QL2 | **Boost**, cuando Vin < Vout |
+| Lado de entrada | QH1 y QL1 | Buck, cuando Vin > Vout |
+| Lado de salida | QH2 y QL2 | Boost, cuando Vin < Vout |
 
-Cuando Vin y Vout estan cerca, el controlador entra en la **zona de transicion**, en la que
+Cuando Vin y Vout estan cerca, el controlador entra en la zona de transicion, en la que
 ambas medias puentes conmutan. Es la condicion mas exigente del lazo y la que requiere mas
 atencion en la verificacion de OCP.
 
-El sensado por R8 funciona en **modo valle en buck** y **modo pico en boost**, lo que da
+El sensado por R8 funciona en modo valle en buck y modo pico en boost, lo que da
 proteccion ciclo a ciclo en ambos modos sin cambiar de red de sensado.
 
 ---
@@ -135,7 +135,7 @@ El analisis del trazado esta en [[Layout PCB 4 capas]].
 
 ## 6. Simulacion
 
-El lazo se valido en **LTspice** antes de congelar el diseno. Casos **C1 a C5**, con enfasis
+El lazo se valido en LTspice antes de congelar el diseno. Casos C1 a C5, con enfasis
 en:
 
 | Caso | Que verifica |
@@ -144,7 +144,7 @@ en:
 | Sostenimiento del bootstrap en QH2 | Que el capacitor de bootstrap del lado boost no se descargue en operacion prolongada, que es el modo de falla clasico de esta topologia |
 | Verificacion de OCP en zona de transicion (ITRIP) | Que la proteccion de sobrecorriente se comporte igual en buck, en boost y en el cruce entre ambos |
 
-La referencia vigente de la Rev 1 es el **barrido de 4 esquinas** (29-ago) del
+La referencia vigente de la Rev 1 es el barrido de 4 esquinas (29-ago) del
 [README del repositorio][readme-sim]: las cuatro esquinas regulan dentro de ±0.01 % con el pico del
 inductor bajo 15 A y eficiencias simuladas de 87.2 a 95.7 %. El barrido de 16 esquinas (28-ago) quedo
 como corrida preliminar descartada.
@@ -165,14 +165,14 @@ escalon en [`RESULTADOS_Sim_Rev2.md`][res]. Lista de cambios en [[Decision Rev A
 | Placa 2, carga | Cuatro esquinas caracterizadas, hasta **198.7 W** (η ≈ 87.6 %), soak de 10 min a 59.5 W, eficiencia maxima 92.3 % | [[Pruebas de carga de la placa de potencia]] |
 | Placa 2, uso real | Alimento VM de la placa de control a 12 V en el ensayo de motores del 20-nov, con la entrada barrida de 8 a 24 V | [ensayo 11][d11] |
 
-**Comportamientos caracterizados:**
+Comportamientos caracterizados:
 
-- **Zona de transicion:** con Vout/Vin entre ≈ 1.0 y 1.2 el convertidor corta (≈ 4.8 A a 12 → 12 V,
+- Zona de transicion: con Vout/Vin entre ≈ 1.0 y 1.2 el convertidor corta (≈ 4.8 A a 12 → 12 V,
   2.75–3 A a 22.2 → 25 V). Fuera de esa zona entrega hasta 198.7 W sin cortes. Causa probable:
   sensado de corriente o compensacion de pendiente (P6, P17).
-- **Limite termico:** Q3/Q4 (pierna de boost) son el punto caliente: 71 °C a 60 W en regimen, 180 °C a
+- Limite termico: Q3/Q4 (pierna de boost) son el punto caliente: 71 °C a 60 W en regimen, 180 °C a
   200 W. Potencia continua practica sin disipador: **≈ 120 W**.
-- **Falla transitoria de EN** el 23-nov (fuga de ≈ 90 µA), recuperada sola el 24-nov.
+- Falla transitoria de EN el 23-nov (fuga de ≈ 90 µA), recuperada sola el 24-nov.
 
 ### Lecciones de layout ([`04_falla_placa2_y_mejoras.md`][p04], §4)
 
@@ -219,7 +219,7 @@ Ver [[Datasheets y referencias]].
 
 La salida de esta placa alimenta la etapa de los DRV8874 de la
 [[placa logica|Placa logica ESP32-S3]]. Ambas placas se alimentan en paralelo del mismo pack:
-la logica toma su alimentacion **directa de bateria** (y la baja con el TPS54331D), no del
+la logica toma su alimentacion directa de bateria (y la baja con el TPS54331D), no del
 riel de motores. Eso evita que un transitorio de motor haga caer el MCU.
 
 ```

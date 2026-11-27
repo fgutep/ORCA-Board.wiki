@@ -13,8 +13,8 @@ crudos de [`pruebas_carga/logs/`][logs]. Corte del repositorio: `dfe509c`.
 
 | | |
 |---|---|
-| Carga electronica | **Rigol DL3021** por USB |
-| Fuente | **EA PS 10060-170** |
+| Carga electronica | Rigol DL3021 por USB |
+| Fuente | EA PS 10060-170 |
 | Control | [`carga.py`][carga-py] (pyvisa), muestreo a 20 Hz. Uso en [`pruebas_carga/README.md`][carga-readme] |
 | Camara termica | Keysight U5855A, e = 0.97 (solo el 24-nov) |
 | Medicion | Vout en los terminales de la carga, Vin e Iin en los de la fuente (Iin con resolucion de 0.1 A) |
@@ -52,12 +52,12 @@ datos utiles.
 | R21 | 24-nov | 18 V (boost) | 25 V | 1 a 7 A | **VALIDA hasta 174.4 W** | 91.2 % a 124.8 W |
 | R22 | 24-nov | 18 V (boost) | 25 V | 2 a 7.98 A | **VALIDA hasta 198.7 W** | ≈ 87.6 % a 198.7 W |
 
-Puntos destacados ([registro][reg]):
+Puntos principales ([registro][reg]):
 
-- **Maxima potencia entregada: 198.7 W** (R22): Vout 24.897 V, Iin 12.6 A, ≈ 28 W de perdidas.
-- **Regulacion de carga:** 0.95 % entre 0.5 y 4.5 A a 12 V (R08); −0.5 % de 1 a 7.98 A a 25 V (R21, R22).
-- **Soak de 10 min a 59.5 W** (R16): Vout 11.896 → 11.905 V, sin deriva electrica por temperatura.
-- **Las cuatro esquinas de diseno** quedaron caracterizadas: 6 → 7.2 V (R18), 12 → 12 V (R08),
+- Maxima potencia entregada: **198.7 W** (R22): Vout 24.897 V, Iin 12.6 A, ≈ 28 W de perdidas.
+- Regulacion de carga: 0.95 % entre 0.5 y 4.5 A a 12 V (R08); −0.5 % de 1 a 7.98 A a 25 V (R21, R22).
+- Soak de 10 min a 59.5 W (R16): Vout 11.896 → 11.905 V, sin deriva electrica por temperatura.
+- Las cuatro esquinas de diseno quedaron caracterizadas: 6 → 7.2 V (R18), 12 → 12 V (R08),
   22.2 → 25 V (R19, R20) y 25.2 → 7.2 V (R17). Comparacion con la simulacion de 4 esquinas en el
   [README del repositorio][readme-sim].
 

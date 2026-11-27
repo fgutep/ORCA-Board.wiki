@@ -12,7 +12,7 @@ y documentado** (excelente).
 
 | Placa | Ensamblaje | Evidencia |
 |---|---|---|
-| Control Rev A | PCBA de JLCPCB. Variantes de montaje: **D1 sin poblar, R6 = 0 Ω**; BNO085 montado (declarado por el equipo) | [`Hardware/physical_debug/README.md`][hw-dbg] |
+| Control Rev A | PCBA de JLCPCB. Variantes de montaje: D1 sin poblar, R6 = 0 Ω; BNO085 montado (declarado por el equipo) | [`Hardware/physical_debug/README.md`][hw-dbg] |
 | Potencia | PCBA de JLCPCB, con BOM y CPL del 13-oct en [`jlcpcb.zip`][jlc-pot]. Dos placas recibidas (Placa 1 y Placa 2) | [`Hardware-Potencia/physical_debug/README.md`][pot-dbg] |
 
 > **Decision que se aparto de la propuesta y de la Entrega 2.** La wiki de la semana 8 decia que la
@@ -25,7 +25,7 @@ y documentado** (excelente).
 
 | Placa | Inspeccion | Resultado |
 |---|---|---|
-| Potencia, Placa 2 | Etapa 0 del [protocolo de bring-up][p02] (lupa): pin 1 del LM5175, puentes, polaridad de D1–D3 y de C2/C19/C20, R15, Q1–Q4 marcados **93E540** | ✅ todos los puntos (10-nov) |
+| Potencia, Placa 2 | Etapa 0 del [protocolo de bring-up][p02] (lupa): pin 1 del LM5175, puentes, polaridad de D1–D3 y de C2/C19/C20, R15, Q1–Q4 marcados 93E540 | ✅ todos los puntos (10-nov) |
 | Potencia, Placa 2 | Etapa 1 (12 mediciones sin energia) | ✅ las 12 cumplen |
 | Potencia, Placa 1 | Etapa 1 | BOOT2–SW2 = 28 Ω: LM5175 danado ([01][p01]) |
 | Control | Revision de ruteo y DRC, continuidad de EN e IO0 | Errata de SW1/SW2 identificada ([01][d01], [02][d02]) |
@@ -36,9 +36,9 @@ y documentado** (excelente).
 
 | # | Retrabajo | Por que | Resultado |
 |---|---|---|---|
-| 1 | **SW1 (RESET) desoldado** | Huella custom `SW_SPST_B3S-1000_1_4_labels` con los pares internos cruzados: EN en corto a GND | EN alto, el ESP32 enumera como `303a:1001` ([02][d02]) |
-| 2 | **SW2 (BOOT) desoldado** | Mismo defecto de huella: IO0 en corto a GND, siempre en modo descarga | El firmware arranca desde la flash ([04][d04]) |
-| 3 | **PCA9685 movido a 0x41**: pata 1 (A0) de U9 levantada y puenteada al pin 28 (VDD) | Colision en 0x40 con el INA226 (ID leido `0x1408` en vez de `0x5449`) | Escaneo `0x40 0x41 0x70`, INA226 ID `0x5449`, PCA9685 MODE1 `0x11` ([06][d06]) |
+| 1 | SW1 (RESET) desoldado | Huella custom `SW_SPST_B3S-1000_1_4_labels` con los pares internos cruzados: EN en corto a GND | EN alto, el ESP32 enumera como `303a:1001` ([02][d02]) |
+| 2 | SW2 (BOOT) desoldado | Mismo defecto de huella: IO0 en corto a GND, siempre en modo descarga | El firmware arranca desde la flash ([04][d04]) |
+| 3 | PCA9685 movido a 0x41: pata 1 (A0) de U9 levantada y puenteada al pin 28 (VDD) | Colision en 0x40 con el INA226 (ID leido `0x1408` en vez de `0x5449`) | Escaneo `0x40 0x41 0x70`, INA226 ID `0x5449`, PCA9685 MODE1 `0x11` ([06][d06]) |
 
 Sin botones, el reset y el modo descarga se hacen por USB-Serial/JTAG; la recuperacion manual es
 puentear C4 (IO0) y C3 (EN) a GND ([03][d03]).

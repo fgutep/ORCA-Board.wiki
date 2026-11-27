@@ -3,15 +3,15 @@
 Interfaz de software de ORCA-Board. El ESP32-S3 corre `/orca_board_node` mediante micro-ROS
 y aparece en el grafo de ROS 2 como un nodo mas, sin puente externo.
 
-> Esta arquitectura es un **ejemplo de referencia**, tal como se declara en la propuesta. No
-> representa un diseno final ni definitivo.
+> Esta arquitectura es un ejemplo de referencia, tal como se declara en la propuesta, y no
+> un diseno final.
 
 ---
 
 ## 0. Interfaz implementada en el firmware final
 
 El firmware [`firmware/orca_micro_ros`][fw] (v1.1.0, ROS 2 Jazzy, corte `dfe509c`) implementa el
-nodo **`/orca_board`**, que ajusta el ejemplo de la propuesta al hardware de la Rev A:
+nodo `/orca_board`, que ajusta el ejemplo de la propuesta al hardware de la Rev A:
 
 | Direccion | Topico | Tipo | Hardware |
 |---|---|---|---|
@@ -24,7 +24,7 @@ nodo **`/orca_board`**, que ajusta el ejemplo de la propuesta al hardware de la 
 | Suscribe | `/servo_cmd` | `std_msgs/Float32MultiArray` | Grados por canal del PCA9685 |
 | Suscribe | `/orca/estop` | `std_msgs/Bool` | HALT enclavado |
 | Suscribe | `/can_tx` | `can_msgs/Frame` | Tramas hacia J2 |
-| Parametros | 20 parametros ROS 2 | — | Configuracion persistente en NVS (reemplaza al servicio `/set_stall_threshold`: el umbral es `motor.i_limit_a`) |
+| Parametros | 20 parametros ROS 2 | — | Configuracion persistente en NVS (reemplaza al servicio `/set_stall_threshold`; el umbral es `motor.i_limit_a`) |
 
 Cambios frente al ejemplo de la propuesta:
 
@@ -48,8 +48,8 @@ Las secciones siguientes conservan la arquitectura de referencia de la propuesta
 
 ![Arquitectura de nodos y topicos ROS 2](assets/arquitectura-ros2.png)
 
-El diagrama separa dos dominios: a la izquierda el **host** (PC, Jetson o Raspberry Pi
-corriendo ROS 2) y a la derecha el **ESP32-S3** como nodo micro-ROS. Entre ambos solo hay
+El diagrama separa dos dominios: a la izquierda el host (PC, Jetson o Raspberry Pi
+corriendo ROS 2) y a la derecha el ESP32-S3 como nodo micro-ROS. Entre ambos solo hay
 topicos y servicios estandar, sin puente.
 
 Version en texto del mismo grafo:
@@ -120,13 +120,13 @@ Son consumidores de ejemplo de esta interfaz, no parte del entregable:
 
 ## 4. Por que esto importa
 
-El patron habitual en robotica academica es **firmware propio mas un nodo bridge**. Cada vez
+El patron habitual en robotica academica es firmware propio mas un nodo bridge. Cada vez
 que cambia el hardware hay que reescribir dos cosas: el firmware y el puente. Eso genera
 bugs y rompe funcionalidad ya probada.
 
-Con micro-ROS el microcontrolador **es** un nodo de ROS 2, con topicos, servicios y ciclo de
-vida. Hay un unico codigo base que mantener. Esa es la razon de ser del objetivo especifico 2
-y de la eleccion del ESP32-S3, que soporta micro-ROS de forma oficial.
+Con micro-ROS el microcontrolador es un nodo de ROS 2, con topicos, servicios y ciclo de
+vida, y hay un unico codigo base que mantener. De ahi vienen el objetivo especifico 2
+y la eleccion del ESP32-S3, que soporta micro-ROS de forma oficial.
 
 ---
 
@@ -137,7 +137,7 @@ y de la eleccion del ESP32-S3, que soporta micro-ROS de forma oficial.
 | Serie sobre USB-C | Desarrollo, bring-up, depuracion |
 | Wi-Fi (UDP) | Operacion sobre el robot, sin cable |
 
-En ambos casos hace falta un **agente micro-ROS** corriendo en el host ROS 2.
+En ambos casos hace falta un agente micro-ROS corriendo en el host ROS 2.
 
 > Consecuencia de hardware: usar Wi-Fi inhabilita ADC2 en el ESP32-S3, asi que todo el
 > sensado analogico (IPROPI, ACS725) debe caer en ADC1. Ver
