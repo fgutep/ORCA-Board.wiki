@@ -30,18 +30,27 @@ conectadas no cambia el comportamiento de ninguno de los dos rieles.
 | Controlador | TI **LM5175PWP** |
 | Topologia | Buck-boost sincrono de 4 interruptores |
 | Entrada | 6 a 25.2 V (LiPo 2S a 6S) |
-| Salida | 7.2 a 25 V, ajustable (trimmer RV1) |
-| Corriente de salida | 8 A continuos, 15 A pico |
-| Frecuencia de conmutacion | 350 kHz |
-| Modo | CCM mas hiccup |
-| Interruptores | 4x **PSMN3R2-40YLD** |
-| Inductor | L1 = 4.7 uH |
-| Sensado de corriente | R8 = 5 mOhm, lineas CS y CSG |
-| Capacitancia de entrada | C7 de 100 uF mas C16 y C17 |
-| Capacitancia de salida | C8 de 220 uF mas C13 a C15 |
+| Salida | **≈ 6.8 a 25.0 V**, ajustable con el trimmer RV1 (V_OUT = 0.8 × (1 + 49.9 k / (1.65 k + RV1))) ([protocolo 02][p02]) |
+| Corriente de salida | Diseno: 8 A continuos, 15 A pico. Medido: 7.98 A a 25 V (198.7 W) |
+| Frecuencia de conmutacion | 350 kHz (R5 = 71.5 k) |
+| Modo | CCM mas hiccup (R4 = 93.1 k) |
+| Interruptores | 4x MOSFET N de 40 V en LFPAK56. **Montados: Nexperia BUK9Y3R5-40E** (marcado 93E540); el simbolo del esquematico dice PSMN3R2-40YLD (ver nota) |
+| Inductor | L1 = 4.7 uH, Pulse PA4344 |
+| Sensado de corriente | **R12 = 5 mOhm** (2512 Kelvin), lineas CS y CSG. R8 es un puente de 0 Ohm |
+| Capacitancia de entrada | C2 de 100 uF (polimero) mas ceramicos |
+| Capacitancia de salida | C19 y C20 de 220 uF (polimero) mas C4, C14 y C15 de 10 uF |
 | Conectores | XT60 de entrada (J1) y de salida (J2) |
 | Capas | 4, stackup JLC04161H-3313 |
-| Tipo de pedido | PCB desnuda |
+| Dimensiones | **77.50 x 52.02 mm** (Edge.Cuts del diseno fabricado, gerber del 13-oct) |
+| Componentes | 47 (BOM de fabricacion) |
+| Tipo de pedido | **PCBA de JLCPCB** (la semana 8 planeaba PCB desnuda; motivo del cambio no documentado) |
+
+> **MOSFET: discrepancia documentada.** El README del repositorio y el simbolo de Q1–Q4 en el
+> esquematico dicen `PSMN3R2-40YLD` (LCSC `C553274`). El bring-up identifico en la placa el marcado
+> **93E540**, que corresponde al **BUK9Y3R5-40E** ([protocolo 02][p02]), y la simulacion de la Rev 2
+> usa ese modelo ([`README_rev2.md`][rev2]). El borrador de cambios de la Rev 2 lo registra como
+> correccion documental del simbolo y la BOM (C12 de [`CAMBIOS_Mejoras_Rev2_borrador.md`][cambios]).
+> Gana la pieza fisica: BUK9Y3R5-40E, nivel logico, V_GS max ±10 V, Q_G ≈ 30 nC a 5 V.
 
 ---
 
@@ -109,10 +118,11 @@ Archivos: [layout-potencia.pdf](assets/layout-potencia.pdf) y
 |---|---|
 | J1, J2 | XT60 de entrada y de salida |
 | L1 | Inductor del buck-boost |
-| Q1, Q2, Q3, Q4 | MOSFET PSMN3R2-40YLD |
+| Q1, Q2, Q3, Q4 | MOSFET (montados BUK9Y3R5-40E) |
 | U1 | LM5175 |
-| R8 | Resistencia de sensado de 5 mOhm |
-| R12, C5 | Red cerca del nodo conmutado |
+| R8 | Puente de 0 Ohm |
+| R12 | Resistencia de sensado de 5 mOhm |
+| C5 | Bootstrap de BOOT2 |
 | RV1 | Trimmer de ajuste de la tension de salida |
 | C2 | Electrolitico de entrada |
 | C19, C20 | Electroliticos de salida |
@@ -134,9 +144,58 @@ en:
 | Sostenimiento del bootstrap en QH2 | Que el capacitor de bootstrap del lado boost no se descargue en operacion prolongada, que es el modo de falla clasico de esta topologia |
 | Verificacion de OCP en zona de transicion (ITRIP) | Que la proteccion de sobrecorriente se comporte igual en buck, en boost y en el cruce entre ambos |
 
-**Pendiente abierto**: re-simular el lazo con el **ESR real de C_out**, durante la semana de
-receso. La compensacion depende del cero que introduce el ESR del capacitor de salida, y los
-valores de datasheet rara vez coinciden con la pieza que efectivamente llega.
+La referencia vigente de la Rev 1 es el **barrido de 4 esquinas** (29-ago) del
+[README del repositorio][readme-sim]: las cuatro esquinas regulan dentro de ±0.01 % con el pico del
+inductor bajo 15 A y eficiencias simuladas de 87.2 a 95.7 %. El barrido de 16 esquinas (28-ago) quedo
+como corrida preliminar descartada.
+
+**Rev 2 (simulada, no fabricada).** LTspice 26.0.2 con el modelo de TI corregido (`xorfix`) y los
+BUK9Y3R5-40E. C_OUT de 440 uF / 12 mOhm; S5 (escalon 1 ↔ 4 A a 12 V) da 2.33 % de desviacion y 89 µs
+de asentamiento. Bancos S1–S5 de polaridad, hot-plug, interruptor de salida, convertidor completo y
+escalon en [`RESULTADOS_Sim_Rev2.md`][res]. Lista de cambios en [[Decision Rev A B]].
+
+---
+
+## 6b. Bring-up y pruebas de carga
+
+| Placa | Resultado | Fuente |
+|---|---|---|
+| Placa 1 | LM5175 con la etapa high-side 2 danada (BOOT2–SW2 = 28 Ω): salida en ~3 V con rafagas a ~21 kHz. La Placa 2 del mismo pedido es sana, lo que descarta el diseno. Reclamo a JLCPCB abierto | [01][p01], [03][p03] |
+| Placa 2 | Etapas 0 y 1 del protocolo cumplidas; arranca y regula 12.025 V con Vin = 12 V | [pot-dbg] |
+| Placa 2, carga | Cuatro esquinas caracterizadas, hasta **198.7 W** (η ≈ 87.6 %), soak de 10 min a 59.5 W, eficiencia maxima 92.3 % | [[Pruebas de carga de la placa de potencia]] |
+| Placa 2, uso real | Alimento VM de la placa de control a 12 V en el ensayo de motores del 20-nov, con la entrada barrida de 8 a 24 V | [ensayo 11][d11] |
+
+**Comportamientos caracterizados:**
+
+- **Zona de transicion:** con Vout/Vin entre ≈ 1.0 y 1.2 el convertidor corta (≈ 4.8 A a 12 → 12 V,
+  2.75–3 A a 22.2 → 25 V). Fuera de esa zona entrega hasta 198.7 W sin cortes. Causa probable:
+  sensado de corriente o compensacion de pendiente (P6, P17).
+- **Limite termico:** Q3/Q4 (pierna de boost) son el punto caliente: 71 °C a 60 W en regimen, 180 °C a
+  200 W. Potencia continua practica sin disipador: **≈ 120 W**.
+- **Falla transitoria de EN** el 23-nov (fuga de ≈ 90 µA), recuperada sola el 24-nov.
+
+### Lecciones de layout ([`04_falla_placa2_y_mejoras.md`][p04], §4)
+
+| Elemento | Placa fabricada | Recomendacion del datasheet / regla del proyecto |
+|---|---|---|
+| C11, bypass de VCC | 16.3 mm de U1; red de 30.2 mm | Junto al pin (< 2 mm), 2.2–4.7 uF |
+| Bootstrap C3/C5 y D2/D3 | ~18 mm; BOOT1 28.5 mm, BOOT2 29.4 mm | Pegados a BOOT/SW |
+| Gates HDRV/LDRV | 15.3 a 28.4 mm; Q1–Q4 a 17–22 mm de U1 | < 10 mm |
+| C1, bypass del pin VIN | 25.0 mm | Junto al pin, 1 uF |
+| EN (R2/R3) | Traza de 28.8 mm, sin capacitor | R2/R3 en el pin y C_EN de 1–10 nF |
+| C17/C18 (CS, ISNS) | 11.1 y 14.0 mm; R9/R10 sin Kelvin en R12 | En los pines, toma Kelvin |
+| PGOOD | Sin conectar | Test point |
+
+[p01]: https://github.com/fgutep/ORCA-Board/blob/dfe509c9ac104e451487e4ffe2b012f5739a9ba6/Hardware-Potencia/physical_debug/01_diagnostico_placa1.md
+[p02]: https://github.com/fgutep/ORCA-Board/blob/dfe509c9ac104e451487e4ffe2b012f5739a9ba6/Hardware-Potencia/physical_debug/02_protocolo_bringup.md
+[p03]: https://github.com/fgutep/ORCA-Board/blob/dfe509c9ac104e451487e4ffe2b012f5739a9ba6/Hardware-Potencia/physical_debug/03_reclamo_jlcpcb.md
+[p04]: https://github.com/fgutep/ORCA-Board/blob/dfe509c9ac104e451487e4ffe2b012f5739a9ba6/Hardware-Potencia/physical_debug/04_falla_placa2_y_mejoras.md
+[pot-dbg]: https://github.com/fgutep/ORCA-Board/blob/dfe509c9ac104e451487e4ffe2b012f5739a9ba6/Hardware-Potencia/physical_debug/README.md
+[d11]: https://github.com/fgutep/ORCA-Board/blob/dfe509c9ac104e451487e4ffe2b012f5739a9ba6/Hardware/physical_debug/11_ensayo_motores_N20_Faulhaber.md
+[rev2]: https://github.com/fgutep/ORCA-Board/blob/dfe509c9ac104e451487e4ffe2b012f5739a9ba6/simulacion/rev2/README_rev2.md
+[res]: https://github.com/fgutep/ORCA-Board/blob/dfe509c9ac104e451487e4ffe2b012f5739a9ba6/simulacion/rev2/RESULTADOS_Sim_Rev2.md
+[cambios]: https://github.com/fgutep/ORCA-Board/blob/dfe509c9ac104e451487e4ffe2b012f5739a9ba6/simulacion/rev2/CAMBIOS_Mejoras_Rev2_borrador.md
+[readme-sim]: https://github.com/fgutep/ORCA-Board/blob/dfe509c9ac104e451487e4ffe2b012f5739a9ba6/README.md#simulación-de-la-etapa-de-potencia
 
 ---
 
