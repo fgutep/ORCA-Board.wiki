@@ -20,7 +20,7 @@ sin necesidad de un nodo puente externo.
 | Placa | Estado |
 |---|---|
 | Control Rev A (ESP32-S3) | ✅ Autoprueba 8 PASS, 0 FAIL; VBUS de 8 a 22 V; DRV8874 probados con N20 y Faulhaber; servos con el brazo por gestos; BNO085 montado; nodo micro-ROS `/orca_board` (ROS 2 Jazzy); validada en SWARM por Wi-Fi con una Raspberry Pi 5 ([video](https://youtu.be/ohQkxq8agtg)) |
-| Robot diferencial | ✅ ORCA integrada con micro-ROS, ROS 2 y reconocimiento visual tipo TurtleBot ([[Parte 4 Integracion validacion y documentacion]]) |
+| Robot diferencial | ✅ ORCA integrada con micro-ROS, ROS 2 y reconocimiento visual tipo TurtleBot ([video](https://youtube.com/shorts/Cfd5DdbkZio), [[Parte 4 Integracion validacion y documentacion]]) |
 | Potencia (LM5175) | ✅ Placa 2 caracterizada en las cuatro esquinas de diseno, hasta 198.7 W; continuo practico ≈ 120 W sin disipador. Placa 1 con LM5175 defectuoso de fabrica, reclamo a JLCPCB. Rev 2 simulada |
 
 Resumen frente a la propuesta en [[Estado del proyecto frente a la propuesta]].

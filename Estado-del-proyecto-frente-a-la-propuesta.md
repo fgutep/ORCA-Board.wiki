@@ -31,7 +31,7 @@ motivo que declara el equipo.
 | Bus CAN: TWAI + SN65HVD230 en header dedicado | ✅ | J2 (JST ZH), 120 Ω de terminacion; eco a 500 kbit/s en la autoprueba y puente `/can_rx`/`/can_tx` en micro-ROS | [05][d05], [09][d09], [fw] |
 | Header de computo auxiliar (UART y GPIO) | ✅ | UART 1 en J5 (IO47/IO48) | [[Fanout y definicion de pines]] |
 | Wi-Fi como transporte | ✅ | Transporte UDP `orca_wifi`, usado en la validacion en SWARM | [fw] |
-| Integracion en un robot diferencial (validacion adicional) | ✅ | ORCA con micro-ROS y ROS 2 en un robot diferencial con reconocimiento visual tipo TurtleBot | [[Parte 4 Integracion validacion y documentacion]] |
+| Integracion en un robot diferencial (validacion adicional) | ✅ | ORCA con micro-ROS y ROS 2 en un robot diferencial con reconocimiento visual tipo TurtleBot ([video](https://youtube.com/shorts/Cfd5DdbkZio)) | [[Parte 4 Integracion validacion y documentacion]] |
 
 ### §3.2 Potencia y motores
 

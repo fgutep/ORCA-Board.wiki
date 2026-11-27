@@ -42,7 +42,7 @@ sumar el sensor I2C concreto.
 ## 3. Uso en un robot diferencial
 
 El equipo tambien uso ORCA en un robot diferencial con micro-ROS, ROS 2 y reconocimiento visual tipo
-TurtleBot.
+TurtleBot ([video](https://youtube.com/shorts/Cfd5DdbkZio)).
 
 ![Robot diferencial con ORCA][robot]
 

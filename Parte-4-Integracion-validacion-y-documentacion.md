@@ -44,7 +44,7 @@ Raspberry Pi 5, que actuo como maestro y tuvo esclavizada a la placa de logica.
 ### Robot diferencial
 
 ORCA tambien se integro a un robot diferencial con micro-ROS, ROS 2 y reconocimiento visual tipo
-TurtleBot, como validacion adicional a la del enjambre.
+TurtleBot, como validacion adicional a la del enjambre. Video: [robot diferencial con ORCA][yt-rd].
 
 | Robot diferencial con ORCA (1) | Robot diferencial con ORCA (2) |
 |---|---|
@@ -114,3 +114,4 @@ Programada para la Entrega Final del 30 de noviembre de 2026. El enlace se agreg
 [img-swarm-con]: https://raw.githubusercontent.com/fgutep/ORCA-Board/f16467104bf1d58d64501bef024676ff70e74231/docs/img/swarm_con_orca.jpg
 [img-rd1]: https://raw.githubusercontent.com/fgutep/ORCA-Board/f16467104bf1d58d64501bef024676ff70e74231/docs/img/robot_diferencial_orca_1.jpg
 [img-rd2]: https://raw.githubusercontent.com/fgutep/ORCA-Board/f16467104bf1d58d64501bef024676ff70e74231/docs/img/robot_diferencial_orca_2.jpg
+[yt-rd]: https://youtube.com/shorts/Cfd5DdbkZio
