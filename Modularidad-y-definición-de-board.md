@@ -31,22 +31,29 @@ pack LiPo. Las razones:
 El costo de la decision es un conector de interconexion adicional y dos procesos de pedido
 en lugar de uno.
 
+> **Decision que se aparto de la propuesta**, que describia una sola tarjeta. Los motivos son los de
+> esta seccion. En la Rev A la interconexion es el XT60 de VM (J20 de la placa logica) desde la salida
+> de la placa de potencia; asi se uso en el ensayo de motores del 20-nov.
+
 ---
 
 ## 2. Comparativa de las dos placas
 
 | Caracteristica | Placa de potencia | Placa logica |
 |---|---|---|
-| Dimensiones (L x A) | por completar | 85 mm x 72 mm |
+| Dimensiones (L x A) | **77.50 mm x 52.02 mm** (Edge.Cuts) | 85 mm x 72 mm |
 | Capas | 4 | 4 |
 | Stackup | JLC04161H-3313 | JLC04161H-3313 |
 | Controlador / MCU | TI LM5175PWP | ESP32-S3 |
-| Alimentacion | 6 a 25.2 V (2S-6S LiPo) | directa de bateria |
-| Salida | 7.2 a 25 V ajustable, 8 A cont., 15 A pico | 5 V y 3.3 V internos |
-| Conectores | XT60 e interconexion | USB-C, CAN e interconexion |
-| Numero de componentes | por completar | 83 (44 referencias) |
+| Alimentacion | 6 a 25.2 V (2S-6S LiPo) | VBUS directo de bateria (J19) y VM desde la potencia (J20) |
+| Salida | ≈ 6.8 a 25 V ajustable; 198.7 W medidos | 5 V y 3.3 V internos |
+| Conectores | XT60 de entrada y de salida | USB-C, CAN, UART, I2C externo, servos, motores, XT60 |
+| Numero de componentes | 47 (31 lineas de BOM) | 83 (44 referencias) |
 | Responsable | Luis Angel Aristizabal | J. F. Angulo y F. Gutierrez Apraez |
-| Tipo de pedido | PCB desnuda | PCBA completa (JLCPCB) |
+| Tipo de pedido | PCBA (JLCPCB) | PCBA completa (JLCPCB) |
+
+Fuentes: Edge.Cuts del [`.kicad_pcb` de potencia][pcb-pot] y su [BOM de fabricacion][jlc-pot]
+(corte `dfe509c`).
 
 ---
 
@@ -57,12 +64,12 @@ cambiar entre robots, va en conector o en modulo, no soldado al cobre.
 
 | Elemento | Forma de montaje | Por que |
 |---|---|---|
-| Sensor de orientacion (IMU) | breakout Adafruit BNO08x sobre socket | Permite cambiar el BNO085 por otro modulo sin tocar la PCB, y reorientar el eje de montaje |
-| Motores | bornera de tornillo WJ127 de 5.0 mm, 15 A | Cableado grueso, reconectable en campo |
-| Encoders | 4 conectores B4B-EH-A 1x4P | Un conector por canal, sin soldadura |
-| Servos | headers de 3 pines (senal, 5 V, GND) | Estandar de la industria del servo |
+| Sensor de orientacion (IMU) | breakout Adafruit BNO085 (U1), montado | Modulo reemplazable y orientable |
+| Motores | bornera de 2 polos (J3, J4) | Cableado reconectable en campo |
+| Encoders y sensores I2C | 4 conectores B4B-EH-A 1x4P (J14–J17), canales del TCA9548A | Un conector por canal, sin soldadura; encoders como sensores I2C por decision de diseno |
+| Servos | headers de 3 pines (GND, 5 V, senal), J6–J10 | Estandar de la industria del servo |
 | Bateria | XT60 | Estandar en robotica movil y RC |
-| Bus CAN | header dedicado | Permite colgar nodos externos |
+| Bus CAN | conector dedicado J2 | Permite colgar nodos externos |
 | Etapa de potencia completa | PCB separada | Reemplazable como bloque |
 | MOSFET, inductor y electroliticos de potencia | THT / SMD soldados en laboratorio | Piezas de mayor esfuerzo termico, resoldables ante falla |
 
@@ -122,6 +129,23 @@ espaciado fijos:
 **En este ciclo solo se documenta el contrato.** No se fabrica ninguna tarjeta hija. El
 objetivo es que equipos futuros puedan disenar sensores, interfaces educativas o computo de
 vision sin modificar la tarjeta base.
+
+### Como lo implementa la Revision A
+
+La Rev A expone la expansion mediante conectores dedicados por interfaz, en lugar de un header unico
+([[Fanout y definicion de pines]]):
+
+| Elemento del contrato | Implementacion en la Rev A |
+|---|---|
+| Bus I2C externo independiente | `EXT_I2C` (IO38/IO39, reset IO40) con TCA9548A: 4 canales en J14–J17, dos a 5 V y dos a 3.3 V |
+| UART | UART 1 en J5 (IO47/IO48) |
+| CAN | J2, con transceptor SN65HVD230 y terminacion de 120 Ω |
+| GPIO libres | IO1–IO5, IO8, IO10, IO21, IO41, IO42 en el modulo |
+| Alimentacion para modulos | 5 V y 3.3 V en el pin 2 de J14–J17 |
+| SPI y riel conmutado | Contemplados para el header unico de la Rev B ([[Decision Rev A B]], B9) |
+
+[pcb-pot]: https://github.com/fgutep/ORCA-Board/blob/dfe509c9ac104e451487e4ffe2b012f5739a9ba6/Hardware-Potencia/ORCA-BOARD.kicad_pcb
+[jlc-pot]: https://github.com/fgutep/ORCA-Board/blob/dfe509c9ac104e451487e4ffe2b012f5739a9ba6/Hardware-Potencia/jlcpcb.zip
 
 El header de **computo auxiliar** (UART y GPIO reservados) es un segundo punto de expansion,
 pensado especificamente para una tarjeta companion de vision.

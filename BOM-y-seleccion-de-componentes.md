@@ -53,10 +53,11 @@ externa. Eso da deteccion de stall y monitoreo de carga por motor de forma econo
 
 Parte: `DRV8874PWPR`, HTSSOP-16-EP, LCSC `C1855818`, USD 1.0234.
 
-> **Discrepancia abierta.** La propuesta describe **4x DRV8874**. La BOM congelada de la
-> Revision A monta **2x DRV8874** (U5, U6), es decir 2 canales de motor en lugar de 4.
-> Queda por documentar si es una reduccion de alcance de la Rev A o un pendiente de la
-> Rev B.
+> **Decision de diseno.** La propuesta describe **4x DRV8874**. La Revision A monta **2x DRV8874**
+> (U5, U6), es decir 2 canales de motor, por decision de diseno del equipo. Aparece por primera vez
+> en la presentacion de la semana 6. Los dos canales se probaron con motores N20 y Faulhaber
+> ([[Banco de pruebas]]). En la Rev A, IPROPI termina en 2.4 kΩ a GND y fija el limite de corriente
+> del driver (ITRIP ≈ 3.06 A).
 
 ### TPS54331D (buck de logica)
 
@@ -112,8 +113,10 @@ entraron durante el trazado del esquematico:
 
 ### Sensor de orientacion
 
-> **Punto abierto, y conviene revisarlo antes de ensamblar.** El esquematico y la placa no
-> citan la misma IMU, y los dos modulos candidatos **no tienen el mismo numero de pines**.
+> **Resuelto en la Revision A.** En el esquematico y el PCB congelados el 7-oct, U1 usa el simbolo y
+> la huella `BNO085_Adafruit` (12 pines). El BNO085 esta montado y el firmware micro-ROS publica
+> `/imu` a 50 y 100 Hz ([firmware][fw]). La tabla siguiente queda como registro de como se llego a
+> esa decision.
 
 | Fuente | Parte citada |
 |---|---|
@@ -187,11 +190,11 @@ Los circuitos integrados son el 73 % del costo. Las 5 lineas mas caras suman el 
 | Parte | Footprint | LCSC | Cant | Uso |
 |---|---|---|---|---|
 | XT60-F | THT | C98734 | 2 | Entrada y salida de potencia |
-| B4B-EH-A(LF)(SN) | THT 1x4P, 2.5 mm | C160258 | 4 | **Headers de encoder en cuadratura (4 canales)** |
-| 2.54-1*3PPin | THT 1x3P, 2.54 mm | C49257 | 5 | Headers de 3 pines (servo / expansion) |
-| B2B-EH(LF)(SN) | THT 1x2P, 2.5 mm | C265281 | 1 | Conector de 2 pines |
-| WJ127-5.0-02P-14-00A | THT 2P, 5.0 mm | C3703 | 2 | Bornera de tornillo 15 A (salidas de motor) |
-| B2B-ZR(LF)(SN) | THT 1x2P, 1.5 mm | C158011 | 1 | Conector fino de 2 pines |
+| B4B-EH-A(LF)(SN) | THT 1x4P, 2.5 mm | C160258 | 4 | J14–J17: canales CH0–CH3 del TCA9548A (sensores I2C y encoders) |
+| 2.54-1*3PPin | THT 1x3P, 2.54 mm | C49257 | 5 | J6–J10: servos (LED0–LED4 del PCA9685) |
+| B2B-EH(LF)(SN) | THT 1x2P, 2.5 mm | C265281 | 1 | J5: UART 1 |
+| WJ127-5.0-02P-14-00A | THT 2P, 5.0 mm | C3703 | 2 | J3, J4: salidas de motor (la huella del PCB es Phoenix MPT de 2.54 mm) |
+| B2B-ZR(LF)(SN) | THT 1x2P, 1.5 mm | C158011 | 1 | J2: CAN |
 | USB4105-GF-A-060 | SMD USB-C, angulo recto | C3025063 | 1 | USB-C de programacion y alimentacion |
 
 ### Proteccion, diodos y pasivos destacados
@@ -223,8 +226,8 @@ Todas las lineas del carrito JLCPCB figuraban **En stock** al 23/09/2026.
 
 El riesgo R3 de la matriz de la propuesta (ver [[Riesgos y contingencias]]) exige tener una
 **segunda fuente pin-to-pin identificada en la BOM desde la semana 3**, en particular para
-el DRV8874. Ese campo todavia no esta poblado en la hoja de calculo y es el pendiente
-principal de este criterio para alcanzar el nivel Excelente de la rubrica.
+el DRV8874. Todas las lineas estuvieron en stock y las placas se ensamblaron completas, asi que la
+contingencia no hizo falta. Proximo paso: agregar la columna de alternativas a la hoja de calculo.
 
 ---
 
@@ -233,3 +236,10 @@ principal de este criterio para alcanzar el nivel Excelente de la rubrica.
 - [[Datasheets y referencias]]: hojas de datos recopiladas por componente.
 - [[Cotizacion y orden de compra]]: precios, cargos Extended y emision de la orden.
 - [[Estado del arte]]: comparacion con las tarjetas comerciales equivalentes.
+
+> **Donde vive la BOM de la placa logica.** Se publica en el
+> [Google Sheet](https://docs.google.com/spreadsheets/d/1o2bpRf4tdiMUVkian9nO1NoXQ4LNSvZRDgK6svuyaUw/edit).
+> El esquematico de control no lleva campos LCSC. La BOM de la placa de potencia esta en el
+> repositorio ([[BOM de la placa de potencia]]).
+
+[fw]: https://github.com/fgutep/ORCA-Board/blob/dfe509c9ac104e451487e4ffe2b012f5739a9ba6/firmware/orca_micro_ros/README.md
