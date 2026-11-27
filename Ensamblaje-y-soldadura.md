@@ -50,12 +50,6 @@ puentear C4 (IO0) y C3 (EN) a GND ([03][d03]).
 | Placa 1 | LM5175 con la etapa high-side 2 danada internamente. Reclamo a JLCPCB abierto el 10-nov ([03][p03]) |
 | Placa 2 | Pasa las etapas 0 y 1 y es la usada en las pruebas: [[Pruebas de carga de la placa de potencia]] y el ensayo de motores del 20-nov, donde alimento VM |
 
-## Proximos pasos
-
-- Correccion de la huella de SW1/SW2 en la Rev B: huella stock `Button_Switch_SMD:SW_SPST_B3S-1000`
-  o intercambio de los pads 2 y 4 ([02][d02]).
-- Direccion I2C fijada en el esquematico de la Rev B (A0 del INA226 a VS, o A0 del PCA9685 a VDD).
-
 [bom-csv]: https://github.com/fgutep/ORCA-Board/blob/f16467104bf1d58d64501bef024676ff70e74231/Hardware/BOM-ORCA-BOARD-control.csv
 [hw-dbg]: https://github.com/fgutep/ORCA-Board/blob/f16467104bf1d58d64501bef024676ff70e74231/Hardware/physical_debug/README.md
 [pot-dbg]: https://github.com/fgutep/ORCA-Board/blob/f16467104bf1d58d64501bef024676ff70e74231/Hardware-Potencia/physical_debug/README.md

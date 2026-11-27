@@ -113,12 +113,6 @@ regimen transitorio: 198.7 W durante 4.3 s en R22.
 - **Regla de procedimiento adoptada:** `--max-abortos 0` por defecto en `carga.py`, para no
   re-energizar una placa que se apago.
 
-## Proximos pasos
-
-- Repetir el barrido de la zona de transicion tras probar P6/P17 en la Placa 2.
-- Soak de 10 min a 120 W con foto termica tras la mejora termica P18.
-- Anotar las condiciones de medida del rizado (punto, sonda, ancho de banda).
-
 [reg]: https://github.com/fgutep/ORCA-Board/blob/f16467104bf1d58d64501bef024676ff70e74231/Hardware-Potencia/pruebas_carga/registro.md
 [logs]: https://github.com/fgutep/ORCA-Board/tree/f16467104bf1d58d64501bef024676ff70e74231/Hardware-Potencia/pruebas_carga/logs
 [carga-py]: https://github.com/fgutep/ORCA-Board/blob/f16467104bf1d58d64501bef024676ff70e74231/Hardware-Potencia/pruebas_carga/carga.py

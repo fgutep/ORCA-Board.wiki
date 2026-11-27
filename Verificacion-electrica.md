@@ -74,17 +74,6 @@ Protecciones del convertidor: limite de corriente ciclo a ciclo por R12 (5 mΩ, 
 pico en boost) con hiccup (MODE = CCM con hiccup habilitado), y UVLO por EN en Vin ≈ 4.93 V
 ([protocolo 02][p02]).
 
----
-
-## 3. Proximos pasos de caracterizacion
-
-| Medicion | Plan |
-|---|---|
-| Respuesta de ITRIP/OCP del DRV8874 | Bloqueo rigido con mordaza a duty bajo, `step` o `soak` corto ([11][d11]) |
-| Corrientes de reposo | Medir Iin de cada placa sin carga con la fuente de laboratorio |
-| Temperatura de pistas VM y OUT2 (P3/P4) | `soak` a 1, 2 y 3 A con camara termica en M1 y M2 ([10][d10]) |
-| Voltaje nominal de los condensadores de VBUS/VM (P1) | Confirmar antes de operar con 6S (25.2 V) ([07][d07]) |
-| Hot-plug con 4S o mas en J19 (P2) | Electrolitico de bulk en J19 o conexion con la fuente ([07][d07]) |
 
 [d01]: https://github.com/fgutep/ORCA-Board/blob/f16467104bf1d58d64501bef024676ff70e74231/Hardware/physical_debug/01_deteccion_USB.md
 [d05]: https://github.com/fgutep/ORCA-Board/blob/f16467104bf1d58d64501bef024676ff70e74231/Hardware/physical_debug/05_revision_CAN_I2C_sensores.md

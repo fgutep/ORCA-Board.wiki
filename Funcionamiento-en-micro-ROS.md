@@ -58,11 +58,6 @@ ros2 topic hz /imu
 ros2 param list /orca_board
 ```
 
-## Proximos pasos
-
-- Topico de encoders y odometria con el sensor I2C que se elija para J14–J17.
-- CAN contra otro nodo real a 25 kbit/s.
-
 [fw]: https://github.com/fgutep/ORCA-Board/blob/f16467104bf1d58d64501bef024676ff70e74231/firmware/orca_micro_ros/README.md
 [robot]: https://raw.githubusercontent.com/fgutep/ORCA-Board/f16467104bf1d58d64501bef024676ff70e74231/docs/img/robot_diferencial_orca_1.jpg
 [img]: https://github.com/fgutep/ORCA-Board/tree/f16467104bf1d58d64501bef024676ff70e74231/firmware/orca_micro_ros/docs/img

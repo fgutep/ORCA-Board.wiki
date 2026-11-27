@@ -58,14 +58,6 @@ motivo que declara el equipo.
 | Contrato de interfaz documentado | ✅ | Contrato y su implementacion en la Rev A en [[Modularidad y definición de board]] | — |
 | Interfaces expuestas | ✅ | I2C externo (J14–J17), UART (J5), CAN (J2), servos (J6–J10) | [[Fanout y definicion de pines]] |
 
-## 3. Proximos pasos
-
-| Linea | Paso siguiente |
-|---|---|
-| Encoders | Topico y odometria con el sensor I2C que se elija |
-| Expansion | Header unico con SPI y riel conmutado en la Rev B ([[Decision Rev A B]], B9) |
-| Potencia | Rev 2 con las mejoras P1–P18 y la proteccion de sistema simulada |
-
 [yt-swarm]: https://youtu.be/ohQkxq8agtg
 [img-antes]: https://github.com/fgutep/ORCA-Board/blob/f16467104bf1d58d64501bef024676ff70e74231/docs/img/swarm_antes_orca.jpg
 [img-con]: https://github.com/fgutep/ORCA-Board/blob/f16467104bf1d58d64501bef024676ff70e74231/docs/img/swarm_con_orca.jpg
