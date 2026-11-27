@@ -6,6 +6,9 @@ Niveles de la rubrica: no compila (insuficiente), **compila micro-ROS en ESP-IDF
 (aceptable), **compila mas estructura de nodo definida** (bueno), **nodo publica y suscribe
 topicos de prueba** (excelente).
 
+Firmware: [`firmware/orca_micro_ros/`][fw], version 1.1.0, probado el **26 de noviembre de 2026** en
+la placa Rev A. Corte del repositorio: `dfe509c`.
+
 ---
 
 ## 1. Por que micro-ROS y no un puente
@@ -16,7 +19,7 @@ de hardware obliga a reescribir tanto el firmware como el puente, lo que genera 
 funcionalidad ya implementada.
 
 micro-ROS resuelve eso de raiz: permite que un microcontrolador sea un **nodo real de ROS 2**
-con topicos, servicios y ciclo de vida, sin puente externo. Eso elimina la capa de abstraccion
+con topicos, servicios y parametros, sin puente externo. Eso elimina la capa de abstraccion
 de firmware y reduce el mantenimiento a un unico codigo base.
 
 Esta decision es la que define el objetivo especifico 2 del proyecto.
@@ -25,120 +28,118 @@ Esta decision es la que define el objetivo especifico 2 del proyecto.
 
 ## 2. Entorno de desarrollo
 
-> **Instalacion y uso paso a paso en [[Guia de uso de micro-ROS]]**: version instalada,
-> transportes, agente, estructura minima de un nodo y como comprobar que funciona.
+> **Instalacion y uso paso a paso en [[Guia de uso de micro-ROS]].**
 
 | | |
 |---|---|
-| Target | ESP32-S3 (modulo WROOM-1-N4) |
-| Framework | **Arduino core** con la libreria `micro_ros_arduino` 2.0.8-kilted. La propuesta decia ESP-IDF, ver [[Guia de uso de micro-ROS]] seccion 9 |
-| Middleware | **micro-ROS** (componente para ESP-IDF) |
-| Transporte | Serie por USB-C, y Wi-Fi via UDP como alternativa |
-| Lado host | Agente micro-ROS corriendo sobre PC, Jetson o Raspberry Pi con ROS 2 |
+| Target | ESP32-S3-WROOM-1-N4 (v0.2, 4 MB de flash, sin PSRAM) |
+| Distribucion de ROS 2 | **Jazzy** |
+| Libreria | `micro_ros_platformio`, fijada en el commit `cfee17f`, compilada desde fuente con colcon |
+| Plataforma | PlatformIO espressif32 6.5.0 (Arduino core 2.0.14, ESP-IDF 4.4) |
+| Agente | `microros/micro-ros-agent:jazzy` en Docker (`agent.sh`) |
+| Transportes | USB-CDC nativo (`orca_usb`, por defecto) y UDP sobre Wi-Fi (`orca_wifi`) |
+| Memoria (v1.1.0) | `orca_usb`: 119 KB de RAM estatica (36 %), 559 KB de flash (43 %). `orca_wifi`: 145 KB y 972 KB (74 %) |
 
-El ESP32-S3 fue elegido, entre otras razones, porque **soporta micro-ROS de forma oficial**.
-Ver [[BOM y seleccion de componentes]].
+Fuente: [README del firmware][fw].
+
+> **Decision que se aparto de la propuesta.** La propuesta pedia micro-ROS sobre ESP-IDF. El firmware
+> usa PlatformIO con el core de Arduino (que corre sobre ESP-IDF 4.4) y `micro_ros_platformio`, la
+> misma plataforma de los demas firmwares del repositorio. Motivo no documentado en el repositorio.
+> En la Entrega 2 la wiki describia la libreria `micro_ros_arduino` 2.0.8-kilted; el firmware final
+> usa Jazzy.
 
 ---
 
 ## 3. Estructura del nodo
 
-El nodo que corre en el ESP32-S3 se llama `/orca_board_node`. Su interfaz de topicos y
-servicios esta documentada en [[Arquitectura ROS 2]].
-
-Resumen de la interfaz:
+El nodo que corre en el ESP32-S3 se llama **`/orca_board`**. Interfaz completa en
+[[Arquitectura ROS 2]].
 
 | Direccion | Topico | Tipo |
 |---|---|---|
-| Suscribe | `/cmd_vel` | `geometry_msgs/Twist` |
-| Suscribe | `/servo_cmd` | `std_msgs/Float32MultiArray` |
-| Publica | `/imu` | `sensor_msgs/Imu` |
-| Publica | `/encoders` | `sensor_msgs/JointState` |
-| Publica | `/corriente` | `std_msgs/Float32MultiArray` |
-| Publica | `/battery_state` | `sensor_msgs/BatteryState` |
-| Sirve | `/set_stall_threshold` | `std_srvs/SetBool` |
+| Publica | `/battery_state` | `sensor_msgs/BatteryState` (INA226 + ACS725), 2 Hz |
+| Publica | `/imu` | `sensor_msgs/Imu` (BNO085), 50 Hz configurable |
+| Publica | `/diagnostics` | `diagnostic_msgs/DiagnosticArray`, 1 Hz |
+| Publica | `/can_rx` | `can_msgs/Frame` |
+| Suscribe | `/cmd_vel` | `geometry_msgs/Twist` (traccion diferencial en lazo abierto) |
+| Suscribe | `/motor_cmd` | `std_msgs/Float32MultiArray` (duty de M1 y M2) |
+| Suscribe | `/servo_cmd` | `std_msgs/Float32MultiArray` (grados por canal del PCA9685) |
+| Suscribe | `/orca/estop` | `std_msgs/Bool` (HALT enclavado) |
+| Suscribe | `/can_tx` | `can_msgs/Frame` |
+| Parametros | 20 (`motor.*`, `drive.*`, `servo.*`, `imu.*`, `power.*`, `can.*`) | Validados y guardados en NVS |
 
 ---
 
-## 4. Capa HAL
+## 4. Organizacion del firmware
 
-El firmware se estructura con una **capa de configuracion y HAL** que separa la logica de
-hardware de la de aplicacion. El objetivo declarado es permitir, en trabajo futuro, un
-reemplazo de micro-ROS por una capa simplificada orientada a la ensenanza de robotica, sin
-rediseñar hardware.
-
-Division sugerida:
-
-```
-app/            logica de aplicacion: control, limites, maquina de estados
- |
-ros/            capa micro-ROS: publishers, subscribers, servicios, executor
- |
-hal/            abstraccion de hardware
- |-- motor.c        PWM, DIR e IPROPI de los DRV8874
- |-- encoder.c      unidades PCNT en cuadratura
- |-- servo.c        PCA9685 por I2C
- |-- imu.c          BNO085 por I2C
- |-- battery.c      INA226 y ACS725
- |-- can.c          TWAI mas SN65HVD230
- |
-bsp/            pinout concreto de la Rev A (ver Fanout y definicion de pines)
+```text
+ PC (ROS 2 Jazzy)                     Placa ORCA (ESP32-S3)
+ micro_ros_agent (Docker)  <--XRCE-->  nodo /orca_board (rclc)
+                            USB o UDP   |- executor: estop, cmd_vel, motor_cmd, servo_cmd,
+                                        |            can_tx, timers, parametros (13 handles)
+                                        |- loop(): control de motores cada 5 ms, BNO085,
+                                        |          cola CAN, ping al agente
+                                        '- tarea ACS725 (nucleo 1): corriente y sobrecorriente
+                                                   a 4 kmuestras/s
 ```
 
-**Limitacion declarada del ciclo actual**: la capa HAL se estructura con miras a facilitar el
-reemplazo, pero el firmware educativo alternativo **no se implementa ni se prueba** en esta
-iteracion. Queda como trabajo futuro habilitado por la arquitectura.
+La capa de hardware sigue las reglas ya probadas en el banco de motores (`orca_motor_bench`):
+drivers dormidos al arrancar, deadman, motores libres sin agente, HALT enclavado por estop o
+sobrecorriente y watchdog del loop.
+
+La separacion entre la logica de hardware y la capa de comunicacion deja preparado, como trabajo
+futuro, el reemplazo de micro-ROS por una capa simplificada orientada a la ensenanza.
 
 ---
 
-## 5. Perifericos que el firmware debe manejar
+## 5. Perifericos que maneja el firmware
 
-| Periferico | Driver / API de ESP-IDF | Notas |
+| Periferico | API | Notas |
 |---|---|---|
-| Encoders en cuadratura | **PCNT**, 4 unidades independientes | Decodificacion por hardware, sin carga de CPU. Es una de las razones de elegir el ESP32-S3 |
-| Motores DC | LEDC o MCPWM para PWM, GPIO para DIR, ADC para IPROPI | 2 canales en la Rev A (ver nota en [[BOM y seleccion de componentes]]) |
-| Servos | I2C hacia PCA9685 | 16 canales, PWM generado por el PCA9685 |
-| IMU | I2C | Fusion sensorial hecha en el chip, el MCU solo lee cuaterniones |
-| Bateria | I2C hacia INA226 | Voltaje, corriente y capacidad restante |
-| Corriente de riel | ADC hacia ACS725 | 264 mV/A, 10 A de rango |
-| Mux I2C | I2C hacia TCA9548A | Seleccion de rama antes de cada transaccion |
-| CAN | **TWAI** | Transceptor SN65HVD230 |
-| USB | USB-Serial-JTAG nativo | Flasheo, consola y transporte serie de micro-ROS |
+| Motores DC (U5, U6) | LEDC para PWM (20 kHz por defecto, hasta 75 kHz), GPIO para PH y nSLEEP | 2 canales; ITRIP del driver ≈ 3.06 A |
+| Servos | I2C hacia PCA9685 (0x41) | 50 Hz, 500–2400 µs configurables, calibracion del oscilador |
+| IMU | I2C hacia BNO085 (0x4A), reportes SH-2 | Game Rotation Vector, giroscopo y acelerometro |
+| Bateria | I2C hacia INA226 (0x40) | VBUS |
+| Corriente de VM | ADC1 (IO9) hacia ACS725 | 264 mV/A, cero calibrado al arrancar |
+| CAN | TWAI + SN65HVD230 | 25 kbit/s por defecto, de 25 k a 1 Mbit/s |
+| USB | USB-Serial/JTAG nativo | Flasheo y transporte de micro-ROS |
 
 ---
 
-## 6. Deteccion de stall
+## 6. Proteccion de motores
 
-El DRV8874 entrega la corriente del motor por el pin **IPROPI**, sin shunt externo. El diseno
-previsto es que el firmware use esa lectura para:
-
-1. estimar la carga por motor,
-2. detectar estancamiento (stall) cuando la corriente supera un umbral durante un tiempo,
-3. publicar la corriente en `/corriente`,
-4. exponer el umbral como servicio `/set_stall_threshold` para ajuste en caliente.
-
-> **Bloqueante conocido.** En el esquematico publicado (borrador del 27 de agosto),
-> `IPROPI` termina en una resistencia de 3.92 kOhm a GND y **no llega a ninguna entrada
-> analogica del ESP32-S3**; `nFAULT` tampoco esta conectado. Con ese cableado, los puntos 1,
-> 2 y 4 no se pueden implementar y `/corriente` solo podria publicar la lectura del ACS725
-> del riel principal, no la corriente por motor. Hay que verificarlo contra el esquematico de
-> la Revision A antes de planear el firmware de stall. Ver
-> [[Fanout y definicion de pines]].
+El DRV8874 limita la corriente por si mismo con ITRIP ≈ 3.06 A (IPROPI a 2.4 kΩ) y reintento
+automatico. El firmware suma un limite propio sobre la corriente total de VM medida por el ACS725:
+si la media de 100 ms supera `motor.i_limit_a` (2.0 A por defecto), la tarea de corriente baja nSLEEP
+directamente y deja la placa en HALT enclavado ([README del firmware][fw], seccion Seguridad).
 
 ---
 
-## 7. Estado y pendientes
+## 7. Estado
 
-| Item | Estado |
+| Item | Estado | Evidencia |
+|---|---|---|
+| micro-ROS compilando para el ESP32-S3 | ✅ | `orca_usb` y `orca_wifi` compilan ([fw]) |
+| Estructura de nodo definida | ✅ | Nodo `/orca_board`, 13 handles en el executor |
+| Publicacion y suscripcion de topicos | ✅ | Todos los topicos probados el 26-nov ([fw]) |
+| Validacion sobre hardware real | ✅ | Placa Rev A por USB; validacion en SWARM por Wi-Fi con una Raspberry Pi 5 ([[Parte 4 Integracion validacion y documentacion]]) |
+
+## 8. Otros firmwares del repositorio
+
+| Firmware | Uso |
 |---|---|
-| micro-ROS compilando sobre ESP-IDF | por confirmar y documentar aqui |
-| Estructura de nodo definida | definida en [[Arquitectura ROS 2]] |
-| Publicacion y suscripcion de topicos de prueba | pendiente, es lo que separa el nivel Bueno del Excelente |
-| Validacion sobre hardware real | Entrega 3, depende de la llegada de la Rev A |
+| [`bringup_hello`][hello] | Primer arranque: modelo, flash, MAC y uptime por USB |
+| [`perif_test`][perif] | Prueba de perifericos de solo lectura |
+| [`wifi_telemetry`][wifi] | Telemetria de potencia por Wi-Fi |
+| [`orca_selftest`][self] | Autoprueba completa (8 PASS, 0 FAIL) |
+| [`orca_motor_bench`][bench] | Banco de motores con panel web |
+| [`orca_gesture_imu`][gimu], [`orca_gesture_arm`][garm] | Ejemplos del brazo por gestos (BNO085 y servos) |
 
-Para cerrar este criterio al nivel Excelente hace falta registrar aqui:
-
-- version de ESP-IDF y del componente micro-ROS usados,
-- comando de compilacion y salida de `idf.py build` exitosa,
-- salida de `ros2 topic list` y `ros2 topic echo` contra el nodo corriendo,
-- repositorio donde vive el firmware.
+[fw]: https://github.com/fgutep/ORCA-Board/blob/dfe509c9ac104e451487e4ffe2b012f5739a9ba6/firmware/orca_micro_ros/README.md
+[hello]: https://github.com/fgutep/ORCA-Board/blob/dfe509c9ac104e451487e4ffe2b012f5739a9ba6/Hardware/physical_debug/bringup_hello/bringup_hello.ino
+[perif]: https://github.com/fgutep/ORCA-Board/blob/dfe509c9ac104e451487e4ffe2b012f5739a9ba6/Hardware/physical_debug/perif_test/perif_test.ino
+[wifi]: https://github.com/fgutep/ORCA-Board/blob/dfe509c9ac104e451487e4ffe2b012f5739a9ba6/Hardware/physical_debug/wifi_telemetry/wifi_telemetry.ino
+[self]: https://github.com/fgutep/ORCA-Board/blob/dfe509c9ac104e451487e4ffe2b012f5739a9ba6/Hardware/physical_debug/orca_selftest/orca_selftest.ino
+[bench]: https://github.com/fgutep/ORCA-Board/blob/dfe509c9ac104e451487e4ffe2b012f5739a9ba6/Hardware/physical_debug/orca_motor_bench/src/main.cpp
+[gimu]: https://github.com/fgutep/ORCA-Board/blob/dfe509c9ac104e451487e4ffe2b012f5739a9ba6/examples/orca_gesture_imu/src/main.cpp
+[garm]: https://github.com/fgutep/ORCA-Board/blob/dfe509c9ac104e451487e4ffe2b012f5739a9ba6/examples/orca_gesture_arm/orca_gesture_arm.ino

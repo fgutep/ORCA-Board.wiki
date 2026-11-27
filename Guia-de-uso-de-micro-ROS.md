@@ -1,8 +1,10 @@
 # Guia de uso de micro-ROS
 
-Como instalar, compilar y correr el stack de micro-ROS que usa ORCA-Board. Esta pagina es
-operativa: dice que hacer. El porque y la estructura del nodo estan en
-[[Firmware base micro-ROS]], y la interfaz de topicos en [[Arquitectura ROS 2]].
+Como compilar, flashear y operar el nodo micro-ROS de ORCA-Board. Esta pagina es operativa: dice
+que hacer. El porque y la estructura del nodo estan en [[Firmware base micro-ROS]], y la interfaz de
+topicos en [[Arquitectura ROS 2]].
+
+Referencia completa: [`firmware/orca_micro_ros/README.md`][fw] (corte `dfe509c`).
 
 ---
 
@@ -14,262 +16,141 @@ traduzca ese protocolo a ROS 2. Eso significa mantener dos codigos que tienen qu
 juntos cada vez que cambia el hardware, y es exactamente el problema que motiva el proyecto.
 
 **micro-ROS elimina el puente.** El ESP32-S3 corre un cliente ligero (Micro XRCE-DDS) que
-habla con un **agente** en el host. El agente traduce a DDS de verdad, asi que desde el grafo
-de ROS 2 la tarjeta aparece como un nodo mas, con sus topicos, servicios y tipos estandar.
-`ros2 topic list`, `ros2 topic echo` y rviz2 funcionan sin nada adicional.
+habla con un **agente** en el host. El agente crea las entidades DDS en nombre de la placa, asi que
+desde el grafo de ROS 2 la tarjeta aparece como un nodo mas. `ros2 topic list`, `ros2 topic echo`,
+`ros2 param` y rqt funcionan sin nada adicional.
 
 ```
-  ESP32-S3                         Host (PC / Jetson / Raspberry Pi)
+  ESP32-S3                         Host (PC / Raspberry Pi 5)
  +------------------+            +---------------------+        +------------------+
- | sketch de Arduino|            | micro-ROS Agent     |        | resto de ROS 2   |
- | + libmicroros.a  |<==========>| (docker o apt)      |<======>| rviz2, Nav2, ... |
- | (cliente XRCE)   |  serie o   |                     |  DDS   |                  |
- +------------------+   Wi-Fi    +---------------------+        +------------------+
+ | nodo /orca_board |            | micro_ros_agent     |        | resto de ROS 2   |
+ | (rclc, Jazzy)    |<==========>| (Docker, jazzy)     |<======>| teleop, rqt, ... |
+ | cliente XRCE     |  USB o UDP |                     |  DDS   |                  |
+ +------------------+            +---------------------+        +------------------+
 ```
 
-Sin el agente corriendo, la tarjeta **no aparece** en el grafo. No es un fallo del firmware:
-el cliente simplemente no tiene con quien hablar.
+La placa hace ping al agente cada 500 ms. Al encontrarlo crea sus entidades; si el agente se cae,
+las destruye y vuelve a esperar. El agente se puede reiniciar sin reiniciar la placa.
 
 ---
 
-## 2. Que hay instalado
-
-Carpeta: `micro_ros_arduino/`
+## 2. Que se usa
 
 | Dato | Valor |
 |---|---|
-| Libreria | `micro_ros_arduino` |
-| Version | **2.0.8-kilted** |
-| Distribucion de ROS 2 | **Kilted Kaiju** (`kilted`) |
-| Origen | <https://github.com/micro-ROS/micro_ros_arduino> |
-| Forma de distribucion | **Precompilada**: binario estatico, no se compila desde fuente |
-
-> **Es la libreria oficial sin modificar**, no codigo propio del equipo. Lo que esta instalado
-> es la base sobre la que se escribe el nodo de ORCA-Board.
-
-### Contenido relevante
-
-| Ruta | Que es |
-|---|---|
-| `src/esp32s3/libmicroros.a` | **El binario para ESP32-S3**, 22 MB. Es el que importa para esta tarjeta |
-| `src/esp32/libmicroros.a` | Variante para ESP32 clasico |
-| `src/micro_ros_arduino.h` | Cabecera principal, define los transportes |
-| `src/rcl/`, `src/rclc/` | API de cliente de ROS 2 |
-| `src/geometry_msgs/`, `src/sensor_msgs/`, `src/std_msgs/`, `src/std_srvs/` | Cabeceras de los tipos de mensaje |
-| `examples/` | 13 ejemplos listos para compilar |
-| `available_ros2_types` | Lista de los tipos incluidos en el binario |
-| `extras/library_generation/` | Archivos `.meta` para recompilar la libreria |
-
-### Los tipos que ORCA-Board necesita ya estan incluidos
-
-Verificado contra `available_ros2_types`:
-
-| Tipo | Uso en ORCA-Board |
-|---|---|
-| `geometry_msgs/Twist` | `/cmd_vel` |
-| `std_msgs/Float32MultiArray` | `/servo_cmd` y `/corriente` |
-| `sensor_msgs/Imu` | `/imu` |
-| `sensor_msgs/JointState` | `/encoders` |
-| `sensor_msgs/BatteryState` | `/battery_state` |
-| `std_srvs/SetBool` | `/set_stall_threshold` |
-
-No hay que recompilar la libreria para la interfaz definida en [[Arquitectura ROS 2]].
+| Distribucion de ROS 2 | **Jazzy** (`/opt/ros/jazzy`). Agente y libreria deben ser de la misma |
+| Libreria | `micro_ros_platformio`, commit `cfee17f`, compilada desde fuente |
+| Plataforma | PlatformIO espressif32 6.5.0 (Arduino core 2.0.14) |
+| Agente | `microros/micro-ros-agent:jazzy` en Docker, lanzado con [`agent.sh`][agent] |
+| Mensajes propios | `can_msgs` 2.0.0 en `extra_packages/`, compilado dentro de la libreria |
+| Configuracion | [`platformio.ini`][pio] (entornos `orca_usb` y `orca_wifi`, dominio y namespace), [`colcon.meta`][colcon] (limites del RMW) |
 
 ---
 
-## 3. Instalacion
-
-### Lado tarjeta (Arduino IDE)
-
-1. Instalar el **core de Arduino para ESP32** desde el gestor de tarjetas.
-2. Copiar la carpeta `micro_ros_arduino` dentro de `Documents/Arduino/libraries/`,
-   o usar `Sketch -> Include Library -> Add .ZIP Library...` con el zip de la release.
-3. Seleccionar la tarjeta ESP32-S3 y el puerto.
-4. Abrir un ejemplo de `examples/` y compilar.
-
-> La tabla de tarjetas soportadas del README oficial menciona "ESP32 Dev Module". El ESP32-S3
-> funciona porque la libreria trae su propio `libmicroros.a` en `src/esp32s3/`, pero no esta
-> en la lista de tarjetas probadas oficialmente. Si aparece un error de enlazado, casi siempre
-> es que el core de Arduino seleccionado no corresponde al binario.
-
-### Lado host (agente)
-
-La forma mas simple es Docker. La etiqueta del agente **tiene que coincidir con la
-distribucion de la libreria**, en este caso `kilted`:
-
-Transporte serie (USB-C):
+## 3. Compilar y flashear
 
 ```bash
-docker run -it --rm -v /dev:/dev --privileged --net=host microros/micro-ros-agent:kilted serial --dev /dev/ttyACM0 -v6
+cd firmware/orca_micro_ros
+env -i HOME=$HOME PATH=$HOME/.platformio/penv/bin:/usr/bin:/bin pio run -t upload
 ```
 
-Transporte Wi-Fi (UDP):
+- **No compilar con ROS sourceado**: las variables de `/opt/ros/jazzy/setup.bash` rompen la
+  construccion de la libreria. `env -i ...` arranca un entorno limpio.
+- La primera compilacion descarga y construye micro-ROS Jazzy (~2–3 min, requiere red). Las
+  siguientes tardan ~10 s.
+- Si tras flashear la placa queda en `waiting for download` (el reset por USB no relee los straps):
 
-```bash
-docker run -it --rm --net=host microros/micro-ros-agent:kilted udp4 --port 8888 -v6
-```
-
-Reemplazar `/dev/ttyACM0` por el puerto real. En Windows el agente se corre desde WSL o desde
-la maquina Linux que hace de host ROS 2, no desde el Windows nativo.
+  ```bash
+  ~/.platformio/penv/bin/python ~/.platformio/packages/tool-esptoolpy/esptool.py \
+    --port /dev/ttyACM0 --before no_reset --after watchdog_reset chip_id
+  ```
 
 ---
 
-## 4. Transportes disponibles
+## 4. Transportes
 
-Definidos en `src/micro_ros_arduino.h`:
-
-| Funcion | Transporte | Cuando usarlo |
+| Entorno | Transporte | Agente |
 |---|---|---|
-| `set_microros_transports()` | Serie por USB | Desarrollo, bring-up y depuracion |
-| `set_microros_wifi_transports(ssid, pass, agent_ip, port)` | Wi-Fi, UDP | Operacion sobre el robot, sin cable |
-| `set_microros_native_ethernet_udp_transports(mac, client_ip, agent_ip, port)` | Ethernet | No aplica a ORCA-Board |
+| `orca_usb` (por defecto) | USB-CDC nativo del ESP32-S3 | `./agent.sh` |
+| `orca_wifi` | UDP sobre Wi-Fi, la placa se une a una red como estacion | `./agent.sh udp` |
 
-Se llama **uno solo**, al inicio de `setup()`, antes de crear el soporte.
+Wi-Fi: la red y la IP del host con el agente se pasan al compilar.
 
-> Consecuencia de hardware: usar Wi-Fi inhabilita **ADC2** en el ESP32-S3. Todo el sensado
-> analogico debe caer en ADC1. Ver [[Fanout y definicion de pines]].
-
----
-
-## 5. Estructura minima de un nodo
-
-Todos los ejemplos siguen el mismo molde. Este es el de `micro-ros_subscriber_twist`, que es
-el mas cercano a lo que necesita ORCA-Board para `/cmd_vel`:
-
-```cpp
-#include <micro_ros_arduino.h>
-#include <rcl/rcl.h>
-#include <rclc/rclc.h>
-#include <rclc/executor.h>
-#include <geometry_msgs/msg/twist.h>
-
-rcl_subscription_t subscriber;
-geometry_msgs__msg__Twist msg;
-rclc_executor_t executor;
-rcl_allocator_t allocator;
-rclc_support_t support;
-rcl_node_t node;
-
-#define RCCHECK(fn) { rcl_ret_t rc = fn; if (rc != RCL_RET_OK) { error_loop(); } }
-
-void subscription_callback(const void *msgin) {
-  const geometry_msgs__msg__Twist *m = (const geometry_msgs__msg__Twist *)msgin;
-  // aqui va la conversion a consignas de motor
-}
-
-void setup() {
-  set_microros_transports();              // 1. transporte
-  delay(2000);
-  allocator = rcl_get_default_allocator();
-  RCCHECK(rclc_support_init(&support, 0, NULL, &allocator));          // 2. soporte
-  RCCHECK(rclc_node_init_default(&node, "orca_board_node", "", &support));  // 3. nodo
-  RCCHECK(rclc_subscription_init_default(                             // 4. suscriptor
-    &subscriber, &node,
-    ROSIDL_GET_MSG_TYPE_SUPPORT(geometry_msgs, msg, Twist),
-    "cmd_vel"));
-  RCCHECK(rclc_executor_init(&executor, &support.context, 1, &allocator));  // 5. executor
-  RCCHECK(rclc_executor_add_subscription(&executor, &subscriber, &msg,
-                                         &subscription_callback, ON_NEW_DATA));
-}
-
-void loop() {
-  delay(100);
-  RCCHECK(rclc_executor_spin_some(&executor, RCL_MS_TO_NS(100)));
-}
+```bash
+env -i HOME=$HOME PATH=$HOME/.platformio/penv/bin:/usr/bin:/bin \
+  ORCA_WIFI_SSID="MiRed" ORCA_WIFI_PASS="clave" ORCA_AGENT_IP=192.168.1.50 \
+  pio run -e orca_wifi -t upload
+./agent.sh udp          # en el host con esa IP (puerto UDP 8888)
 ```
 
-Los cinco pasos son siempre los mismos: **transporte, soporte, nodo, entidades
-(publicadores, suscriptores, servicios, timers) y executor**. El `executor` hay que
-dimensionarlo con el numero total de entidades: para la interfaz completa de ORCA-Board son
-2 suscriptores, 4 publicadores, 1 servicio y al menos 1 timer, es decir **8**.
+El host y la placa deben estar en la misma red sin aislamiento de clientes. Este es el transporte
+de la validacion en SWARM con una Raspberry Pi 5 ([[Parte 4 Integracion validacion y documentacion]]).
 
-Para publicar se usa un `rcl_timer_t` con su callback, como en `micro-ros_publisher`.
+> Consecuencia de hardware: con Wi-Fi activo no se puede usar ADC2. El sensado analogico de la
+> placa esta en ADC1 (IO9). Ver [[Fanout y definicion de pines]].
 
 ---
 
-## 6. Ejemplos incluidos y para que sirve cada uno
+## 5. Comprobar que funciona
 
-| Ejemplo | Util para |
+Con el agente corriendo y la placa conectada:
+
+```bash
+source /opt/ros/jazzy/setup.bash
+ros2 node list                         # /orca_board
+ros2 topic echo /diagnostics           # estado legible de la placa
+ros2 topic hz /imu                     # 50 Hz por defecto
+ros2 param list /orca_board
+```
+
+Mover los motores y los servos:
+
+```bash
+ros2 topic pub -r 10 /motor_cmd std_msgs/msg/Float32MultiArray "{data: [20, 20]}"   # Ctrl-C: se detiene en 0.5 s
+ros2 topic pub -t 3 /servo_cmd std_msgs/msg/Float32MultiArray "{data: [90, 90, 180, 90]}"
+ros2 run teleop_twist_keyboard teleop_twist_keyboard                                # publica /cmd_vel
+ros2 topic pub -t 3 /orca/estop std_msgs/msg/Bool "{data: true}"                     # HALT enclavado
+```
+
+Los motores y los servos necesitan VBUS (J19) y VM (J20): con solo USB no se mueven. Para CAN, el PC
+necesita `sudo apt install ros-jazzy-can-msgs`.
+
+---
+
+## 6. Parametros
+
+Los 20 parametros se leen y escriben con `ros2 param` y se guardan en la flash de la placa.
+
+```bash
+ros2 param set /orca_board drive.wheel_separation 0.235   # se guarda en la placa
+ros2 param dump /orca_board > config/mi_robot.yaml        # respaldo
+ros2 param load /orca_board config/defaults.yaml          # valores de fabrica
+```
+
+Los tipos no se convierten: `drive.wheel_separation 1` falla con `Type mismatch`, hay que escribir
+`1.0`. Tabla completa de parametros, rangos y efectos en el [README del firmware][fw].
+
+---
+
+## 7. Solucion de problemas
+
+| Sintoma | Revisar |
 |---|---|
-| `micro-ros_publisher` | Molde de publicador con timer. Base de `/imu`, `/encoders`, `/corriente` y `/battery_state` |
-| `micro-ros_subscriber` | Molde de suscriptor simple |
-| `micro-ros_subscriber_twist` | **Base directa de `/cmd_vel`** |
-| `micro-ros_addtwoints_service` | Molde de servicio. Base de `/set_stall_threshold` |
-| `micro-ros_publisher_wifi` | Transporte Wi-Fi, para operacion sobre el robot |
-| `micro-ros_reconnection_example` | Reconexion cuando el agente se cae. **Importante para un robot real** |
-| `micro-ros_time_sync` | Sincronizacion de reloj con el host, necesaria para estampar `/imu` |
-| `micro-ros_tf_publisher` | Publicacion de transformadas, util si mas adelante se integra con Nav2 |
-| `micro-ros_types_handling` | Manejo de mensajes con arreglos dinamicos, como `Float32MultiArray` |
+| `ros2 node list` no muestra `/orca_board` | Agente corriendo con la etiqueta `jazzy`; puerto correcto; placa no quedo en `waiting for download` |
+| `/imu` no se ve con un suscriptor propio | `/imu` es *best effort*: suscribirse con QoS "sensor data" |
+| `orca_board: power` en WARN | Sin VBUS: normal si solo hay USB |
+| `orca_board: can` en *error passive* | No hay otro nodo en el bus, bitrate distinto o falta la tierra comun (J2 no tiene GND). Para probar sola: `can.self_test = true` |
+| No se puede flashear | El agente tiene el puerto USB abierto: cerrarlo antes |
 
 ---
 
-## 7. Comprobar que funciona
+## 8. Version anterior de esta guia
 
-Con el agente corriendo y la tarjeta conectada:
+En la Entrega 2 esta pagina describia la libreria precompilada `micro_ros_arduino` 2.0.8-kilted con
+el Arduino IDE. El firmware final usa `micro_ros_platformio` con ROS 2 Jazzy y PlatformIO; esa
+carpeta no forma parte del repositorio.
 
-```bash
-ros2 node list
-```
-
-```bash
-ros2 topic list
-```
-
-```bash
-ros2 topic echo /imu
-```
-
-Para probar el lado de comando:
-
-```bash
-ros2 topic pub --once /cmd_vel geometry_msgs/msg/Twist "{linear: {x: 0.2}, angular: {z: 0.0}}"
-```
-
-Si `ros2 node list` no muestra nada, el orden de revision es: agente corriendo, etiqueta del
-agente igual a `kilted`, puerto correcto, y la tarjeta reiniciada despues de arrancar el
-agente.
-
----
-
-## 8. Recompilar la libreria
-
-Solo hace falta si se necesitan tipos que no esten en `available_ros2_types`, o cambiar
-parametros internos del RMW (numero maximo de publicadores, tamano de los buffers, etc.).
-Esos parametros viven en los `.meta` de `extras/library_generation/`.
-
-```bash
-docker pull microros/micro_ros_static_library_builder:kilted
-```
-
-```bash
-docker run -it --rm -v $(pwd):/project --env MICROROS_LIBRARY_FOLDER=extras microros/micro_ros_static_library_builder:kilted
-```
-
-Para ORCA-Board **no es necesario**: los seis tipos de la interfaz ya vienen incluidos.
-
----
-
-## 9. Diferencia con lo que dice la propuesta
-
-| | Propuesta y Entrega 2 | Lo que esta implementado |
-|---|---|---|
-| Framework | micro-ROS sobre **ESP-IDF** | micro-ROS sobre **Arduino core** (`micro_ros_arduino`) |
-| Forma de compilacion | Desde fuente con `colcon` | Binario **precompilado** |
-
-No es un problema: el resultado para el grafo de ROS 2 es identico, y el camino de Arduino es
-mas rapido para el bring-up. Pero conviene decidir y dejar escrito cual de los dos es el
-stack oficial del proyecto, porque la rubrica de la Entrega 2 habla explicitamente de
-"compila micro-ROS en ESP-IDF". Si se queda Arduino, hay que actualizar esa redaccion.
-
-La capa HAL descrita en [[Firmware base micro-ROS]] sigue aplicando igual en los dos casos.
-
----
-
-## 10. Pendientes
-
-- Publicar el **sketch propio de ORCA-Board** en el repositorio. Lo que hay hoy en disco es la
-  libreria sin modificar, no el nodo.
-- Registrar la version del core de Arduino para ESP32 usada.
-- Dejar evidencia de ejecucion: salida de `ros2 topic list` y de un `ros2 topic echo` contra
-  el nodo. Es lo que separa el nivel Bueno del Excelente en la rubrica.
-- Decidir el transporte por defecto en operacion (serie o Wi-Fi) y fijarlo en el firmware.
+[fw]: https://github.com/fgutep/ORCA-Board/blob/dfe509c9ac104e451487e4ffe2b012f5739a9ba6/firmware/orca_micro_ros/README.md
+[agent]: https://github.com/fgutep/ORCA-Board/blob/dfe509c9ac104e451487e4ffe2b012f5739a9ba6/firmware/orca_micro_ros/agent.sh
+[pio]: https://github.com/fgutep/ORCA-Board/blob/dfe509c9ac104e451487e4ffe2b012f5739a9ba6/firmware/orca_micro_ros/platformio.ini
+[colcon]: https://github.com/fgutep/ORCA-Board/blob/dfe509c9ac104e451487e4ffe2b012f5739a9ba6/firmware/orca_micro_ros/colcon.meta

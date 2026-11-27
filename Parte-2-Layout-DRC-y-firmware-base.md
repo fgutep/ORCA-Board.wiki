@@ -51,7 +51,27 @@ segundo tramo del proyecto durante la semana de receso.
 | Fanout y definicion de pines | 15 | Sin asignacion | Asignacion parcial | Fanout completo y coherente con esquematico | Fanout validado contra perifericos (UART, CAN, I2C) |
 | Cotizacion y orden de compra | 15 | Sin cotizacion | Cotizacion preliminar | Cotizacion final mas sustrato seleccionado | Orden emitida con fecha de entrega confirmada dentro del receso, ensamblaje SMD de poderse |
 
-## Estado al cierre de la semana 8
+## Estado real de cada criterio (corte `dfe509c`, 26-nov-2026)
+
+| Criterio | Estado | Evidencia |
+|---|---|---|
+| Layout PCB (4 capas) | ✅ | Dos placas de 4 capas (JLC04161H-3313) fabricadas y operativas: control de 85 x 72 mm y potencia de 77.50 x 52.02 mm. Ver [[Layout PCB 4 capas]] |
+| DRC y cumplimiento de fabricante | ✅ | Potencia: [`DRC.rpt`][drc-pot] regenerado el 26-nov sobre el diseno fabricado, 0 violaciones y 0 pads sin conectar. Control: sin errores de potencia, 4 `hole_clearance` propios de la huella USB-C ([07][d07]). Reglas por placa en [[DRC y cumplimiento de fabricante]] |
+| Firmware base (micro-ROS) | ✅ | Nodo `/orca_board` (ROS 2 Jazzy) que publica y se suscribe a topicos, probado en la placa el 26-nov ([firmware][fw]). Ver [[Firmware base micro-ROS]] |
+| Fanout y definicion de pines | ✅ | Fanout completo confirmado contra el netlist de la Rev A y validado contra I2C, CAN y ADC1 en la autoprueba. Ver [[Fanout y definicion de pines]] |
+| Cotizacion y orden de compra | ✅ | Archivos de fabricacion y BOM/CPL en el repositorio; placas recibidas ensambladas el 10-nov. Ver [[Cotizacion y orden de compra]] |
+
+Decisiones que se apartaron del plan de esta entrega:
+
+| Decision | Motivo |
+|---|---|
+| Placa de potencia pedida con ensamblaje de JLCPCB, no como PCB desnuda | Motivo no documentado en el repositorio |
+| micro-ROS sobre PlatformIO (Arduino core sobre ESP-IDF 4.4) con `micro_ros_platformio`, no ESP-IDF puro | Motivo no documentado en el repositorio |
+| Archivos de fabricacion finales del 9-oct (control) y 13-oct (potencia) | Las fechas de la propuesta se usaron como referencia para planear el inicio de las pruebas |
+
+## Registro historico: estado al cierre de la semana 8
+
+Tabla tal como se presento el 5 de octubre de 2026. El estado vigente es el de la seccion anterior.
 
 | Item | Estado |
 |---|---|
@@ -72,3 +92,9 @@ segundo tramo del proyecto durante la semana de receso.
 | Re-simular el lazo del LM5175 con el ESR real de C_out | Luis Angel Aristizabal | Semana de receso |
 | Emitir ordenes: PCB de potencia y PCBA de la placa logica | Todos | Semana de receso |
 | Preparar piezas THT y banco de pruebas para verificacion | Todos | Semana 9 |
+
+La verificacion de la Revision A continua en [[Parte 3 Verificacion Revision A]].
+
+[drc-pot]: https://github.com/fgutep/ORCA-Board/blob/dfe509c9ac104e451487e4ffe2b012f5739a9ba6/Hardware-Potencia/DRC.rpt
+[d07]: https://github.com/fgutep/ORCA-Board/blob/dfe509c9ac104e451487e4ffe2b012f5739a9ba6/Hardware/physical_debug/07_revision_potencia.md
+[fw]: https://github.com/fgutep/ORCA-Board/blob/dfe509c9ac104e451487e4ffe2b012f5739a9ba6/firmware/orca_micro_ros/README.md

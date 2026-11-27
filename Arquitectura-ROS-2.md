@@ -8,6 +8,42 @@ y aparece en el grafo de ROS 2 como un nodo mas, sin puente externo.
 
 ---
 
+## 0. Interfaz implementada en el firmware final
+
+El firmware [`firmware/orca_micro_ros`][fw] (v1.1.0, ROS 2 Jazzy, corte `dfe509c`) implementa el
+nodo **`/orca_board`**, que ajusta el ejemplo de la propuesta al hardware de la Rev A:
+
+| Direccion | Topico | Tipo | Hardware |
+|---|---|---|---|
+| Publica | `/battery_state` | `sensor_msgs/BatteryState` | INA226 (VBUS) y ACS725 (corriente de VM) |
+| Publica | `/imu` | `sensor_msgs/Imu` | BNO085, 50 Hz configurable |
+| Publica | `/diagnostics` | `diagnostic_msgs/DiagnosticArray` | Estado de power, motors, servos, imu, system y can |
+| Publica | `/can_rx` | `can_msgs/Frame` | TWAI + SN65HVD230 en J2 |
+| Suscribe | `/cmd_vel` | `geometry_msgs/Twist` | Traccion diferencial hacia M1/M2 |
+| Suscribe | `/motor_cmd` | `std_msgs/Float32MultiArray` | Duty directo de M1 y M2 |
+| Suscribe | `/servo_cmd` | `std_msgs/Float32MultiArray` | Grados por canal del PCA9685 |
+| Suscribe | `/orca/estop` | `std_msgs/Bool` | HALT enclavado |
+| Suscribe | `/can_tx` | `can_msgs/Frame` | Tramas hacia J2 |
+| Parametros | 20 parametros ROS 2 | — | Configuracion persistente en NVS (reemplaza al servicio `/set_stall_threshold`: el umbral es `motor.i_limit_a`) |
+
+Cambios frente al ejemplo de la propuesta:
+
+| Propuesta | Implementado | Motivo |
+|---|---|---|
+| `/orca_board_node` | `/orca_board` | Nombre del firmware final |
+| `/corriente` por motor | Corriente total de VM en `/battery_state` | IPROPI fija el ITRIP del driver en la Rev A ([[Fanout y definicion de pines]]) |
+| `/encoders` por PCNT | Encoders como sensores I2C en J14–J17 | Decision de diseno; el topico se suma con el sensor elegido |
+| `/set_stall_threshold` | Parametro `motor.i_limit_a` | Parametros ROS 2 persistentes |
+| — | `/diagnostics`, `/motor_cmd`, `/orca/estop`, `/can_rx`, `/can_tx` | Agregados para operacion segura y el puente CAN |
+
+![rqt_graph del sistema][graph]
+
+Grafo exportado sobre el firmware real con nodos de ejemplo del host ([`docs/img/`][img]).
+
+Las secciones siguientes conservan la arquitectura de referencia de la propuesta.
+
+---
+
 ## 1. Topologia
 
 ![Arquitectura de nodos y topicos ROS 2](assets/arquitectura-ros2.png)
@@ -111,4 +147,8 @@ En ambos casos hace falta un **agente micro-ROS** corriendo en el host ROS 2.
 
 ## 6. Implementacion
 
-Estructura del firmware y capa HAL en [[Firmware base micro-ROS]].
+Estructura del firmware en [[Firmware base micro-ROS]] y uso en [[Guia de uso de micro-ROS]].
+
+[fw]: https://github.com/fgutep/ORCA-Board/blob/dfe509c9ac104e451487e4ffe2b012f5739a9ba6/firmware/orca_micro_ros/README.md
+[img]: https://github.com/fgutep/ORCA-Board/tree/dfe509c9ac104e451487e4ffe2b012f5739a9ba6/firmware/orca_micro_ros/docs/img
+[graph]: https://raw.githubusercontent.com/fgutep/ORCA-Board/dfe509c9ac104e451487e4ffe2b012f5739a9ba6/firmware/orca_micro_ros/docs/img/rqt_graph_sistema.png

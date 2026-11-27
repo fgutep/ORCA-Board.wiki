@@ -16,10 +16,22 @@ ensamblaje SMD de poderse.**
 **JLCPCB**, con stackup JLC04161H-3313 de 4 capas. Ver
 [[DRC y cumplimiento de fabricante]].
 
-| Placa | Tipo de pedido |
+| Placa | Tipo de pedido planeado (semana 8) | Pedido final |
+|---|---|---|
+| Placa de potencia | PCB desnuda (ensamblaje en laboratorio) | **PCBA de JLCPCB** ([`jlcpcb.zip`][jlc-pot]: gerbers, BOM y CPL del 13-oct) |
+| Placa logica | PCBA completa (SMD automatico en JLCPCB) | **PCBA de JLCPCB** (gerbers de [`Quote_fab/`][quote] del 9-oct) |
+
+## Estado de la orden
+
+| | |
 |---|---|
-| Placa de potencia | **PCB desnuda** (ensamblaje en laboratorio) |
-| Placa logica | **PCBA completa** (SMD automatico en JLCPCB) |
+| Estado | ✅ **Orden emitida y recibida.** Las dos placas llegaron ensambladas; el bring-up empezo el 10 de noviembre de 2026 ([control][hw-dbg], [potencia][pot-dbg]) |
+| Evidencia | Placas fisicas en el laboratorio y archivos de fabricacion versionados en el repositorio |
+| Archivos de fabricacion | Control: [`Hardware/Quote_fab/`][quote], `.gbrjob` del 9-oct. Potencia: [`Hardware-Potencia/jlcpcb/`][jlc-dir], 13-oct |
+| Posventa | Reclamo a JLCPCB por el LM5175 de la Placa 1, abierto el 10-nov ([`03_reclamo_jlcpcb.md`][p03]) |
+
+Las secciones 2 a 5 conservan la cotizacion de componentes de la semana 8 como registro del
+presupuesto.
 
 ---
 
@@ -153,26 +165,33 @@ PCB ya incluye margen para una **Revision B**.
 
 ## 6. Cronologia de la orden
 
-| Hito | Fecha comprometida | Estado |
-|---|---|---|
-| Cerrar DRC y DFM, congelar Rev A | 25/09/2026 | comprometido |
-| Exportar Gerber, BOM y CPL, validar vista previa | 25/09/2026 | comprometido |
-| Emitir orden de la PCB de potencia | Semana de receso (28 sep a 3 oct) | comprometido |
-| Emitir orden de PCBA de la placa logica | Semana de receso | comprometido |
-| Manufactura y envio de la Rev A | Durante el receso | depende del fabricante |
-| Recepcion de la Rev A | Semana 9 | depende del fabricante |
+Las fechas de la semana 8 se fijaron como referencia para planear cuando iniciar las pruebas. Las
+fechas reales salen de los archivos y del `git log` del repositorio.
+
+| Hito | Fecha de referencia | Fecha real | Fuente |
+|---|---|---|---|
+| Cerrar DRC y DFM, congelar Rev A de control | 25/09/2026 | 7-oct-2026 | commit `98bd294` |
+| Gerbers finales de control | 25/09/2026 | 9-oct-2026 | [`ORCA-BOARD-job.gbrjob`][gbrjob] |
+| Gerbers, BOM y CPL de potencia | 25/09/2026 | 13-oct-2026 | [`jlcpcb.zip`][jlc-pot] |
+| Recepcion de la Rev A e inicio del bring-up | Semana 9 | 10-nov-2026 | [control][hw-dbg], [potencia][pot-dbg] |
 
 ---
 
-## 7. Evidencia a guardar
+## 7. Evidencia de la orden
 
-Para sostener el nivel Excelente, la rubrica pide **fecha de entrega confirmada dentro del
-receso**. Hay que archivar:
+| Evidencia | Donde |
+|---|---|
+| Archivos enviados a fabricacion | [`Hardware/Quote_fab/`][quote], [`Hardware-Potencia/jlcpcb/`][jlc-dir] |
+| Recepcion de las placas ensambladas | Bring-up del 10-nov ([control][hw-dbg], [potencia][pot-dbg]) |
+| Comunicacion con el fabricante | Reclamo de posventa del 10-nov ([`03_reclamo_jlcpcb.md`][p03]) |
 
-1. Numero de orden de JLCPCB de cada placa.
-2. Captura de la confirmacion con fecha estimada de despacho.
-3. Guia de envio y transportadora.
-4. Cotizacion final con el cargo Extended y el setup de PCBA ya resueltos.
+La recepcion de las placas en el laboratorio es la evidencia empirica de la orden. Ver tambien
+[[Riesgos y contingencias]] (R1).
 
-Esta misma evidencia es la que activa, si hace falta, la clausula de continuidad por riesgo
-externo R1 (atraso de fabricante o envio). Ver [[Riesgos y contingencias]].
+[jlc-pot]: https://github.com/fgutep/ORCA-Board/blob/dfe509c9ac104e451487e4ffe2b012f5739a9ba6/Hardware-Potencia/jlcpcb.zip
+[jlc-dir]: https://github.com/fgutep/ORCA-Board/tree/dfe509c9ac104e451487e4ffe2b012f5739a9ba6/Hardware-Potencia/jlcpcb
+[quote]: https://github.com/fgutep/ORCA-Board/tree/dfe509c9ac104e451487e4ffe2b012f5739a9ba6/Hardware/Quote_fab
+[gbrjob]: https://github.com/fgutep/ORCA-Board/blob/dfe509c9ac104e451487e4ffe2b012f5739a9ba6/Hardware/Quote_fab/ORCA-BOARD-job.gbrjob
+[hw-dbg]: https://github.com/fgutep/ORCA-Board/blob/dfe509c9ac104e451487e4ffe2b012f5739a9ba6/Hardware/physical_debug/README.md
+[pot-dbg]: https://github.com/fgutep/ORCA-Board/blob/dfe509c9ac104e451487e4ffe2b012f5739a9ba6/Hardware-Potencia/physical_debug/README.md
+[p03]: https://github.com/fgutep/ORCA-Board/blob/dfe509c9ac104e451487e4ffe2b012f5739a9ba6/Hardware-Potencia/physical_debug/03_reclamo_jlcpcb.md
