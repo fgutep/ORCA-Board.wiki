@@ -107,7 +107,7 @@ a mano:
 - 4x B4B-EH-A 1x4P (canales I2C del mux, J14–J17)
 - 5x headers de 3 pines 2.54 mm
 - 1x B2B-EH 1x2P
-- 2x bornera de motor (J3, J4; huella Phoenix MPT de 2.54 mm en el PCB, WJ127 de 5.0 mm en la BOM)
+- 2x bornera de motor (J3, J4)
 - 1x B2B-ZR 1x2P
 
 Esto es parte del punto "preparar piezas THT y banco de pruebas" de los proximos pasos de la

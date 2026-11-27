@@ -134,7 +134,7 @@ Asignacion completa de pines en [[Fanout y definicion de pines]].
 |---|---|---|---|
 | J19 | XT60-F | 1 | VBUS (bateria 2S–6S) |
 | J20 | XT60-F | 1 | VM (riel de motores desde la placa de potencia) |
-| J3, J4 | Bornera de 2 polos (huella Phoenix MPT de 2.54 mm en el PCB; la BOM lista WJ127 de 5.0 mm) | 2 | Salidas de motor M1 y M2 |
+| J3, J4 | Bornera de 2 polos | 2 | Salidas de motor M1 y M2 |
 | J14 a J17 | B4B-EH-A 1x4P, 2.5 mm | 4 | Canales CH0–CH3 del TCA9548A (J14/J15 a 5 V, J16/J17 a 3.3 V); sensores I2C y encoders |
 | J6 a J10 | Header 1x3P 2.54 mm | 5 | Servos: LED0–LED4 del PCA9685 (GND, 5V_SERVOS, PWM) |
 | J5 | B2B-EH 1x2P, 2.5 mm | 1 | UART 1 hacia computo auxiliar |

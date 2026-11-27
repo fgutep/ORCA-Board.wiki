@@ -193,7 +193,7 @@ Los circuitos integrados son el 73 % del costo. Las 5 lineas mas caras suman el 
 | B4B-EH-A(LF)(SN) | THT 1x4P, 2.5 mm | C160258 | 4 | J14–J17: canales CH0–CH3 del TCA9548A (sensores I2C y encoders) |
 | 2.54-1*3PPin | THT 1x3P, 2.54 mm | C49257 | 5 | J6–J10: servos (LED0–LED4 del PCA9685) |
 | B2B-EH(LF)(SN) | THT 1x2P, 2.5 mm | C265281 | 1 | J5: UART 1 |
-| WJ127-5.0-02P-14-00A | THT 2P, 5.0 mm | C3703 | 2 | J3, J4: salidas de motor (la huella del PCB es Phoenix MPT de 2.54 mm) |
+| WJ127-5.0-02P-14-00A | THT 2P, 5.0 mm | C3703 | 2 | J3, J4: salidas de motor |
 | B2B-ZR(LF)(SN) | THT 1x2P, 1.5 mm | C158011 | 1 | J2: CAN |
 | USB4105-GF-A-060 | SMD USB-C, angulo recto | C3025063 | 1 | USB-C de programacion y alimentacion |
 
@@ -246,22 +246,6 @@ contingencia no hizo falta. Proximo paso: agregar la columna de alternativas a l
 > el CPL de la placa de potencia estan en [`Hardware-Potencia/jlcpcb/production_files/`][pot-prod]
 > ([[BOM de la placa de potencia]]).
 
----
-
-## 6. Observaciones del cruce BOM / KiCad
-
-Al casar el carrito con el esquematico y con el bring-up quedaron estas diferencias a tener en cuenta
-al leer la BOM:
-
-| Elemento | En la BOM / carrito | En KiCad o en el bring-up |
-|---|---|---|
-| J3, J4 | Borne WJ127-5.0 (paso de 5.0 mm) | Huella Phoenix MPT de 2.54 mm |
-| D_2 (B340) | B340A-E3/61T, encapsulado SMA | Huella D_SMC |
-| Condensadores de VBUS | Cin1 y otros de 10 uF y los de 22 uF del buck son de 25 V; los bulk de 100 uF son de 63 V | Tension nominal de VBUS por revisar contra el margen de cada condensador |
-| R6 | 680 Ω | El bring-up registra que se monto 0 Ω |
-| D1 (LED) | Presente en la BOM | El bring-up registra D1 sin poblar ([`physical_debug`][hw-dbg]) |
-
-Estas observaciones se resuelven al sincronizar la BOM y las huellas en la siguiente revision.
 
 [bom-csv]: https://github.com/fgutep/ORCA-Board/blob/f16467104bf1d58d64501bef024676ff70e74231/Hardware/BOM-ORCA-BOARD-control.csv
 [pot-prod]: https://github.com/fgutep/ORCA-Board/blob/f16467104bf1d58d64501bef024676ff70e74231/Hardware-Potencia/jlcpcb/production_files
