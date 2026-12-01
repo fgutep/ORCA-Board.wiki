@@ -166,10 +166,10 @@ prueba. Las fechas reales salen del `git log` de `main` y de los documentos de b
 [gbrjob]: https://github.com/fgutep/ORCA-Board/blob/f16467104bf1d58d64501bef024676ff70e74231/Hardware/Quote_fab/ORCA-BOARD-job.gbrjob
 [jlc-pot]: https://github.com/fgutep/ORCA-Board/blob/f16467104bf1d58d64501bef024676ff70e74231/Hardware-Potencia/jlcpcb.zip
 [hw-dbg]: https://github.com/fgutep/ORCA-Board/blob/f16467104bf1d58d64501bef024676ff70e74231/Hardware/physical_debug/README.md
-[pot-dbg]: https://github.com/fgutep/ORCA-Board/blob/f16467104bf1d58d64501bef024676ff70e74231/Hardware-Potencia/physical_debug/README.md
+[pot-dbg]: https://github.com/fgutep/ORCA-Board/blob/4bdcc963c6be39283b8cc23248df4234750d27cf/Hardware-Potencia/physical_debug/README.md
 [d09]: https://github.com/fgutep/ORCA-Board/blob/f16467104bf1d58d64501bef024676ff70e74231/Hardware/physical_debug/09_autoprueba.md
 [d11]: https://github.com/fgutep/ORCA-Board/blob/f16467104bf1d58d64501bef024676ff70e74231/Hardware/physical_debug/11_ensayo_motores_N20_Faulhaber.md
 [pausa]: https://github.com/fgutep/ORCA-Board/blob/f16467104bf1d58d64501bef024676ff70e74231/simulacion/rev2/ESTADO_PAUSA.md
-[reg]: https://github.com/fgutep/ORCA-Board/blob/f16467104bf1d58d64501bef024676ff70e74231/Hardware-Potencia/pruebas_carga/registro.md
+[reg]: https://github.com/fgutep/ORCA-Board/blob/4bdcc963c6be39283b8cc23248df4234750d27cf/Hardware-Potencia/pruebas_carga/registro.md
 [ex]: https://github.com/fgutep/ORCA-Board/blob/f16467104bf1d58d64501bef024676ff70e74231/examples/README.md
 [fw]: https://github.com/fgutep/ORCA-Board/blob/f16467104bf1d58d64501bef024676ff70e74231/firmware/orca_micro_ros/README.md

@@ -85,7 +85,7 @@ pico en boost) con hiccup (MODE = CCM con hiccup habilitado), y UVLO por EN en V
 [ex]: https://github.com/fgutep/ORCA-Board/blob/f16467104bf1d58d64501bef024676ff70e74231/examples/README.md
 [readme]: https://github.com/fgutep/ORCA-Board/blob/f16467104bf1d58d64501bef024676ff70e74231/README.md
 [termo]: https://raw.githubusercontent.com/fgutep/ORCA-Board/f16467104bf1d58d64501bef024676ff70e74231/docs/img/termografia.jpg
-[pot-dbg]: https://github.com/fgutep/ORCA-Board/blob/f16467104bf1d58d64501bef024676ff70e74231/Hardware-Potencia/physical_debug/README.md
+[pot-dbg]: https://github.com/fgutep/ORCA-Board/blob/4bdcc963c6be39283b8cc23248df4234750d27cf/Hardware-Potencia/physical_debug/README.md
 [p01]: https://github.com/fgutep/ORCA-Board/blob/f16467104bf1d58d64501bef024676ff70e74231/Hardware-Potencia/physical_debug/01_diagnostico_placa1.md
 [p02]: https://github.com/fgutep/ORCA-Board/blob/f16467104bf1d58d64501bef024676ff70e74231/Hardware-Potencia/physical_debug/02_protocolo_bringup.md
-[reg]: https://github.com/fgutep/ORCA-Board/blob/f16467104bf1d58d64501bef024676ff70e74231/Hardware-Potencia/pruebas_carga/registro.md
+[reg]: https://github.com/fgutep/ORCA-Board/blob/4bdcc963c6be39283b8cc23248df4234750d27cf/Hardware-Potencia/pruebas_carga/registro.md

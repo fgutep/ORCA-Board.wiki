@@ -169,12 +169,12 @@ Comportamientos caracterizados:
 
 - Zona de transicion: con Vout/Vin entre ≈ 1.0 y 1.2 el convertidor corta (≈ 4.8 A a 12 → 12 V,
   2.75–3 A a 22.2 → 25 V). Fuera de esa zona entrega hasta 198.7 W sin cortes. Causa probable:
-  sensado de corriente o compensacion de pendiente (P6, P17).
+  sensado de corriente sin toma Kelvin en R12 (P6).
 - Limite termico: Q3/Q4 (pierna de boost) son el punto caliente: 71 °C a 60 W en regimen, 180 °C a
   200 W. Potencia continua practica sin disipador: **≈ 120 W**.
-- Falla transitoria de EN el 23-nov (fuga de ≈ 90 µA), recuperada sola el 24-nov.
+- Los apagados del 23-nov fueron transitorios: la placa volvio a funcionar el 24-nov sin intervencion. La Placa 2 esta sana y no se asocian al layout.
 
-### Lecciones de layout ([`04_falla_placa2_y_mejoras.md`][p04], §4)
+### Lecciones de layout ([`04_falla_placa2_y_mejoras.md`][p04], §3)
 
 | Elemento | Placa fabricada | Recomendacion del datasheet / regla del proyecto |
 |---|---|---|
@@ -189,8 +189,8 @@ Comportamientos caracterizados:
 [p01]: https://github.com/fgutep/ORCA-Board/blob/f16467104bf1d58d64501bef024676ff70e74231/Hardware-Potencia/physical_debug/01_diagnostico_placa1.md
 [p02]: https://github.com/fgutep/ORCA-Board/blob/f16467104bf1d58d64501bef024676ff70e74231/Hardware-Potencia/physical_debug/02_protocolo_bringup.md
 [p03]: https://github.com/fgutep/ORCA-Board/blob/f16467104bf1d58d64501bef024676ff70e74231/Hardware-Potencia/physical_debug/03_reclamo_jlcpcb.md
-[p04]: https://github.com/fgutep/ORCA-Board/blob/f16467104bf1d58d64501bef024676ff70e74231/Hardware-Potencia/physical_debug/04_falla_placa2_y_mejoras.md
-[pot-dbg]: https://github.com/fgutep/ORCA-Board/blob/f16467104bf1d58d64501bef024676ff70e74231/Hardware-Potencia/physical_debug/README.md
+[p04]: https://github.com/fgutep/ORCA-Board/blob/4bdcc963c6be39283b8cc23248df4234750d27cf/Hardware-Potencia/physical_debug/04_falla_placa2_y_mejoras.md
+[pot-dbg]: https://github.com/fgutep/ORCA-Board/blob/4bdcc963c6be39283b8cc23248df4234750d27cf/Hardware-Potencia/physical_debug/README.md
 [d11]: https://github.com/fgutep/ORCA-Board/blob/f16467104bf1d58d64501bef024676ff70e74231/Hardware/physical_debug/11_ensayo_motores_N20_Faulhaber.md
 [rev2]: https://github.com/fgutep/ORCA-Board/blob/f16467104bf1d58d64501bef024676ff70e74231/simulacion/rev2/README_rev2.md
 [res]: https://github.com/fgutep/ORCA-Board/blob/f16467104bf1d58d64501bef024676ff70e74231/simulacion/rev2/RESULTADOS_Sim_Rev2.md

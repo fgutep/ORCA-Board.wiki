@@ -36,4 +36,4 @@ de potencia tienen pagina propia: [[Pruebas de carga de la placa de potencia]].
 | **Potencia** (LM5175) | Placa 1: LM5175 con la etapa BOOT2/SW2 danada de fabrica, reclamo abierto a JLCPCB. Placa 2: regula en las cuatro esquinas de diseno, hasta **198.7 W**, soak de 10 min a 59.5 W. La Placa 2 alimento VM de la placa de control en el ensayo de motores del 20-nov. MOSFET de potencia montados: BUK9Y3R5-40E |
 
 [hw-dbg]: https://github.com/fgutep/ORCA-Board/blob/f16467104bf1d58d64501bef024676ff70e74231/Hardware/physical_debug/README.md
-[pot-dbg]: https://github.com/fgutep/ORCA-Board/blob/f16467104bf1d58d64501bef024676ff70e74231/Hardware-Potencia/physical_debug/README.md
+[pot-dbg]: https://github.com/fgutep/ORCA-Board/blob/4bdcc963c6be39283b8cc23248df4234750d27cf/Hardware-Potencia/physical_debug/README.md

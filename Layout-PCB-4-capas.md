@@ -105,7 +105,7 @@ Leyendo el render superior, el flujo de potencia va de izquierda a derecha:
 
 ### Lecciones de la verificacion
 
-Las pruebas de la Rev A dejaron medidas concretas del entorno del LM5175 ([`04_falla_placa2_y_mejoras.md`][p04], §4):
+Las pruebas de la Rev A dejaron medidas concretas del entorno del LM5175 ([`04_falla_placa2_y_mejoras.md`][p04], §3):
 
 | Elemento | Distancia a U1 en la placa fabricada | Objetivo para la Rev 2 |
 |---|---|---|
@@ -186,5 +186,5 @@ POWER_HI de 0.3 mm ([REPORTE][rep-drc], §3).
 [rep-drc]: https://github.com/fgutep/ORCA-Board/blob/f16467104bf1d58d64501bef024676ff70e74231/Hardware-Potencia/REPORTE_DRC_Potencia.md
 [drc-pot]: https://github.com/fgutep/ORCA-Board/blob/f16467104bf1d58d64501bef024676ff70e74231/Hardware-Potencia/DRC.rpt
 [edge-pot]: https://github.com/fgutep/ORCA-Board/blob/f16467104bf1d58d64501bef024676ff70e74231/Hardware-Potencia/jlcpcb/gerber/ORCA-BOARD-EdgeCuts.gbr
-[p04]: https://github.com/fgutep/ORCA-Board/blob/f16467104bf1d58d64501bef024676ff70e74231/Hardware-Potencia/physical_debug/04_falla_placa2_y_mejoras.md
+[p04]: https://github.com/fgutep/ORCA-Board/blob/4bdcc963c6be39283b8cc23248df4234750d27cf/Hardware-Potencia/physical_debug/04_falla_placa2_y_mejoras.md
 [d07]: https://github.com/fgutep/ORCA-Board/blob/f16467104bf1d58d64501bef024676ff70e74231/Hardware/physical_debug/07_revision_potencia.md

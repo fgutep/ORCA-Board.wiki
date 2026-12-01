@@ -31,8 +31,8 @@ raiz** (bueno), **plan de correccion con criterio go/no-go para Rev. B** (excele
 | # | Hallazgo | Causa raiz | Fuente |
 |---|---|---|---|
 | P-a | Placa 1: salida ≈ 3 V, rafagas a ~21 kHz | LM5175 con la etapa BOOT2/SW2 danada (BOOT2–SW2 = 28 Ω); la Placa 2 del mismo pedido es sana, lo que descarta el diseno | [01][p01] |
-| P-b | Placa 2: apagados el 23-nov | Fuga transitoria en el pin EN (≈ 90 µA); la placa volvio a funcionar el 24-nov. Hipotesis principal: layout del entorno del LM5175 (componentes a 16–29 mm de U1) | [04][p04] |
-| P-c | Corte en la zona de transicion (Vout/Vin ≈ 1.0–1.2) | Probable sensado de corriente (CS no Kelvin) o compensacion de pendiente (C6 = 270 pF frente a ≈ 376 pF) | [04][p04], [registro][reg] |
+| P-b | Placa 2: apagados el 23-nov | Transitorios: la placa volvio a funcionar el 24-nov sin intervencion y opera con normalidad. La Placa 2 esta sana; no indican dano del LM5175 ni se asocian al layout | [04][p04] |
+| P-c | Corte en la zona de transicion (Vout/Vin ≈ 1.0–1.2) | Probable sensado de corriente: R9/R10 no toman la señal en Kelvin desde los pads de R12 (P6) | [04][p04], [registro][reg] |
 | P-d | Q3/Q4 a 142–180 °C a 200 W | Disipacion de la pierna de boost sin disipador; continuo practico ≈ 120 W | [04][p04] |
 | P-e | MOSFET montado distinto al del esquematico | Simbolo `PSMN3R2-40YLD`; en la placa estan los BUK9Y3R5-40E (marcado 93E540). Resuelto en documentacion: el KiCad declara BUK9Y3R5-40E desde `14a3aea` | [02][p02], [kicad_sch][sch] |
 
@@ -56,10 +56,9 @@ raiz** (bueno), **plan de correccion con criterio go/no-go para Rev. B** (excele
 
 ### Rev 2 de la placa de potencia
 
-Entorno del LM5175 (P1–P18 de [`04_falla_placa2_y_mejoras.md`][p04]): acercar U1 a Q1–Q4 por debajo
+Entorno del LM5175 (P1–P16 y P18 de [`04_falla_placa2_y_mejoras.md`][p04]): acercar U1 a Q1–Q4 por debajo
 de 10 mm, C11 a menos de 2 mm de VCC, bootstrap pegado a BOOT/SW, C_EN en el pin EN, Kelvin en R12,
-resistencias de gate y snubbers opcionales, test points, R1 de 2.2–4.7 Ω, compensacion de pendiente
-(P17) y mejora termica de Q3/Q4 (P18).
+resistencias de gate y snubbers opcionales, test points, R1 de 2.2–4.7 Ω y mejora termica de Q3/Q4 (P18).
 
 Proteccion de sistema (secciones 3 y 4 de [`RESULTADOS_Sim_Rev2.md`][res]): Q5 SiRS4401DP de
 polaridad (aprobado por simulacion), F1 0456025.ER (aprobado por simulacion), interruptor de salida
@@ -77,7 +76,7 @@ en curso.
 | Placa | Propuesta | Criterio |
 |---|---|---|
 | **Control** | **GO para la Rev A** como placa de trabajo. Rev B como iteracion de mejora con B1–B9 | La Rev A funciona con los retrabajos documentados: autoprueba 8/8, motores, servos con el brazo, micro-ROS y validacion en SWARM. Ningun hallazgo impide operar |
-| **Potencia** | **GO para la Rev A hasta ≈ 120 W fuera de la zona de transicion**; Rev 2 cuando cierren S4c–S4e y se valide P6/P17 en la Placa 2 | 198.7 W en boost, 4 esquinas caracterizadas; el corte en transicion y el limite termico tienen causa y correccion identificadas |
+| **Potencia** | **GO para la Rev A hasta ≈ 120 W fuera de la zona de transicion**; Rev 2 cuando cierren S4c–S4e y se valide P6 en la Placa 2 | 198.7 W en boost, 4 esquinas caracterizadas; el corte en transicion y el limite termico tienen causa y correccion identificadas |
 
 **Clausula R2.** La propuesta pide confirmacion de despacho de la Rev B antes del cierre de S14. Con
 la Rev A operativa en ambas placas, la Rev B y la Rev 2 quedan documentadas como trabajo futuro
@@ -93,7 +92,7 @@ habilitado por esta lista, segun la contingencia de R2 en [[Riesgos y contingenc
 [fw]: https://github.com/fgutep/ORCA-Board/blob/f16467104bf1d58d64501bef024676ff70e74231/firmware/orca_micro_ros/README.md
 [p01]: https://github.com/fgutep/ORCA-Board/blob/f16467104bf1d58d64501bef024676ff70e74231/Hardware-Potencia/physical_debug/01_diagnostico_placa1.md
 [p02]: https://github.com/fgutep/ORCA-Board/blob/f16467104bf1d58d64501bef024676ff70e74231/Hardware-Potencia/physical_debug/02_protocolo_bringup.md
-[p04]: https://github.com/fgutep/ORCA-Board/blob/f16467104bf1d58d64501bef024676ff70e74231/Hardware-Potencia/physical_debug/04_falla_placa2_y_mejoras.md
-[reg]: https://github.com/fgutep/ORCA-Board/blob/f16467104bf1d58d64501bef024676ff70e74231/Hardware-Potencia/pruebas_carga/registro.md
+[p04]: https://github.com/fgutep/ORCA-Board/blob/4bdcc963c6be39283b8cc23248df4234750d27cf/Hardware-Potencia/physical_debug/04_falla_placa2_y_mejoras.md
+[reg]: https://github.com/fgutep/ORCA-Board/blob/4bdcc963c6be39283b8cc23248df4234750d27cf/Hardware-Potencia/pruebas_carga/registro.md
 [sch]: https://github.com/fgutep/ORCA-Board/blob/f16467104bf1d58d64501bef024676ff70e74231/Hardware-Potencia/ORCA-BOARD.kicad_sch
 [res]: https://github.com/fgutep/ORCA-Board/blob/f16467104bf1d58d64501bef024676ff70e74231/simulacion/rev2/RESULTADOS_Sim_Rev2.md

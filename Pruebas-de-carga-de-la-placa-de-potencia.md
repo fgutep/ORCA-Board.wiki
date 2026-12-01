@@ -80,9 +80,8 @@ zona de transicion donde conmutan las dos medias puentes ([`04_falla_placa2_y_me
 | Buck (16, 20, 25.2 V) y boost claro (9 → 12, 10.5 → 12, 18 → 25 V) | Sin cortes |
 
 Causas descartadas en el registro: resistencia de cables, R8 (puente de 0 Ω), valor de R12 (5 mΩ) y
-saturacion del inductor (sostiene 7.6 A en boost). Causa probable: sensado de corriente o compensacion
-de pendiente en la transicion (C6 = 270 pF frente a ≈ 376 pF del *dead-beat*). Las correcciones P6
-y P17 estan en [[Decision Rev A B]].
+saturacion del inductor (sostiene 7.6 A en boost). Causa probable: sensado de corriente en la transicion
+(R9/R10 sin toma Kelvin en R12). La correccion P6 esta en [[Decision Rev A B]].
 
 ---
 
@@ -107,18 +106,17 @@ regimen transitorio: 198.7 W durante 4.3 s en R22.
 
 ## 5. Observaciones registradas
 
-- **Falla transitoria de EN del 23-nov** (R03–R06): el pin EN del LM5175 hundia ≈ 90 µA con energia.
-  La placa volvio a funcionar el 24-nov sin intervencion. Detalle en [`04_falla_placa2_y_mejoras.md`][p04].
+- **Apagados transitorios del 23-nov** (R03–R06): la placa volvio a funcionar el 24-nov sin intervencion y opera con normalidad. La Placa 2 esta sana; no indican dano del LM5175 ni se asocian al layout. Detalle en [`04_falla_placa2_y_mejoras.md`][p04].
 - **Rizado de salida:** ≈ 300 mV pico a pico con cualquier Vin del rango ([registro][reg]).
 - **Regla de procedimiento adoptada:** `--max-abortos 0` por defecto en `carga.py`, para no
   re-energizar una placa que se apago.
 
-[reg]: https://github.com/fgutep/ORCA-Board/blob/f16467104bf1d58d64501bef024676ff70e74231/Hardware-Potencia/pruebas_carga/registro.md
+[reg]: https://github.com/fgutep/ORCA-Board/blob/4bdcc963c6be39283b8cc23248df4234750d27cf/Hardware-Potencia/pruebas_carga/registro.md
 [logs]: https://github.com/fgutep/ORCA-Board/tree/f16467104bf1d58d64501bef024676ff70e74231/Hardware-Potencia/pruebas_carga/logs
 [carga-py]: https://github.com/fgutep/ORCA-Board/blob/f16467104bf1d58d64501bef024676ff70e74231/Hardware-Potencia/pruebas_carga/carga.py
 [carga-readme]: https://github.com/fgutep/ORCA-Board/blob/f16467104bf1d58d64501bef024676ff70e74231/Hardware-Potencia/pruebas_carga/README.md
 [codigos]: https://github.com/fgutep/ORCA-Board/blob/f16467104bf1d58d64501bef024676ff70e74231/Hardware-Potencia/pruebas_carga/CODIGOS.md
-[p04]: https://github.com/fgutep/ORCA-Board/blob/f16467104bf1d58d64501bef024676ff70e74231/Hardware-Potencia/physical_debug/04_falla_placa2_y_mejoras.md
+[p04]: https://github.com/fgutep/ORCA-Board/blob/4bdcc963c6be39283b8cc23248df4234750d27cf/Hardware-Potencia/physical_debug/04_falla_placa2_y_mejoras.md
 [readme-sim]: https://github.com/fgutep/ORCA-Board/blob/f16467104bf1d58d64501bef024676ff70e74231/README.md#simulación-de-la-etapa-de-potencia
 [f1]: https://raw.githubusercontent.com/fgutep/ORCA-Board/f16467104bf1d58d64501bef024676ff70e74231/Hardware-Potencia/pruebas_carga/fotos_termicas/20261124_1802_R16_soak_min1.png
 [f2]: https://raw.githubusercontent.com/fgutep/ORCA-Board/f16467104bf1d58d64501bef024676ff70e74231/Hardware-Potencia/pruebas_carga/fotos_termicas/20261124_1808_R16_soak_71C.png
